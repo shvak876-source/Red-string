@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>החוט האדום</title>
+<meta name="claude:search" content="A romantic Hebrew story site about the legend of the red string of fate, read page by page with previous and next buttons. Words fade in one by one over a dark night background while a glowing red thread grows along the bottom of the screen, turning red and gold when the story becomes personal, and ending with a question and a thread that ties itself into a heart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   tender and hushed, a story read aloud at night, one page at a time
+   IDEA    an old book of fate read under the moon; one red thread runs beneath every page
+   PICTURE the thread itself, alive on canvas: it grows with each page, glints gold when the story becomes ours, ties into a heart
+   COLOUR  wine-black night, thread red #e0233f for the legend, red + gold #ecc46e for "us"
+   TYPE    Frank Ruhl Libre titles, Assistant body. LAYOUT one centred column, navigation pinned low, thread beneath it */
+:root{color-scheme:dark;--bg:#0b0406;--ink:#f7ebe8;--dim:#d4b9bb;--red:#e0233f;--gold:#ecc46e;--acc:var(--red);--nav:150px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 'Assistant',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body[data-mode=u]{--acc:var(--gold)}
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.8s ease}
+.aura.r{background:radial-gradient(90% 60% at 50% -10%,#3a0a14 0%,transparent 70%),radial-gradient(80% 50% at 50% 110%,#3b0711 0%,transparent 70%)}
+.aura.g{opacity:0;background:radial-gradient(90% 60% at 50% -10%,#3a1a0c 0%,transparent 70%),radial-gradient(80% 55% at 50% 112%,rgba(236,196,110,.18) 0%,transparent 70%),radial-gradient(60% 40% at 50% 100%,#45081a 0%,transparent 80%)}
+body[data-mode=u] .aura.g{opacity:1}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+#str{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+.top{position:fixed;top:0;inset-inline:0;z-index:4;display:flex;justify-content:center;gap:7px;padding:calc(16px + env(safe-area-inset-top)) 16px 0}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.14);transition:background .6s,transform .6s}
+.dot.t.on{background:var(--red)}.dot.u.on{background:var(--gold)}
+.dot.now{transform:scale(1.7)}
+
+#stage{position:fixed;top:calc(40px + env(safe-area-inset-top));inset-inline:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));z-index:3;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.slide{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px max(6vw,22px) 28px;animation:sIn .9s cubic-bezier(.2,.7,.2,1) both}
+.slide.out{position:absolute;inset-inline:0;top:0;animation:sOut .6s ease forwards;pointer-events:none}
+@keyframes sIn{from{opacity:0;transform:translateX(calc(var(--dir,1) * -26px))}}
+@keyframes sOut{to{opacity:0;filter:blur(6px);transform:translateX(calc(var(--dir,1) * 30px))}}
+.slide.done{justify-content:flex-start;padding-top:max(45vh,250px)}
+
+.k{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--acc)}
+.k::before,.k::after{content:"";width:30px;height:1px;background:currentColor;opacity:.6}
+.h{margin:0 0 18px;max-width:15em;font:500 clamp(32px,5.4vw,54px)/1.12 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance;color:var(--ink);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+body[data-mode=u] .h{color:var(--gold)}
+.p{margin:0 0 .7em;max-width:33em;font-size:clamp(17px,1.9vw,20px);color:var(--dim);text-wrap:pretty;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.p em,.q em{font-style:normal;font-weight:700;color:var(--acc)}
+body[data-mode=u] .p em{color:#ffd98f;text-shadow:0 0 18px rgba(236,196,110,.45)}
+.q{margin:14px 0 0;max-width:30em;padding:18px 22px;border-inline-start:2px solid var(--red);background:linear-gradient(to left,rgba(224,35,63,.12),transparent);font:400 clamp(18px,2vw,21px)/1.6 'Frank Ruhl Libre',serif;color:#ffdfe3;text-align:start}
+.q cite{display:block;margin-top:8px;font:600 14px 'Assistant',sans-serif;color:var(--red)}
+.hint{margin:22px 0 0;font-size:14px;color:rgba(255,255,255,.45)}
+
+.w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.35em);animation:wIn .95s cubic-bezier(.2,.65,.25,1) forwards}
+@keyframes wIn{to{opacity:1;filter:blur(0);transform:none}}
+body[data-mode=u] .h .w{animation-name:wInG;animation-duration:1.4s}
+@keyframes wInG{0%{opacity:0;filter:blur(10px);transform:translateY(.35em);color:#fff6dc;text-shadow:0 0 26px #ecc46e}45%{opacity:1;filter:blur(0);transform:none;color:#fff3d1;text-shadow:0 0 22px rgba(236,196,110,.9)}100%{opacity:1;filter:none;transform:none}}
+.instant .w,.instant .later{animation:none!important;opacity:1;filter:none;transform:none}
+.later{opacity:0;animation:up .9s ease forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.nav{position:fixed;bottom:0;inset-inline:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin-inline:auto;padding:12px max(5vw,16px) calc(16px + env(safe-area-inset-bottom))}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);background:rgba(20,6,10,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font:600 17px 'Assistant',sans-serif;cursor:pointer;transition:opacity .3s,transform .2s,background .6s,border-color .6s,box-shadow .6s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.yes:focus-visible,.no:focus-visible,.again:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn:disabled{opacity:.25;cursor:default;transform:none}
+.btn[hidden]{display:inline-flex;visibility:hidden}
+.btn.next{background:linear-gradient(135deg,#e0233f,#9c0c24);border-color:transparent;color:#fff;box-shadow:0 6px 26px rgba(224,35,63,.35)}
+body[data-mode=u] .btn.next{background:linear-gradient(135deg,#d8243f 0%,#b8562c 55%,#e0b35c 100%);box-shadow:0 6px 26px rgba(236,196,110,.3)}
+.btn .ar{font-size:15px;opacity:.85}
+.count{font-size:14px;color:rgba(255,255,255,.5);white-space:nowrap}
+
+.ans{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;margin-top:30px}
+.yes,.no{min-height:54px;border-radius:999px;font:700 20px 'Assistant',sans-serif;cursor:pointer}
+.yes{--s:1;padding:0 44px;border:0;color:#fff;background:linear-gradient(135deg,#e0233f,#b8562c 60%,#ecc46e);box-shadow:0 0 0 0 rgba(236,196,110,.5),0 8px 30px rgba(224,35,63,.45);transform:scale(var(--s));transition:transform .45s cubic-bezier(.3,1.6,.5,1);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(236,196,110,0),0 8px 36px rgba(236,196,110,.45)}}
+.no{padding:0 26px;border:1px solid rgba(255,255,255,.25);background:rgba(20,6,10,.6);color:var(--dim)}
+.no.flee{position:fixed;z-index:7;margin:0;transition:left .35s cubic-bezier(.3,1.4,.5,1),top .35s cubic-bezier(.3,1.4,.5,1)}
+.again{margin-top:26px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(236,196,110,.5);background:transparent;color:var(--gold);font:600 16px 'Assistant',sans-serif;cursor:pointer}
+
+@media(max-width:600px){
+  :root{--nav:132px}
+  body{font-size:16px}
+  .btn{padding:0 18px}
+  .slide{padding-top:12px}
+  .slide.done{padding-top:max(42vh,220px)}
+}
+@media(max-height:620px){.h{font-size:clamp(26px,4.4vw,40px);margin-bottom:10px}.p{font-size:16px;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){.w,.later,.slide{animation:none!important;opacity:1;filter:none;transform:none}.yes{animation:none}}
+</style>
+</head>
+<body data-mode="t">
+<div class="aura r"></div><div class="aura g"></div>
+<canvas id="str" aria-hidden="true"></canvas>
+<div class="top" id="dots" aria-hidden="true"></div>
+<main id="stage" aria-live="polite"></main>
+<nav class="nav">
+  <button class="btn prev" id="prev"><span class="ar">→</span>הקודם</button>
+  <span class="count" id="count"></span>
+  <button class="btn next" id="next">הבא<span class="ar">←</span></button>
+</nav>
+
+<script>
+{
+/* ===== כאן עורכים =====
+   NAME  – איך לפנות אליה בשאלה האחרונה (אפשר לשים את השם שלה)
+   m: 't' = עמוד על התאוריה (אדום) · 'u' = עמוד שלנו (אדום וזהב)
+   k = כותרת קטנה · h = כותרת · p = פסקאות · <em>מילה</em> = הדגשה צבעונית */
+const NAME = 'יפה שלי';
+
+const S = [
+  {m:'t', k:'סיפור קצר, בשבילך', h:'החוט האדום',
+   p:['יש אגדה עתיקה, בת יותר מאלף שנה, על חוט אחד שאי אפשר לראות — אבל אפשר להרגיש.',
+      'קראי אותה איתי, עמוד אחרי עמוד. יש לה סוף ששווה לחכות לו.'],
+   hint:'לחצי על ״הבא״ כדי להתחיל'},
+  {m:'t', k:'האגדה', h:'הזקן שמתחת לירח',
+   p:['בסין העתיקה סיפרו על <em>יואה לאו</em> — אל זקן ושקט שיושב בלילות מתחת לירח, ובידו ספר עבה שבו כתובים כל הזוגות שעוד ייפגשו.',
+      'בכל לילה הוא יוצא אל העולם, ובאצבעות עדינות קושר <em>חוט אדום</em> ודק בין שני אנשים שנועדו זה לזו.',
+      'ומרגע שהחוט נקשר — שום דבר כבר לא יכול להתיר אותו.']},
+  {m:'t', k:'החוק של החוט', h:'הוא יכול להימתח, להסתבך — אבל לעולם לא ייקרע',
+   p:['לא משנה כמה רחוק הם נולדו, באיזו שנה, באיזו עיר, וכמה פעמים כמעט פספסו זה את זו.',
+      'החוט פשוט מתקצר. לאט, בסבלנות, בלי שהם בכלל שמים לב — עד שיום אחד הם עומדים זה מול זו.'],
+   q:'״חוט אדום בלתי נראה מחבר את אלה שנועדו להיפגש, בלי קשר לזמן, למקום או לנסיבות.״', qs:'פתגם סיני עתיק'},
+  {m:'t', k:'סיפור משושלת טאנג', h:'מי שניסה לברוח מהגורל',
+   p:['מספרים על בחור צעיר בשם <em>וויי גו</em>, שנתקל לילה אחד בזקן שמתחת לירח, ושמע ממנו מי האישה שנועדה לו.',
+      'זה לא מצא חן בעיניו. הוא לא האמין, הוא התווכח, והוא עשה הכול כדי לברוח מזה.',
+      'שנים עברו. ובסוף הוא התחתן עם אישה שאהב בכל ליבו — ורק אז גילה שזו בדיוק היא.',
+      'החוט לא התווכח איתו. הוא פשוט חיכה.']},
+  {m:'t', k:'למה דווקא שם', h:'החוט שקשור לזרת',
+   p:['בגרסה הסינית המקורית החוט נקשר לקרסול. אבל כשהאגדה הגיעה ליפן, היא עברה אל <em>הזרת</em>.',
+      'לפי האמונה היפנית, עורק דק עובר מהלב ישר אל הזרת. כך שמי שקשור אלייך בחוט האדום — קשור, בעצם, ישר אל הלב שלך.',
+      'אולי בגלל זה, עד היום, ההבטחות הכי אמיתיות נחתמות בזרת.']},
+  {m:'t', k:'מה האגדה באמת אומרת', h:'כל אחד נולד עם חוט כזה',
+   p:['האגדה לא מבטיחה שיהיה קל, ולא מבטיחה שיהיה מהר.',
+      'היא מבטיחה רק דבר אחד: שבקצה השני של החוט — <em>מישהו כבר מחכה</em>.',
+      'וכל האנשים שפגשנו בדרך, כל הפניות הלא נכונות, כל ה״כמעט״ — היו בסך הכול החוט, שמתקצר.']},
+  {m:'u', k:'ועכשיו', h:'כאן האגדה נגמרת, והסיפור שלנו מתחיל',
+   p:['שמת לב שהחוט למטה התחיל לנצנץ בזהב?',
+      'כי מכאן והלאה, זה כבר לא סיפור על אנשים אחרים. זה הסיפור <em>שלי — ושלך</em>.']},
+  {m:'u', k:'וידוי קטן', h:'תמיד חשבתי שזו סתם אגדה יפה',
+   p:['משהו שקוראים בספרים, רואים בסרטים, ומספרים על אנשים אחרים.',
+      'חוט אדום? גורל? זה נשמע לי יותר מדי טוב בשביל להיות אמיתי.',
+      'ואז — <em>הגעת את</em>.']},
+  {m:'u', k:'ואז הגעת את', h:'ופתאום הרגשתי משיכה בזרת',
+   p:['לא ברור מאיפה, ולא ברור למה. רק תחושה שקטה ועקשנית, כאילו מישהו מושך בעדינות — ומוביל אותי אלייך.',
+      'כל רגע איתך הרגיש כמו משהו שכבר היה כתוב מראש. כמו לחזור למקום מוכר, ולא להגיע למקום חדש.']},
+  {m:'u', k:'מה שאני רואה בך', h:'כל הדברים הקטנים שבך',
+   p:['הצחוק שלך, שמצליח להפוך לי יום שלם.',
+      'הדרך שבה את מקשיבה — באמת מקשיבה.',
+      'השקט שיש לי לידך, והרעש הטוב שאת מכניסה לחיים שלי.',
+      'וזה שאיתך, הכול פשוט <em>במקום</em>.']},
+  {m:'u', k:'בלי אגדות', h:'לא צריך ספר ישן כדי לדעת',
+   p:['אם יש לי חוט אדום קשור לזרת — אין לי שום ספק לאן הוא מוביל.',
+      'הוא הוביל אותי בכל הדרכים העקומות, בכל הימים הרגילים, עד לכאן. <em>אלייך</em>. לרגע הזה ממש.']},
+  {m:'u', k:'פרק אחרון', h:'אז יש לי שאלה אחת',
+   p:['רק אחת. קחי נשימה.',
+      'הפעם בלי זקן מתחת לירח ובלי ספר של גורלות. רק אני, ואת, וחוט אחד אדום שמחכה שנקשור אותו — <em>ביחד</em>.']},
+  {m:'u', x:'ask', k:NAME, h:'את רוצה להיות החברה שלי?'},
+  {m:'u', x:'done', k:'החוט נקשר', h:'ידעתי שהחוט לא טועה',
+   p:['מהיום זה רשמי — <em>את ואני</em>.',
+      'תודה שקראת איתי את הסיפור הזה עד הסוף. מכאן, אנחנו כותבים אותו ביחד, עמוד אחרי עמוד.']}
+];
+/* רמזים שמתחלפים על כפתור ה״לא״ כשהוא בורח */
+const NO_LABELS = ['לא','בטוחה?','נו באמת','החוט לא מסכים','אין כזו אפשרות'];
+
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), prevB = $('#prev'), nextB = $('#next'), countEl = $('#count'), dotsEl = $('#dots');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LAST = S.findIndex(s => s.x === 'ask');
+let cur = -1, curEl = null, revealEnd = 0;
+
+dotsEl.innerHTML = S.slice(0, LAST + 1).map(s => `<i class="dot ${s.m}"></i>`).join('');
+const dots = [...dotsEl.children];
+
+/* ---------- text reveal: every word fades in from a blur ---------- */
+function wrap(root, t, step) {
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { f.append(part); return; }
+        const s = document.createElement('span');
+        s.className = 'w'; s.textContent = part; s.style.animationDelay = t + 'ms';
+        t += step; f.append(s);
+      });
+      c.replaceWith(f);
+    } else if (c.nodeType === 1) walk(c);
+  });
+  walk(root);
+  return t;
+}
+
+function build(s) {
+  const el = document.createElement('section');
+  el.className = 'slide' + (s.x ? ' ' + s.x : '');
+  let h = '';
+  if (s.k) h += `<p class="k"><span>${s.k}</span></p>`;
+  h += `<h1 class="h">${s.h}</h1>`;
+  (s.p || []).forEach(t => h += `<p class="p">${t}</p>`);
+  if (s.q) h += `<blockquote class="q">${s.q}<cite>${s.qs}</cite></blockquote>`;
+  if (s.hint) h += `<p class="hint">${s.hint}</p>`;
+  if (s.x === 'ask') h += `<div class="ans later"><button class="yes" type="button">כן</button><button class="no" type="button">${NO_LABELS[0]}</button></div>`;
+  if (s.x === 'done') h += `<button class="again later" type="button">לקרוא שוב מההתחלה</button>`;
+  el.innerHTML = h;
+  let t = 200;
+  el.querySelectorAll('.k,.h,.p,.q,.hint').forEach(b => {
+    t = wrap(b, t, b.classList.contains('h') ? 95 : b.classList.contains('k') ? 70 : 42) + 280;
+  });
+  el.querySelectorAll('.later').forEach(b => b.style.animationDelay = t + 'ms');
+  return { el, t };
+}
+
+/* ---------- navigation ---------- */
+function go(i) {
+  if (i < 0 || i >= S.length || i === cur) return;
+  const dir = i > cur ? 1 : -1;
+  const old = curEl;
+  if (old) { old.style.setProperty('--dir', dir); old.style.top = -stage.scrollTop + 'px'; old.classList.add('out'); setTimeout(() => old.remove(), 650); }
+  document.querySelectorAll('body > .no').forEach(n => n.remove());
+  cur = i;
+  const s = S[i], { el, t } = build(s);
+  el.style.setProperty('--dir', dir);
+  stage.append(el); stage.scrollTop = 0;
+  curEl = el; revealEnd = RM ? 0 : performance.now() + t + 700;
+  document.body.dataset.mode = s.m;
+
+  ST.pT = Math.min(i, LAST) / LAST;
+  ST.gT = s.m === 'u' ? 1 : 0;
+  ST.hT = s.x === 'done' ? 1 : 0;
+
+  prevB.disabled = i === 0;
+  prevB.hidden = s.x === 'done';
+  nextB.hidden = s.x === 'ask' || s.x === 'done';
+  countEl.textContent = s.x === 'done' ? '' : `עמוד ${i + 1} מתוך ${LAST + 1}`;
+  dots.forEach((d, j) => { d.classList.toggle('on', j <= i); d.classList.toggle('now', j === i); });
+
+  if (s.x === 'ask') ask(el);
+  if (s.x === 'done') {
+    setTimeout(burst, RM ? 0 : 900);
+    el.querySelector('.again').onclick = () => { cur = -1; go(0); };
+  }
+}
+function next() {
+  if (performance.now() < revealEnd) { curEl.classList.add('instant'); revealEnd = 0; return; }
+  if (!nextB.hidden) go(cur + 1);
+}
+function prev() { if (!prevB.hidden && !prevB.disabled) go(cur - 1); }
+nextB.onclick = next;
+prevB.onclick = prev;
+
+addEventListener('keydown', e => {
+  if (e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowRight' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+});
+let tx = 0, ty = 0;
+addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) dx > 0 ? next() : prev();
+});
+
+/* ---------- the question ---------- */
+function ask(el) {
+  const yes = el.querySelector('.yes'), no = el.querySelector('.no');
+  let n = 0, lx = -999, ly = -999;
+  yes.onclick = () => go(LAST + 1);
+  const dodge = e => {
+    e.preventDefault(); e.stopPropagation();
+    n++;
+    yes.style.setProperty('--s', (1 + n * 0.14).toFixed(2));
+    if (n >= NO_LABELS.length) { no.remove(); return; }
+    no.textContent = NO_LABELS[n];
+    if (no.parentNode !== document.body) {
+      const r = no.getBoundingClientRect();
+      no.classList.add('flee'); no.style.left = r.left + 'px'; no.style.top = r.top + 'px';
+      document.body.append(no);
+    }
+    requestAnimationFrame(() => {
+      const bw = no.offsetWidth, bh = no.offsetHeight;
+      let x, y, k = 0;
+      do {
+        x = 16 + Math.random() * Math.max(10, innerWidth - bw - 32);
+        y = 70 + Math.random() * Math.max(10, innerHeight - bh - 230);
+      } while (Math.hypot(x - lx, y - ly) < 140 && ++k < 25);
+      lx = x; ly = y; no.style.left = x + 'px'; no.style.top = y + 'px';
+    });
+  };
+  no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(e); });
+  no.addEventListener('touchstart', dodge, { passive: false });
+  no.addEventListener('click', dodge);
+}
+
+/* ---------- the red string (canvas) ---------- */
+const cv = $('#str'), g = cv.getContext('2d');
+const ST = { p: 0, pT: 0, gd: 0, gT: 0, ht: 0, hT: 0 };
+const N = 260, P = new Float32Array(N * 2);
+let W = 0, H = 0, conf = [];
+const motes = Array.from({ length: 48 }, () => ({ x: Math.random(), y: Math.random(), r: .5 + Math.random() * 1.7, v: .00015 + Math.random() * .0004, ph: Math.random() * 7 }));
+const RED = [224, 35, 63], DEEP = [150, 10, 34], GOLD = [236, 196, 110], CREAM = [255, 236, 196];
+const mix = (a, b, t, al = 1) => `rgba(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')},${al})`;
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * d | 0; cv.height = H * d | 0;
+  g.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener('resize', size); size();
+
+function heartShape(x, y, s, rot) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s / 16, s / 16);
+  g.beginPath(); g.moveTo(0, 5);
+  g.bezierCurveTo(0, 2, -4, -4, -9, -4); g.bezierCurveTo(-16, -4, -16, 4, -16, 4);
+  g.bezierCurveTo(-16, 10, -8, 15, 0, 20); g.bezierCurveTo(8, 15, 16, 10, 16, 4);
+  g.bezierCurveTo(16, 4, 16, -4, 9, -4); g.bezierCurveTo(4, -4, 0, 2, 0, 5);
+  g.fill(); g.restore();
+}
+function burst() {
+  const cx = W / 2, cy = H * (W < 600 ? .2 : .22);
+  for (let i = 0; i < (RM ? 30 : 110); i++) {
+    const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 8;
+    conf.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, r: Math.random() * 6, vr: (Math.random() - .5) * .2,
+      s: 7 + Math.random() * 11, c: Math.random() < .5 ? RED : GOLD, life: 1 });
+  }
+}
+
+function frame(ms) {
+  const T = RM ? 0 : ms / 1000;
+  ST.p += (ST.pT - ST.p) * (RM ? 1 : .035);
+  ST.gd += (ST.gT - ST.gd) * (RM ? 1 : .03);
+  ST.ht += (ST.hT - ST.ht) * (RM ? 1 : .022);
+  const gd = ST.gd, he = ease(Math.min(1, Math.max(0, ST.ht)));
+  g.clearRect(0, 0, W, H);
+
+  // floating motes
+  for (const m of motes) {
+    if (!RM) { m.y -= m.v; if (m.y < -.02) { m.y = 1.02; m.x = Math.random(); } }
+    const tw = .5 + .5 * Math.sin(T * 1.6 + m.ph);
+    g.fillStyle = mix(RED, GOLD, gd, .08 + .32 * tw);
+    g.beginPath(); g.arc(m.x * W + Math.sin(T * .5 + m.ph) * 8, m.y * H, m.r, 0, 7); g.fill();
+  }
+
+  // string geometry: from my finger (right) to yours (left); morphs into a heart
+  const mob = W < 600;
+  const base = H - (mob ? 104 : 128), amp = Math.min(H * .045, 34);
+  const xR = W - Math.max(30, W * .06), xL = Math.max(30, W * .06);
+  const hs = Math.min(W * .6, H * .3) / 34, hcx = W / 2, hcy = H * (mob ? .2 : .22);
+  const beat = 1 + .05 * Math.max(0, Math.sin(T * 2.4)) ** 8;
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1), env = Math.sin(Math.PI * t);
+    const wx = lerp(xR, xL, t);
+    const wy = base + Math.sin(t * Math.PI * 3 - T * .8) * amp * (.3 + .7 * env) + Math.sin(t * 17 + T * 1.7) * 3 * env;
+    const a = Math.PI + t * Math.PI * 2;
+    const hx = 16 * Math.sin(a) ** 3, hy = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a);
+    P[i * 2] = lerp(wx, hcx + hx * hs * beat, he);
+    P[i * 2 + 1] = lerp(wy, hcy - (hy - 2) * hs * beat, he);
+  }
+  const vis = Math.max(.04, Math.min(1, .1 + ST.p * .9));
+  const M = Math.max(2, Math.floor(vis * (N - 1)) + 1);
+
+  const gx0 = lerp(xR, hcx + 17 * hs, he), gx1 = lerp(xL, hcx - 17 * hs, he);
+  const grad = g.createLinearGradient(gx0, 0, gx1, 0);
+  grad.addColorStop(0, mix(RED, GOLD, gd * .25));
+  grad.addColorStop(.5, mix(RED, GOLD, gd));
+  grad.addColorStop(1, mix(DEEP, RED, .3 + .7 * gd));
+
+  const path = () => {
+    g.beginPath(); g.moveTo(P[0], P[1]);
+    for (let i = 1; i < M - 1; i++) {
+      const mx = (P[i * 2] + P[i * 2 + 2]) / 2, my = (P[i * 2 + 1] + P[i * 2 + 3]) / 2;
+      g.quadraticCurveTo(P[i * 2], P[i * 2 + 1], mx, my);
+    }
+    g.lineTo(P[(M - 1) * 2], P[(M - 1) * 2 + 1]);
+  };
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.save();
+  g.shadowColor = mix(RED, GOLD, gd * .7, .9); g.shadowBlur = 18 + 10 * he;
+  g.strokeStyle = grad; g.lineWidth = 2.6 + he * .8; path(); g.stroke();
+  g.restore();
+  g.strokeStyle = mix(CREAM, CREAM, 0, .22 + .2 * gd); g.lineWidth = .8; path(); g.stroke();
+
+  // gold glints running along the string
+  if (gd > .02) {
+    for (let k = 0; k < 7; k++) {
+      const u = ((T * .06 + k / 7) % 1) * (M - 1) | 0;
+      const tw = Math.sin(T * 3 + k * 2.1) * .5 + .5;
+      g.fillStyle = mix(GOLD, CREAM, tw, gd * (.35 + .55 * tw));
+      g.beginPath(); g.arc(P[u * 2], P[u * 2 + 1], 1.4 + tw * 1.6, 0, 7); g.fill();
+    }
+  }
+
+  // loops around the fingers
+  const ring = (x, y, al, tilt) => {
+    if (al <= 0) return;
+    g.save(); g.globalAlpha = al; g.strokeStyle = mix(RED, GOLD, gd * .6); g.lineWidth = 2.4;
+    g.shadowColor = mix(RED, GOLD, gd * .7, .9); g.shadowBlur = 14;
+    g.beginPath(); g.ellipse(x, y - 11, 8, 13, tilt, 0, 7); g.stroke(); g.restore();
+  };
+  ring(P[0], P[1], 1 - he * 2, .25);
+  ring(P[(N - 1) * 2], P[(N - 1) * 2 + 1], Math.min(1, (ST.p - .97) / .03) - he * 2, -.25);
+  if (ST.p < .985 && he < .01) {   // the growing end, searching
+    const x = P[(M - 1) * 2], y = P[(M - 1) * 2 + 1], tw = .6 + .4 * Math.sin(T * 4);
+    g.save(); g.shadowColor = mix(RED, GOLD, gd, 1); g.shadowBlur = 16;
+    g.fillStyle = mix(RED, CREAM, .3 + .3 * tw); g.beginPath(); g.arc(x, y, 3 + tw, 0, 7); g.fill(); g.restore();
+  }
+  if (he > .4) {   // the knot at the tip of the heart
+    const x = P[0], y = P[1];
+    g.save(); g.globalAlpha = (he - .4) / .6; g.strokeStyle = mix(RED, GOLD, .7); g.lineWidth = 2.2;
+    g.shadowColor = 'rgba(236,196,110,.9)'; g.shadowBlur = 14;
+    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(x + s * 9, y + 4, 9, 5, s * .5, 0, 7); g.stroke(); }
+    g.beginPath(); g.moveTo(x, y + 2); g.lineTo(x - 7, y + 20); g.moveTo(x, y + 2); g.lineTo(x + 6, y + 19); g.stroke();
+    g.restore();
+  }
+
+  // confetti hearts
+  conf = conf.filter(c => c.life > 0 && c.y < H + 40);
+  for (const c of conf) {
+    c.vy += .14; c.vx *= .985; c.x += c.vx; c.y += c.vy; c.r += c.vr; c.life -= .0045;
+    g.fillStyle = mix(c.c, c.c, 0, Math.min(1, c.life * 1.6));
+    heartShape(c.x, c.y, c.s, c.r * .3);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+go(0);
+}
+</script>
+</body>
+</html>
