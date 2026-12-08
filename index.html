@@ -14,7 +14,7 @@
    PICTURE a twisted cord with thickness, light and a cast shadow; braided with gold when the story is ours
    COLOUR  warm paper, dark ink, thread red #c8102e, gold #c9a046
    TYPE    Frank Ruhl Libre for titles and his words, Assistant for text. LAYOUT one centred block, the button under it */
-:root{color-scheme:light;--bg:#faf6f1;--ink:#2b1b1d;--soft:#5d4a4c;--red:#c8102e;--gold:#c9a046;--goldText:#a07a22;--acc:var(--red)}
+:root{color-scheme:light;--bg:#faf6f1;--ink:#2b1b1d;--soft:#44333a;--red:#c8102e;--gold:#c9a046;--goldText:#a07a22;--acc:var(--red)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden}
 body{font:19px/1.75 'Assistant',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -26,21 +26,22 @@ button{touch-action:manipulation}
 #front{z-index:2}
 #scene.leaving #back,#scene.leaving #front{opacity:0}
 
-#box{position:relative;z-index:1;width:fit-content;max-width:min(600px,calc(100vw - 84px));text-align:center;transition:opacity .22s}
+#box{position:relative;z-index:1;width:fit-content;max-width:min(700px,calc(100vw - 56px));text-align:center;transition:opacity .22s}
 #box.leaving{opacity:0}
 #box>*{opacity:0;animation:in .8s ease forwards}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.big{margin:0;font:700 clamp(44px,9vw,84px)/1.08 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
-h2{margin:0 0 14px;font:700 clamp(27px,4.4vw,38px)/1.2 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
+.big{margin:0;font:700 clamp(52px,11vw,96px)/1.08 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
+h2{margin:0 0 16px;font:700 clamp(32px,5.2vw,46px)/1.2 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
 body.u h2{color:var(--goldText)}
-p{margin:0 0 .55em;color:var(--soft);font-size:clamp(17px,2.1vw,20px);text-wrap:pretty}
+p{margin:0 0 .6em;color:var(--soft);font-size:clamp(21px,2.6vw,25px);line-height:1.65;text-wrap:pretty}
 p:last-child{margin-bottom:0}
-p.say{color:var(--ink);font:500 clamp(21px,2.9vw,28px)/1.6 'Frank Ruhl Libre',Georgia,serif;margin-bottom:.8em}
+p.say{color:var(--ink);font:500 clamp(25px,3.5vw,33px)/1.55 'Frank Ruhl Libre',Georgia,serif;margin-bottom:.8em}
 p.say:last-child{margin-bottom:0}
 em{font-style:normal;font-weight:600;color:var(--acc)}
+#box h1,#box h2,#box p{text-shadow:0 0 2px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg),0 0 8px var(--bg)}
 
 .nav{position:relative;z-index:3;display:flex;gap:14px;justify-content:center;margin-top:84px;min-height:50px}
-.nav button{min-height:50px;padding:0 30px;border-radius:999px;font:600 18px 'Assistant',sans-serif;cursor:pointer;transition:transform .15s}
+.nav button{min-height:58px;padding:0 34px;border-radius:999px;font:600 21px 'Assistant',sans-serif;cursor:pointer;transition:transform .15s}
 .nav button:active{transform:scale(.97)}
 .next{border:0;background:var(--red);color:#fff;box-shadow:0 3px 10px rgba(200,16,46,.25)}
 .prev{border:1.5px solid #d9c9c4;background:transparent;color:var(--soft)}
@@ -49,9 +50,9 @@ em{font-style:normal;font-weight:600;color:var(--acc)}
 
 @media(max-width:600px){
   body{font-size:17px}
-  #box{max-width:calc(100vw - 84px)}
+  #box{max-width:calc(100vw - 40px)}
   .nav{margin-top:70px}
-  .nav button{padding:0 24px}
+  .nav button{padding:0 28px}
 }
 @media(prefers-reduced-motion:reduce){#box>*,.nav>*{animation:none;opacity:1}}
 </style>
@@ -153,7 +154,7 @@ function weave(r, sd) {   // loose, uneven loops through the words of r
     const th = Math.PI / 2 + u * n * Math.PI * 2, tl = P('tilt');
     const lx = P('b') * Math.cos(th), ly = -P('a') * Math.sin(th);
     pts.push([xR - (xR - xL) * u + lx * Math.cos(tl) - ly * Math.sin(tl), cy + P('dy') + lx * Math.sin(tl) + ly * Math.cos(tl)]);
-    fr.push(Math.cos(th) > .05);
+    fr.push(false);
   }
   const s0 = pts[0], s1 = pts[3], e0 = pts[N], e1 = pts[N - 3];
   const dir = (p, q) => { const dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
