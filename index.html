@@ -18,6 +18,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 'Assistant',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
 body[data-mode=u]{--acc:var(--gold)}
 .aura{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.8s ease}
 .aura.r{background:radial-gradient(90% 60% at 50% -10%,#3a0a14 0%,transparent 70%),radial-gradient(80% 50% at 50% 110%,#3b0711 0%,transparent 70%)}
@@ -31,21 +32,23 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;back
 .dot.t.on{background:var(--red)}.dot.u.on{background:var(--gold)}
 .dot.now{transform:scale(1.7)}
 
-#stage{position:fixed;top:calc(40px + env(safe-area-inset-top));inset-inline:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));z-index:3;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#stage{position:fixed;top:calc(40px + env(safe-area-inset-top));inset-inline:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));z-index:3;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+#stage::-webkit-scrollbar{display:none}
 .slide{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px max(6vw,22px) 28px;animation:sIn .9s cubic-bezier(.2,.7,.2,1) both}
 .slide.out{position:absolute;inset-inline:0;top:0;animation:sOut .6s ease forwards;pointer-events:none}
 @keyframes sIn{from{opacity:0;transform:translateX(calc(var(--dir,1) * -26px))}}
 @keyframes sOut{to{opacity:0;filter:blur(6px);transform:translateX(calc(var(--dir,1) * 30px))}}
-.slide.done{justify-content:flex-start;padding-top:max(45vh,250px)}
+.slide.done{justify-content:flex-start;padding-top:max(43vh,230px);padding-bottom:20px}
+body.fin #stage{bottom:0}
 
-.k{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--acc)}
+.k{display:flex;align-items:center;gap:12px;margin:0 0 clamp(6px,1.6vh,14px);font-size:15px;font-weight:600;color:var(--acc)}
 .k::before,.k::after{content:"";width:30px;height:1px;background:currentColor;opacity:.6}
-.h{margin:0 0 18px;max-width:15em;font:500 clamp(32px,5.4vw,54px)/1.12 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance;color:var(--ink);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.h{margin:0 0 clamp(8px,2vh,18px);max-width:15em;font:500 clamp(26px,min(5.4vw,6vh),54px)/1.12 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance;color:var(--ink);text-shadow:0 2px 24px rgba(0,0,0,.6)}
 body[data-mode=u] .h{color:var(--gold)}
-.p{margin:0 0 .7em;max-width:33em;font-size:clamp(17px,1.9vw,20px);color:var(--dim);text-wrap:pretty;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.p{margin:0 0 .6em;max-width:33em;font-size:clamp(16px,min(1.9vw,2.4vh),20px);line-height:1.65;color:var(--dim);text-wrap:pretty;text-shadow:0 1px 14px rgba(0,0,0,.7)}
 .p em,.q em{font-style:normal;font-weight:700;color:var(--acc)}
 body[data-mode=u] .p em{color:#ffd98f;text-shadow:0 0 18px rgba(236,196,110,.45)}
-.q{margin:14px 0 0;max-width:30em;padding:18px 22px;border-inline-start:2px solid var(--red);background:linear-gradient(to left,rgba(224,35,63,.12),transparent);font:400 clamp(18px,2vw,21px)/1.6 'Frank Ruhl Libre',serif;color:#ffdfe3;text-align:start}
+.q{margin:10px 0 0;max-width:30em;padding:clamp(10px,1.8vh,18px) 22px;border-inline-start:2px solid var(--red);background:linear-gradient(to left,rgba(224,35,63,.12),transparent);font:400 clamp(16px,min(2vw,2.5vh),21px)/1.55 'Frank Ruhl Libre',serif;color:#ffdfe3;text-align:start}
 .q cite{display:block;margin-top:8px;font:600 14px 'Assistant',sans-serif;color:var(--red)}
 .hint{margin:22px 0 0;font-size:14px;color:rgba(255,255,255,.45)}
 
@@ -83,7 +86,7 @@ body[data-mode=u] .btn.next{background:linear-gradient(135deg,#d8243f 0%,#b8562c
   .slide{padding-top:12px}
   .slide.done{padding-top:max(42vh,220px)}
 }
-@media(max-height:620px){.h{font-size:clamp(26px,4.4vw,40px);margin-bottom:10px}.p{font-size:16px;line-height:1.6}}
+@media(max-height:620px){:root{--nav:118px}.p{font-size:15px;line-height:1.55}.hint{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.w,.later,.slide{animation:none!important;opacity:1;filter:none;transform:none}.yes{animation:none}}
 </style>
 </head>
@@ -165,7 +168,7 @@ const $ = s => document.querySelector(s);
 const stage = $('#stage'), prevB = $('#prev'), nextB = $('#next'), countEl = $('#count'), dotsEl = $('#dots');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LAST = S.findIndex(s => s.x === 'ask');
-let cur = -1, curEl = null, revealEnd = 0;
+let cur = -1, curEl = null;
 
 dotsEl.innerHTML = S.slice(0, LAST + 1).map(s => `<i class="dot ${s.m}"></i>`).join('');
 const dots = [...dotsEl.children];
@@ -203,7 +206,7 @@ function build(s) {
   el.innerHTML = h;
   let t = 200;
   el.querySelectorAll('.k,.h,.p,.q,.hint').forEach(b => {
-    t = wrap(b, t, b.classList.contains('h') ? 95 : b.classList.contains('k') ? 70 : 42) + 280;
+    t = wrap(b, t, b.classList.contains('h') ? 80 : b.classList.contains('k') ? 60 : 30) + 180;
   });
   el.querySelectorAll('.later').forEach(b => b.style.animationDelay = t + 'ms');
   return { el, t };
@@ -220,8 +223,9 @@ function go(i) {
   const s = S[i], { el, t } = build(s);
   el.style.setProperty('--dir', dir);
   stage.append(el); stage.scrollTop = 0;
-  curEl = el; revealEnd = RM ? 0 : performance.now() + t + 700;
+  curEl = el;
   document.body.dataset.mode = s.m;
+  document.body.classList.toggle('fin', s.x === 'done');
 
   ST.pT = Math.min(i, LAST) / LAST;
   ST.gT = s.m === 'u' ? 1 : 0;
@@ -240,7 +244,6 @@ function go(i) {
   }
 }
 function next() {
-  if (performance.now() < revealEnd) { curEl.classList.add('instant'); revealEnd = 0; return; }
   if (!nextB.hidden) go(cur + 1);
 }
 function prev() { if (!prevB.hidden && !prevB.disabled) go(cur - 1); }
@@ -321,7 +324,7 @@ function burst() {
   const cx = W / 2, cy = H * (W < 600 ? .2 : .22);
   for (let i = 0; i < (RM ? 30 : 110); i++) {
     const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 8;
-    conf.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, r: Math.random() * 6, vr: (Math.random() - .5) * .2,
+    conf.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, r: (Math.random() - .5) * 1.2, vr: (Math.random() - .5) * .04,
       s: 7 + Math.random() * 11, c: Math.random() < .5 ? RED : GOLD, life: 1 });
   }
 }
@@ -357,7 +360,7 @@ function frame(ms) {
     P[i * 2] = lerp(wx, hcx + hx * hs * beat, he);
     P[i * 2 + 1] = lerp(wy, hcy - (hy - 2) * hs * beat, he);
   }
-  const vis = Math.max(.04, Math.min(1, .1 + ST.p * .9));
+  const vis = Math.min(1, .2 + ST.p * .8);
   const M = Math.max(2, Math.floor(vis * (N - 1)) + 1);
 
   const gx0 = lerp(xR, hcx + 17 * hs, he), gx1 = lerp(xL, hcx - 17 * hs, he);
@@ -417,9 +420,9 @@ function frame(ms) {
   // confetti hearts
   conf = conf.filter(c => c.life > 0 && c.y < H + 40);
   for (const c of conf) {
-    c.vy += .14; c.vx *= .985; c.x += c.vx; c.y += c.vy; c.r += c.vr; c.life -= .0045;
+    c.vy += .14; c.vx *= .985; c.x += c.vx; c.y += c.vy; c.r = Math.max(-.7, Math.min(.7, c.r + c.vr)); c.life -= .0045;
     g.fillStyle = mix(c.c, c.c, 0, Math.min(1, c.life * 1.6));
-    heartShape(c.x, c.y, c.s, c.r * .3);
+    heartShape(c.x, c.y, c.s, c.r);
   }
   requestAnimationFrame(frame);
 }
