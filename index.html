@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>החוט האדום</title>
-<meta name="claude:search" content="A quiet Hebrew story page about the red string of fate theory, meant to be read aloud one page at a time with previous and next buttons. On a warm paper background, a red thread draws itself around each page's text and wraps it, joined by a gold thread when the story turns personal, and ending with a question.">
+<meta name="claude:search" content="A quiet Hebrew story page about the red string of fate theory, meant to be read aloud one page at a time with previous and next buttons. On a warm paper background, a twisted red cord with real thickness and shadow drops onto the page and wraps around each page's text, braided with a gold cord when the story turns personal, and ending with a small box holding two red strings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE   quiet and tender, like a short book read together
-   IDEA    one real thread on paper: each page, it wraps itself around the words
-   PICTURE the red string, drawn by hand around the text; a gold string joins it when the story is ours
+/* VOICE   quiet and tender, like a short book read together, aloud
+   IDEA    one real thread on paper: each page, it drops onto the page and wraps itself around the words
+   PICTURE a twisted cord with thickness, light and a cast shadow; braided with gold when the story is ours
    COLOUR  warm paper, dark ink, thread red #c8102e, gold #c9a046
-   TYPE    Frank Ruhl Libre for titles, Assistant for text. LAYOUT one centred block, the button under it */
+   TYPE    Frank Ruhl Libre for titles and his words, Assistant for text. LAYOUT one centred block, the button under it */
 :root{color-scheme:light;--bg:#faf6f1;--ink:#2b1b1d;--soft:#5d4a4c;--red:#c8102e;--gold:#c9a046;--goldText:#a07a22;--acc:var(--red)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden}
@@ -22,18 +22,10 @@ body.u{--acc:var(--goldText)}
 button{touch-action:manipulation}
 
 #scene{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 0 60px}
-#thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#thread path{fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1.5px 1px rgba(60,10,15,.22))}
-#thread .red{stroke:var(--red);stroke-width:2.6}
-#thread .gold{stroke:var(--gold);stroke-width:2.1}
-#thread .red2{stroke:#a50d27;stroke-width:2.3}
-#thread g{transition:opacity .25s}
-#thread g.gone{opacity:0}
+#cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-#box{position:relative;width:fit-content;max-width:min(600px,calc(100vw - 84px));text-align:center;transition:opacity .22s}
+#box{position:relative;z-index:1;width:fit-content;max-width:min(600px,calc(100vw - 84px));text-align:center;transition:opacity .22s}
 #box.leaving{opacity:0}
-#box.small{max-width:min(300px,calc(100vw - 150px))}
-body.fin .nav{position:fixed;inset-inline:0;bottom:22px;margin:0}
 #box>*{opacity:0;animation:in .8s ease forwards}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .big{margin:0;font:700 clamp(44px,9vw,84px)/1.08 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
@@ -45,28 +37,26 @@ p.say{color:var(--ink);font:500 clamp(21px,2.9vw,28px)/1.6 'Frank Ruhl Libre',Ge
 p.say:last-child{margin-bottom:0}
 em{font-style:normal;font-weight:600;color:var(--acc)}
 
-.nav{position:relative;display:flex;gap:14px;justify-content:center;margin-top:84px;min-height:50px}
-.nav button,.no{min-height:50px;padding:0 30px;border-radius:999px;font:600 18px 'Assistant',sans-serif;cursor:pointer;transition:transform .15s,background .3s,color .3s}
+.nav{position:relative;z-index:1;display:flex;gap:14px;justify-content:center;margin-top:84px;min-height:50px}
+.nav button{min-height:50px;padding:0 30px;border-radius:999px;font:600 18px 'Assistant',sans-serif;cursor:pointer;transition:transform .15s}
 .nav button:active{transform:scale(.97)}
-.next,.yes{border:0;background:var(--red);color:#fff}
-.prev,.no,.again{border:1.5px solid #d9c9c4;background:transparent;color:var(--soft)}
-.nav button:focus-visible,.no:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.yes{--s:1;transform:scale(var(--s));transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
-.no.flee{position:fixed;z-index:5;margin:0;background:var(--bg);transition:left .35s ease,top .35s ease}
+.next{border:0;background:var(--red);color:#fff;box-shadow:0 3px 10px rgba(200,16,46,.25)}
+.prev{border:1.5px solid #d9c9c4;background:transparent;color:var(--soft)}
+.nav button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .nav>*{opacity:0;animation:in .6s ease forwards}
 
 @media(max-width:600px){
   body{font-size:17px}
   #box{max-width:calc(100vw - 84px)}
   .nav{margin-top:70px}
-  .nav button,.no{padding:0 24px}
+  .nav button{padding:0 24px}
 }
 @media(prefers-reduced-motion:reduce){#box>*,.nav>*{animation:none;opacity:1}}
 </style>
 </head>
 <body>
 <div id="scene">
-  <svg id="thread" aria-hidden="true"></svg>
+  <canvas id="cord" aria-hidden="true"></canvas>
   <div id="box" aria-live="polite"></div>
   <div class="nav" id="nav"></div>
 </div>
@@ -74,10 +64,10 @@ em{font-style:normal;font-weight:600;color:var(--acc)}
 <script>
 {
 /* ===== כאן עורכים =====
-   NAME = איך לפנות אליה בשאלה האחרונה (אפשר לשים את השם שלה)
-   u:true = עמוד שלנו (חוט אדום + חוט זהב) · בלי u = עמוד על התאוריה (חוט אדום)
-   say:true = המילים שלי אליה (טקסט גדול בלי כותרת, <br> = שורה חדשה) · two:true = שני חוטים אדומים · next = טקסט אחר לכפתור ״הבא״
-   h = כותרת · p = פסקאות · <em>מילה</em> = הדגשה */
+   NAME = השם שלה
+   u:true = עמוד שלנו (חוט אדום שזור עם חוט זהב) · בלי u = עמוד על התאוריה (חוט אדום)
+   say:true = המילים שלי אליה (טקסט גדול בלי כותרת, <br> = שורה חדשה)
+   two:true = שני חוטים אדומים שזורים · next = טקסט אחר לכפתור ״הבא״ · end:true = העמוד האחרון */
 const NAME = 'נגה';
 
 const S = [
@@ -114,141 +104,214 @@ const S = [
       'אני רוצה לקשור את החוט שלנו <em>בעצמי</em>.']},
   {u:true, h:'תפתחי את הקופסה',
    p:['יש בה משהו קטן בשבילך.'], next:'פתחתי'},
-  {u:true, two:true, h:'שני חוטים אדומים',
+  {u:true, two:true, end:true, h:'שני חוטים אדומים',
    p:['אחד בשבילך, ואחד בשבילי.',
       'נענוד אותם על היד, כל אחד את שלו.',
-      'וככה החוט האדום שלנו יהיה <em>מחובר לתמיד</em>.']},
-  {u:true, h:'אז יש לי שאלה אחת',
-   p:['רק אני, ואת, ושני חוטים אדומים.']},
-  {u:true, ask:true, h:`${NAME},<br>את רוצה להיות החברה שלי?`},
-  {u:true, done:true, h:'החוט נקשר', p:['את ואני. <em>רשמית</em>.', 'עכשיו נענוד את החוטים.']}
+      'וככה החוט האדום שלנו יהיה <em>מחובר לתמיד</em>.']}
 ];
-const NO_LABELS = ['לא','בטוחה?','נו באמת','החוט לא מסכים','אין כזו אפשרות'];
 
 const $ = s => document.querySelector(s);
-const scene = $('#scene'), svg = $('#thread'), box = $('#box'), nav = $('#nav');
+const scene = $('#scene'), cv = $('#cord'), g = cv.getContext('2d'), box = $('#box'), nav = $('#nav');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NS = 'http://www.w3.org/2000/svg';
-let cur = -1, busy = false, seeds = [];
+let cur = -1, busy = false, seed = [0, 0, .5, .5];
 
-/* ---------- the thread: drawn by hand around the text ---------- */
-function smooth(pts) {   // Catmull-Rom through the points
-  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ` +
-         `${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-  }
-  return d;
+/* ================= the cord =================
+   The path around the text is a 2D curve; every point also gets a height above the paper (z).
+   The cord is drawn in short pieces sorted by height, so where it crosses itself (or where the
+   red and gold cords twist around each other) the higher piece really passes over the lower one.
+   Height also sets the cast shadow, and a fresh piece is lifted and settles, as if laid by hand. */
+const KINDS = {
+  red:  { base: '#c8102e', dark: '#5e0614', light: 'rgba(255,200,200,.6)', twist: 'rgba(60,0,10,.33)' },
+  red2: { base: '#a90c26', dark: '#4d0410', light: 'rgba(255,190,190,.5)', twist: 'rgba(50,0,8,.35)' },
+  gold: { base: '#cfa44a', dark: '#6a4f12', light: 'rgba(255,246,214,.8)', twist: 'rgba(80,55,10,.33)' }
+};
+const LIGHT = [-.45, -.9];   // light comes from the top left
+
+function lead(p, q, d) { const dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy) || 1; return [p[0] + dx / l * d, p[1] + dy / l * d]; }
+function tail(a, b, sag, n = 8) {
+  const o = [];
+  for (let k = 0; k <= n; k++) { const t = k / n; o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + Math.sin(Math.PI * t) * sag]); }
+  return o;
 }
-function tail(from, to, sag, n = 8) {   // a loose piece of string between two points
-  const out = [];
-  for (let k = 0; k <= n; k++) {
-    const t = k / n, s = Math.sin(Math.PI * t) * sag;
-    out.push([from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t + s]);
-  }
-  return out;
-}
-function lead(p, q, d) {   // a point before p, along the line from q through p
-  const dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy) || 1;
-  return [p[0] + dx / l * d, p[1] + dy / l * d];
-}
-function loopPath(r, W, sd, grow) {   // enters from the right, wraps the text once and a bit, leaves to the left
-  const cx = r.x + r.w / 2, cy = r.y + r.h / 2, pad = W < 600 ? 14 : 30;
+function loopPts(r, W, sd, grow) {   // enters from the right, wraps the text once and a bit, leaves to the left
+  const cx = r.x + r.w / 2, cy = r.y + r.h / 2, pad = W < 600 ? 16 : 30;
   const a = (r.w / 2 + pad) * 1.1, b = (r.h / 2 + pad) * 1.16, tilt = (sd[2] - .5) * .05;
-  const g = v => Math.sign(v) * Math.abs(v) ** .55;
-  const t0 = Math.PI / 4, t1 = t0 + Math.PI * 2.5, N = 110, loop = [];
+  const gf = v => Math.sign(v) * Math.abs(v) ** .55;
+  const t0 = Math.PI / 4, t1 = t0 + Math.PI * 2.5, N = 70, loop = [];
   for (let i = 0; i <= N; i++) {
     const t = t0 + (t1 - t0) * i / N, k = 1 + grow * i / N;
     const j = 1 + .03 * Math.sin(2 * t + sd[0]) + .014 * Math.sin(5 * t + sd[1]);
-    const x = a * k * j * g(Math.cos(t)), y = b * k * j * g(Math.sin(t));
+    const x = a * k * j * gf(Math.cos(t)), y = b * k * j * gf(Math.sin(t));
     loop.push([cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt)]);
   }
-  const s = lead(loop[0], loop[1], 40), e = lead(loop[loop.length - 1], loop[loop.length - 2], 40);
-  const inn = tail([W + 40, s[1] + 6 + sd[2] * 14], s, 10);
-  const out = tail(e, [-40, e[1] + 6 + sd[3] * 14], 10);
-  return smooth([...inn, ...loop, ...out]);
+  const s = lead(loop[0], loop[1], 40), e = lead(loop[N], loop[N - 1], 40);
+  return [...tail([W + 60, s[1] + 6 + sd[2] * 14], s, 10), ...loop, ...tail(e, [-60, e[1] + 6 + sd[3] * 14], 10)];
 }
-function heartPath(r, W, sd) {   // the last page: the string ties itself into a heart around the words
-  const cx = r.x + r.w / 2, cy = r.y + r.h / 2 + 4;
-  let s = Math.max((r.w / 2 + 26) / 12.5, (r.h + 40) / 13);
-  s = Math.min(s, (W / 2 - 8) / 16.5);
-  const pts = [];
-  for (let i = 0; i <= 120; i++) {
-    const t = Math.PI + Math.PI * 2 * i / 120;
-    const x = 16 * Math.sin(t) ** 3, y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-    const j = 1 + .012 * Math.sin(4 * t + sd[0]);
-    pts.push([cx + x * s * j, cy + (y - 1.5) * s * j]);
+function catmull(P, sub = 6) {
+  const o = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    for (let k = 0; k < sub; k++) {
+      const t = k / sub, t2 = t * t, t3 = t2 * t;
+      o.push([0, 1].map(d => .5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3)));
+    }
   }
-  // the two ends cross at the tip and hang down a little, like a knot
-  return smooth([lead(pts[0], pts[1], 34 + sd[2] * 10), ...pts, lead(pts[pts.length - 1], pts[pts.length - 2], 34 + sd[3] * 10)]);
+  o.push(P[P.length - 1]);
+  return o;
+}
+function resample(P, step) {   // even spacing along the curve, with normals
+  const x = [], y = [], s = [];
+  let acc = 0, want = 0;
+  for (let i = 1; i < P.length; i++) {
+    const [ax, ay] = P[i - 1], [bx, by] = P[i], l = Math.hypot(bx - ax, by - ay);
+    while (want <= acc + l) { const t = l ? (want - acc) / l : 0; x.push(ax + (bx - ax) * t); y.push(ay + (by - ay) * t); s.push(want); want += step; }
+    acc += l;
+  }
+  const n = x.length, nx = new Float32Array(n), ny = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = x[b] - x[a], dy = y[b] - y[a], l = Math.hypot(dx, dy) || 1;
+    nx[i] = -dy / l; ny[i] = dx / l;
+  }
+  return { x, y, s, nx, ny, n, L: acc };
 }
 
-function drawThread(slide, animate) {
-  const W = scene.clientWidth, H = scene.offsetHeight;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+let cords = [], fading = [], t0 = 0, raf = 0, W = 0, H = 0;
+const DUR = 2.1, LIFT = 26, SETTLE = .32;
+
+function build(slide) {
+  W = scene.clientWidth; H = scene.offsetHeight;
+  const d = Math.min(devicePixelRatio || 1, 2);
+  cv.width = W * d | 0; cv.height = H * d | 0; g.setTransform(d, 0, 0, d, 0, 0);
   const sr = scene.getBoundingClientRect(), br = box.getBoundingClientRect();
   const r = { x: br.left - sr.left, y: br.top - sr.top, w: br.width, h: br.height };
-  svg.querySelectorAll('g').forEach(o => { o.classList.add('gone'); setTimeout(() => o.remove(), 260); });
-  const grp = document.createElementNS(NS, 'g');
-  const strings = slide.two ? [['red', seeds[0], .035, 0], ['red red2', seeds[1], .06, .35]]
-    : slide.u ? [['red', seeds[0], .035, 0], ['gold', seeds[1], .055, .35]] : [['red', seeds[0], .035, 0]];
-  strings.forEach(([cls, sd, grow, delay]) => {
-    const p = document.createElementNS(NS, 'path');
-    p.setAttribute('class', cls);
-    p.setAttribute('d', slide.done ? heartPath(r, W, sd) : loopPath(r, W, sd, grow));
-    p.setAttribute('pathLength', '1');
-    if (animate && !RM) {
-      p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = '1';
-      p.style.transition = `stroke-dashoffset ${slide.done ? 2.4 : 1.9}s cubic-bezier(.45,.05,.3,1) ${delay}s`;
-      requestAnimationFrame(() => requestAnimationFrame(() => p.style.strokeDashoffset = '0'));
-    }
-    grp.append(p);
-  });
-  svg.append(grp);
+  const mob = W < 600;
+  // a cord is two strands twisted together: red with red for the legend, red with gold for us
+  const cord = (sd, zLift, A, B, grow) => {
+    const c = resample(catmull(loopPts(r, W, sd, grow)), 3.2);
+    const zr = c.s.map(s => 1.5 + zLift + 6 * s / c.L + 1.2 * Math.sin(s * .012 + sd[1]));
+    const w = mob ? 2.9 : 3.3, R = w * .55, per = 26;
+    return [[A, 1], [B, -1]].map(([kind, side]) => {
+      const x = new Float32Array(c.n), y = new Float32Array(c.n), z = new Float32Array(c.n);
+      for (let i = 0; i < c.n; i++) {
+        const ph = c.s[i] / per * Math.PI * 2 + (side < 0 ? Math.PI : 0);
+        x[i] = c.x[i] + c.nx[i] * R * Math.sin(ph); y[i] = c.y[i] + c.ny[i] * R * Math.sin(ph);
+        z[i] = zr[i] + R * 1.4 * Math.cos(ph);
+      }
+      return { k: KINDS[kind], x, y, z, s: c.s, nx: c.nx, ny: c.ny, n: c.n, L: c.L, w, born: new Float32Array(c.n).fill(-1) };
+    });
+  };
+  if (slide.two) {   // two separate red strings, one for each of us
+    const other = [seed[1], seed[0], 1 - seed[2], 1 - seed[3]];
+    return [...cord(seed, 0, 'red', 'red2', .02), ...cord(other, 4, 'red', 'red2', .1)];
+  }
+  return cord(seed, 0, 'red', slide.u ? 'gold' : 'red2', .045);
 }
 
-/* ---------- pages ---------- */
+const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+function heightAt(c, i, now) { const b = c.born[i]; return c.z[i] + (b === -1 ? 0 : LIFT * Math.exp(-(now - b) / SETTLE)); }
+
+function paint(list, now, alpha, len) {
+  const pieces = [];
+  for (const c of list) {
+    const vis = len >= 1 ? c.n : c.s.findIndex(s => s > c.L * len);
+    const m = vis < 0 ? c.n : vis;
+    for (let i = 0; i < m; i++) if (c.born[i] === -1) c.born[i] = now;
+    c.m = m;
+    c.h = new Float32Array(m);
+    for (let i = 0; i < m; i++) c.h[i] = heightAt(c, i, now);
+    for (let i = 0; i < m - 1; i += 3) {
+      const j = Math.min(i + 4, m - 1);
+      pieces.push({ c, i, j, z: (c.h[i] + c.h[j]) / 2 });
+    }
+  }
+  g.save(); g.globalAlpha = alpha;
+  // cast shadows on the paper, under everything
+  for (const c of list) {
+    if (c.m < 2) continue;
+    g.save();   // a soft shadow: a wide faint stroke under a narrower, darker one
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath();
+    for (let i = 0; i < c.m; i++) { const h = c.h[i]; const X = c.x[i] + h * .45 + 1, Y = c.y[i] + h * .85 + 1.5; i ? g.lineTo(X, Y) : g.moveTo(X, Y); }
+    g.strokeStyle = 'rgba(70,20,20,.07)'; g.lineWidth = c.w + 5; g.stroke();
+    g.strokeStyle = 'rgba(70,20,20,.12)'; g.lineWidth = c.w + 1.5; g.stroke();
+    g.restore();
+  }
+  // the cord itself, lowest pieces first
+  pieces.sort((a, b) => a.z - b.z);
+  for (const p of pieces) {
+    const { c, i, j } = p, k = c.k, sc = 1 + p.z * .012, w = c.w * sc, hw = w / 2;
+    const line = (dx, dy) => { g.beginPath(); for (let q = i; q <= j; q++) { const X = c.x[q] + dx(q), Y = c.y[q] + dy(q); q === i ? g.moveTo(X, Y) : g.lineTo(X, Y); } };
+    const ends = i === 0 || j === c.m - 1;
+    g.lineCap = ends ? 'round' : 'butt'; g.lineJoin = 'round';
+    line(() => 0, () => 0);
+    g.strokeStyle = k.dark; g.lineWidth = w + 1.3; g.stroke();
+    g.strokeStyle = k.base; g.lineWidth = w; g.stroke();
+    // twisted strands
+    g.beginPath();
+    for (let q = i; q < j; q++) {
+      const tx = c.ny[q], ty = -c.nx[q];
+      g.moveTo(c.x[q] + c.nx[q] * hw * .85 - tx * hw * .7, c.y[q] + c.ny[q] * hw * .85 - ty * hw * .7);
+      g.lineTo(c.x[q] - c.nx[q] * hw * .85 + tx * hw * .7, c.y[q] - c.ny[q] * hw * .85 + ty * hw * .7);
+    }
+    g.strokeStyle = k.twist; g.lineWidth = .9; g.lineCap = 'round'; g.stroke();
+    // light along the top edge
+    const side = q => Math.sign(c.nx[q] * LIGHT[0] + c.ny[q] * LIGHT[1]) || 1;
+    g.lineCap = ends ? 'round' : 'butt';
+    line(q => c.nx[q] * hw * .38 * side(q), q => c.ny[q] * hw * .38 * side(q));
+    g.strokeStyle = k.light; g.lineWidth = Math.max(.8, w * .26); g.stroke();
+  }
+  g.restore();
+}
+
+function frame(ms) {
+  const now = ms / 1000, t = now - t0;
+  g.clearRect(0, 0, W, H);
+  const fadeA = Math.max(0, 1 - t / .3);
+  if (fadeA > 0 && fading.length) paint(fading, now, fadeA, 1);
+  const len = RM ? 1 : ease(Math.min(1, t / DUR));
+  paint(cords, now, 1, len);
+  if (!RM && t < DUR + SETTLE * 5) raf = requestAnimationFrame(frame);
+}
+function drawCord(slide, animate) {
+  cancelAnimationFrame(raf);
+  fading = animate ? cords : [];
+  cords = build(slide);
+  if (!animate || RM) cords.forEach(c => c.born.fill(-100));
+  t0 = performance.now() / 1000;
+  raf = requestAnimationFrame(frame);
+}
+
+/* ================= pages ================= */
 function render(i) {
   const s = S[i];
   document.body.classList.toggle('u', !!s.u);
   let h = s.big ? `<h1 class="big">${s.big}</h1>` : s.h ? `<h2>${s.h}</h2>` : '';
   (s.p || []).forEach(t => h += `<p${s.say ? ' class="say"' : ''}>${t}</p>`);
   box.innerHTML = h;
-  box.classList.toggle('small', !!s.done);
-  document.body.classList.toggle('fin', !!s.done);
   [...box.children].forEach((c, k) => c.style.animationDelay = (.45 + k * .18) + 's');
-
-  document.querySelectorAll('body > .no').forEach(n => n.remove());
-  if (s.ask) nav.innerHTML = `<button class="yes" type="button">כן</button><button class="no" type="button">${NO_LABELS[0]}</button>`;
-  else if (s.done) nav.innerHTML = `<button class="again" type="button">לקרוא שוב מההתחלה</button>`;
-  else nav.innerHTML = (i > 0 ? `<button class="prev" type="button">הקודם</button>` : '') + `<button class="next" type="button">${s.next || 'הבא'}</button>`;
-  const wait = s.ask ? 1.6 : s.done ? 2.6 : .5;
-  [...nav.children].forEach(c => c.style.animationDelay = wait + 's');
+  nav.innerHTML = s.end ? '' : (i > 0 ? `<button class="prev" type="button">הקודם</button>` : '') + `<button class="next" type="button">${s.next || 'הבא'}</button>`;
+  [...nav.children].forEach(c => c.style.animationDelay = '.5s');
   nav.style.pointerEvents = 'none';
-  setTimeout(() => nav.style.pointerEvents = '', RM ? 0 : wait * 1000);
-
+  setTimeout(() => nav.style.pointerEvents = '', RM ? 0 : 500);
   nav.querySelector('.next')?.addEventListener('click', next);
   nav.querySelector('.prev')?.addEventListener('click', prev);
-  nav.querySelector('.again')?.addEventListener('click', () => go(0));
-  if (s.ask) ask();
 }
 function go(i) {
   if (busy || i < 0 || i >= S.length || i === cur) return;
   busy = true;
   const first = cur < 0;
   cur = i;
-  seeds = [0, 1].map(() => [Math.random() * 6.3, Math.random() * 6.3, Math.random(), Math.random()]);
+  seed = [Math.random() * 6.3, Math.random() * 6.3, Math.random(), Math.random()];
   box.classList.add('leaving');
   setTimeout(() => {
     render(i);
     box.classList.remove('leaving');
-    requestAnimationFrame(() => { drawThread(S[i], true); busy = false; });
     if (!first) scrollTo({ top: 0 });
+    requestAnimationFrame(() => { drawCord(S[i], true); busy = false; });
   }, first ? 0 : 230);
 }
-const next = () => { if (!S[cur].ask && !S[cur].done) go(cur + 1); };
-const prev = () => { if (cur > 0 && !S[cur].done) go(cur - 1); };
+const next = () => { if (!S[cur].end) go(cur + 1); };
+const prev = () => { if (cur > 0 && !S[cur].end) go(cur - 1); };
 
 addEventListener('keydown', e => {
   if (e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
@@ -261,34 +324,11 @@ addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
   if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) dx > 0 ? next() : prev();
 });
-let rz;
-addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => cur >= 0 && drawThread(S[cur], false), 120); });
-
-/* ---------- the question ---------- */
-function ask() {
-  const yes = nav.querySelector('.yes'), no = nav.querySelector('.no');
-  let n = 0;
-  yes.onclick = () => go(cur + 1);
-  const dodge = e => {
-    e.preventDefault(); e.stopPropagation();
-    n++;
-    yes.style.setProperty('--s', (1 + n * .12).toFixed(2));
-    if (n >= NO_LABELS.length) { no.remove(); return; }
-    no.textContent = NO_LABELS[n];
-    if (no.parentNode !== document.body) {
-      const r = no.getBoundingClientRect();
-      no.classList.add('flee'); no.style.left = r.left + 'px'; no.style.top = r.top + 'px';
-      document.body.append(no);
-    }
-    requestAnimationFrame(() => {
-      no.style.left = 16 + Math.random() * Math.max(10, innerWidth - no.offsetWidth - 32) + 'px';
-      no.style.top = 16 + Math.random() * Math.max(10, innerHeight - no.offsetHeight - 32) + 'px';
-    });
-  };
-  no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(e); });
-  no.addEventListener('touchstart', dodge, { passive: false });
-  no.addEventListener('click', dodge);
-}
+let rz, lastW = innerWidth;
+addEventListener('resize', () => {
+  clearTimeout(rz);
+  rz = setTimeout(() => { if (cur >= 0 && Math.abs(innerWidth - lastW) + Math.abs(scene.offsetHeight - H) > 2) { lastW = innerWidth; drawCord(S[cur], false); } }, 150);
+});
 
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => go(0));
 setTimeout(() => cur < 0 && go(0), 1500);
