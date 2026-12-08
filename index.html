@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>החוט האדום</title>
-<meta name="claude:search" content="A quiet Hebrew story page about the red string of fate theory, read one page at a time with previous and next buttons. On a warm paper background, a red thread draws itself around each page's text and wraps it, joined by a gold thread when the story turns personal, and ending with a question.">
+<meta name="claude:search" content="A quiet Hebrew story page about the red string of fate theory, meant to be read aloud one page at a time with previous and next buttons. On a warm paper background, a red thread draws itself around each page's text and wraps it, joined by a gold thread when the story turns personal, and ending with a question.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
@@ -26,6 +26,7 @@ button{touch-action:manipulation}
 #thread path{fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1.5px 1px rgba(60,10,15,.22))}
 #thread .red{stroke:var(--red);stroke-width:2.6}
 #thread .gold{stroke:var(--gold);stroke-width:2.1}
+#thread .red2{stroke:#a50d27;stroke-width:2.3}
 #thread g{transition:opacity .25s}
 #thread g.gone{opacity:0}
 
@@ -73,14 +74,19 @@ em{font-style:normal;font-weight:600;color:var(--acc)}
 /* ===== כאן עורכים =====
    NAME = איך לפנות אליה בשאלה האחרונה (אפשר לשים את השם שלה)
    u:true = עמוד שלנו (חוט אדום + חוט זהב) · בלי u = עמוד על התאוריה (חוט אדום)
+   two:true = שני חוטים אדומים · next = טקסט אחר לכפתור ״הבא״
    h = כותרת · p = פסקאות · <em>מילה</em> = הדגשה */
 const NAME = 'יפה שלי';
 
 const S = [
+  {big:'תקראי בקול'},
   {big:'תאוריית החוט האדום'},
+  {h:'מה זה בעצם החוט האדום?',
+   p:['זו אגדה סינית עתיקה, בת יותר מאלף שנה.',
+      'לפי האגדה, כל אחד מאיתנו נולד עם <em>חוט אדום</em> שאי אפשר לראות, והוא קושר אותו לאדם אחד שנועד לו.']},
   {h:'הזקן שמתחת לירח',
-   p:['בסין העתיקה סיפרו על <em>יואה לאו</em>, אל זקן שיושב בלילות מתחת לירח, ובידו ספר שבו כתובים כל הזוגות שעוד ייפגשו.',
-      'בכל לילה הוא קושר <em>חוט אדום</em> ודק בין שני אנשים שנועדו זה לזו.']},
+   p:['מספרים על <em>יואה לאו</em>, אל זקן שיושב בלילות מתחת לירח, ובידו ספר שבו כתובים כל הזוגות שעוד ייפגשו.',
+      'בכל לילה הוא יוצא וקושר את החוט בין שני אנשים שנועדו זה לזו.']},
   {h:'הוא יכול להימתח ולהסתבך, אבל לא להיקרע',
    p:['לא משנה כמה רחוק הם נולדו, ולא כמה פעמים כמעט פספסו זה את זו.',
       'החוט פשוט מתקצר, לאט ובסבלנות, עד שיום אחד הם עומדים זה מול זו.']},
@@ -88,11 +94,11 @@ const S = [
    p:['מספרים על בחור בשם <em>וויי גו</em>, ששמע מהזקן מי האהבה שנועדה לו, ועשה הכול כדי לברוח מזה.',
       'שנים אחר כך הוא פגש מישהי במקרה והתאהב בה בכל ליבו, ורק אז גילה שזו בדיוק היא.',
       'החוט לא התווכח איתו. הוא פשוט חיכה.']},
-  {h:'למה דווקא הזרת?',
-   p:['ביפן מאמינים שהחוט קשור לזרת, כי עורק דק עובר מהלב ישר אליה.',
-      'כך שמי שקשור אלייך בחוט האדום, קשור בעצם <em>ישר ללב שלך</em>.']},
-  {h:'כל אחד נולד עם חוט כזה',
-   p:['האגדה לא מבטיחה שיהיה קל או מהר.',
+  {h:'החוט שמחובר ללב',
+   p:['לפי האגדה, החוט נקשר לזרת, כי עורק דק עובר מהלב ישר אליה.',
+      'כלומר, החוט האדום לא קשור רק ליד. <em>הוא מחובר ללב</em>.']},
+  {h:'זו רק אגדה, נכון?',
+   p:['אגדה לא מבטיחה שיהיה קל, ולא שיהיה מהר.',
       'היא מבטיחה רק שבקצה השני של החוט, <em>מישהו כבר מחכה</em>.']},
   {u:true, h:'ועכשיו, הסיפור שלנו',
    p:['שמת לב שהצטרף חוט של זהב?',
@@ -110,10 +116,16 @@ const S = [
   {u:true, h:'לא צריך ספר ישן כדי לדעת',
    p:['אם יש לי חוט אדום קשור לזרת, אין לי ספק לאן הוא מוביל.',
       'הוא הוביל אותי עד לכאן. <em>אלייך</em>.']},
+  {u:true, h:'תפתחי את הקופסה',
+   p:['יש בה משהו קטן בשבילך.'], next:'פתחתי'},
+  {u:true, two:true, h:'שני חוטים אדומים',
+   p:['אחד בשבילך, ואחד בשבילי.',
+      'נענוד אותם על היד, כל אחד את שלו.',
+      'וככה החוט האדום שלנו יהיה <em>מחובר לתמיד</em>.']},
   {u:true, h:'אז יש לי שאלה אחת',
-   p:['רק אני, ואת, וחוט אחד שמחכה שנקשור אותו <em>ביחד</em>.']},
+   p:['רק אני, ואת, ושני חוטים אדומים.']},
   {u:true, ask:true, h:`${NAME},<br>את רוצה להיות החברה שלי?`},
-  {u:true, done:true, h:'החוט נקשר', p:['את ואני. <em>רשמית</em>.']}
+  {u:true, done:true, h:'החוט נקשר', p:['את ואני. <em>רשמית</em>.', 'עכשיו נענוד את החוטים.']}
 ];
 const NO_LABELS = ['לא','בטוחה?','נו באמת','החוט לא מסכים','אין כזו אפשרות'];
 
@@ -183,7 +195,8 @@ function drawThread(slide, animate) {
   const r = { x: br.left - sr.left, y: br.top - sr.top, w: br.width, h: br.height };
   svg.querySelectorAll('g').forEach(o => { o.classList.add('gone'); setTimeout(() => o.remove(), 260); });
   const grp = document.createElementNS(NS, 'g');
-  const strings = slide.u ? [['red', seeds[0], .035, 0], ['gold', seeds[1], .055, .35]] : [['red', seeds[0], .035, 0]];
+  const strings = slide.two ? [['red', seeds[0], .035, 0], ['red red2', seeds[1], .06, .35]]
+    : slide.u ? [['red', seeds[0], .035, 0], ['gold', seeds[1], .055, .35]] : [['red', seeds[0], .035, 0]];
   strings.forEach(([cls, sd, grow, delay]) => {
     const p = document.createElementNS(NS, 'path');
     p.setAttribute('class', cls);
@@ -213,7 +226,7 @@ function render(i) {
   document.querySelectorAll('body > .no').forEach(n => n.remove());
   if (s.ask) nav.innerHTML = `<button class="yes" type="button">כן</button><button class="no" type="button">${NO_LABELS[0]}</button>`;
   else if (s.done) nav.innerHTML = `<button class="again" type="button">לקרוא שוב מההתחלה</button>`;
-  else nav.innerHTML = (i > 0 ? `<button class="prev" type="button">הקודם</button>` : '') + `<button class="next" type="button">הבא</button>`;
+  else nav.innerHTML = (i > 0 ? `<button class="prev" type="button">הקודם</button>` : '') + `<button class="next" type="button">${s.next || 'הבא'}</button>`;
   const wait = s.ask ? 1.6 : s.done ? 2.6 : .5;
   [...nav.children].forEach(c => c.style.animationDelay = wait + 's');
   nav.style.pointerEvents = 'none';
