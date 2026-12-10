@@ -34,15 +34,19 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
   padding:0 max(6vw,20px);text-align:center;opacity:0;transform:scale(1.03);transition:opacity .9s ease,transform 4s ease;pointer-events:none;
   font:600 clamp(30px,5.4vw,54px)/1.25 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.6)}
 #card.on{opacity:1;transform:none}
-#card small{display:block;margin-bottom:10px;font:400 clamp(16px,1.9vw,20px)/1.4 'Assistant',sans-serif;color:var(--gold)}
+#card small{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 16px rgba(0,0,0,.6);display:block;margin-bottom:10px;font:400 clamp(16px,1.9vw,20px)/1.4 'Assistant',sans-serif;color:var(--gold)}
 #card .t{display:block;font:700 clamp(84px,17vw,170px)/1 'Frank Ruhl Libre',serif;color:var(--cream)}
+#card.chap::before,#card.chap::after,#card.title::after{content:'';display:block;width:min(170px,44vw);height:10px;margin:14px 0;
+  background:radial-gradient(circle,var(--gold) 2.4px,transparent 3px) center/10px 10px no-repeat,linear-gradient(90deg,transparent,rgba(246,199,107,.85),transparent) center/100% 1px no-repeat}
+#card.chap::before{margin:0 0 16px}
+#card.chap small{letter-spacing:.18em}
 #card.title small{margin:14px 0 0;font:600 clamp(26px,4vw,40px)/1.2 'Frank Ruhl Libre',Georgia,serif}
 #card.chap{font-size:clamp(36px,6vw,60px)}
 #card.love{font-weight:500;font-size:clamp(28px,4.8vw,50px)}
 #card.big{font-weight:500;font-size:clamp(30px,5vw,52px)}
 #card.end{font-weight:700;font-size:clamp(46px,9vw,96px);color:var(--cream)}
 #card.end small{font-size:clamp(18px,2.2vw,24px);margin:16px 0 0}
-#card.wow{justify-content:flex-start;padding-top:clamp(10px,4vh,50px);font:700 clamp(64px,14vw,130px)/1 'Frank Ruhl Libre',Georgia,serif;color:var(--gold);text-shadow:0 0 30px rgba(246,199,107,.5),0 3px 18px rgba(0,0,0,.7)}
+#card.wow{justify-content:flex-start;padding-top:clamp(10px,4vh,50px);font:700 clamp(64px,14vw,130px)/1 'Frank Ruhl Libre',Georgia,serif;filter:drop-shadow(0 0 22px rgba(246,199,107,.55))}
 #card.low{justify-content:flex-end;padding-bottom:clamp(24px,7vh,80px)}
 .tbl #card,#card.hi{justify-content:flex-start;padding-top:clamp(20px,7vh,90px)}
 #card.hi{padding-top:clamp(24px,9vh,110px)}
@@ -51,6 +55,7 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 #sub{position:absolute;left:0;right:0;bottom:calc(var(--bar) + clamp(14px,4vh,40px));z-index:4;margin:auto;width:min(32em,calc(100vw - 32px));text-align:center;
   font:500 clamp(22px,2.7vw,30px)/1.5 'Assistant',sans-serif;color:#f6ead4;text-shadow:0 1px 3px #000,0 2px 14px rgba(0,0,0,.8);opacity:0;transition:opacity .6s;pointer-events:none;text-wrap:balance}
 #sub.on{opacity:1}
+#sub::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:150%;height:260%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(8,4,10,.62),rgba(8,4,10,.3) 55%,transparent);pointer-events:none}
 #sub small{display:block;margin-bottom:6px;font:600 clamp(25px,3.2vw,35px)/1.3 'Frank Ruhl Libre',Georgia,serif;color:var(--gold)}
 #act{position:absolute;left:0;right:0;top:calc(var(--bar) + clamp(70px,16vh,170px));z-index:4;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity .8s}
 #act.on{opacity:1;pointer-events:auto}
@@ -70,9 +75,22 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 /* candles */
 #table{position:absolute;left:0;right:0;bottom:var(--bar);z-index:2;display:flex;justify-content:center;opacity:0;transition:opacity 2.4s;pointer-events:none}
 .tbl #table{opacity:1;pointer-events:auto}
-#candles{position:relative;z-index:1;display:block;overflow:visible;height:clamp(150px,36vh,330px);width:auto;max-width:80vw;margin-bottom:20px;cursor:pointer}
-.cloth{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#efe6d8,#d9ccb8 60%,#bfae96)}
-.lit .cloth{background:linear-gradient(#fff6e6,#f0dfc2 60%,#d8c09c)}
+#candles{position:relative;z-index:1;display:block;overflow:visible;height:clamp(150px,36vh,330px);width:auto;max-width:72vw;margin-bottom:calc(var(--cloth) * .42);cursor:pointer}
+:root{--cloth:clamp(64px,10.5vh,100px)}
+.cloth{position:absolute;left:0;right:0;bottom:0;height:var(--cloth);display:flex;flex-direction:column}
+.cloth i{display:block}
+.ct{height:58%;background:linear-gradient(#d9cfbd,#f4ecdf 85%,#fbf6ec);position:relative}
+.ct::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 46% 120% at 50% 0,rgba(255,196,110,.55),transparent 70%);opacity:0;transition:opacity 2.5s}
+.lit .ct::after{opacity:1}
+.cf{flex:1;border-top:3px double #b98d3c;background:repeating-linear-gradient(90deg,rgba(60,40,20,.10) 0,rgba(255,255,255,.10) 14px,rgba(60,40,20,.10) 30px),linear-gradient(#e9dfcd,#c7b597)}
+.cf::before{content:'';display:block;height:7px;margin-top:4px;background:radial-gradient(circle,#c39a48 1.4px,transparent 1.9px) 0 0/10px 7px repeat-x}
+.cloth,#cup,#challah{filter:brightness(.4) saturate(.7);transition:filter 2.8s}
+#candles{filter:brightness(.6) saturate(.8);transition:filter 1.6s}
+.lit .cloth,.lit #cup,.lit #challah{filter:sepia(.12)}
+.l1 #candles{filter:none}
+#cup,#challah{position:absolute;z-index:1;height:auto;overflow:visible}
+#cup{left:5vw;bottom:calc(var(--cloth) * .3);width:min(15vw,90px)}
+#challah{right:1vw;bottom:calc(var(--cloth) * .24);width:min(33vw,210px)}
 .flame{opacity:0;transform:scale(.15);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .5s,transform .9s cubic-bezier(.2,.9,.3,1.2)}
 .l1 .f1,.l2 .f2{opacity:1;transform:none}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.2s ease-in-out infinite}
@@ -92,6 +110,7 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 #roll dd{margin:0 0 22px;font:500 clamp(21px,2.6vw,26px)/1.4 'Frank Ruhl Libre',serif;color:#f4efe8}
 #roll p{margin:0 auto 54px;width:min(26em,calc(100vw - 40px));color:#cfc6c0;font-size:18px;line-height:1.7}
 
+#stage #card .t,#stage #card.end,#stage #card.wow,#stage #roll .h{background:linear-gradient(180deg,#fffaf0 0%,#f8e2b0 38%,#e9b65e 62%,#fff0cc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 16px rgba(0,0,0,.65))}
 #pc{position:absolute;left:0;right:0;bottom:var(--bar);z-index:4;height:clamp(76px,12vh,110px);padding:0 20px;display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance;font:600 clamp(21px,2.8vw,30px)/1.35 'Frank Ruhl Libre',Georgia,serif;color:var(--gold);
   opacity:0;transition:opacity 1.2s;pointer-events:none}
 #pc.on{opacity:1;animation:pcp 2.6s ease-in-out infinite}
@@ -103,8 +122,9 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 .cl{left:0}.cr{right:0}
 .val{position:absolute;top:0;left:0;right:0;height:8vh;z-index:9;background:repeating-linear-gradient(90deg,#5c0614 0,#8e0d22 3%,#5c0614 6%);
   border-bottom:4px solid #b98d3c;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform 2.4s cubic-bezier(.65,0,.25,1)}
+.val::after{content:'';position:absolute;left:0;right:0;top:100%;height:14px;background:repeating-linear-gradient(90deg,#d9b25c 0 2px,#8a6424 2px 3px,transparent 3px 6px);-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.4));mask-image:linear-gradient(#000,rgba(0,0,0,.4))}
 .open .cl{transform:translateX(-102%)}.open .cr{transform:translateX(102%)}.open .val{transform:translateY(-110%)}
-#gate{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;transition:opacity 1s}
+#gate{position:absolute;inset:0;z-index:10;background:radial-gradient(ellipse 80% 55% at 50% 42%,rgba(255,214,160,.26),transparent 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;transition:opacity 1s}
 .gone #gate{opacity:0;pointer-events:none}
 .ticket{position:relative;display:flex;width:min(580px,92vw);background:var(--cream);color:#3a1018;border-radius:10px;transform:rotate(-2deg);
   box-shadow:0 30px 60px rgba(0,0,0,.55);opacity:0;animation:drop 1.4s .3s cubic-bezier(.2,.8,.2,1) forwards}
@@ -172,7 +192,23 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
       <g transform="translate(120 88)"><g class="flame f1"><g class="fl"><use href="#fpath" fill="url(#flm)"/><ellipse cx="0" cy="-6" rx="2.6" ry="5" fill="#7fa6ff" opacity=".55"/></g></g></g>
       <g transform="translate(240 88)"><g class="flame f2"><g class="fl"><use href="#fpath" fill="url(#flm)"/><ellipse cx="0" cy="-6" rx="2.6" ry="5" fill="#7fa6ff" opacity=".55"/></g></g></g>
     </svg>
-    <div class="cloth"></div>
+    <div class="cloth"><i class="ct"></i><i class="cf"></i></div>
+    <svg id="cup" viewBox="0 0 60 112" aria-hidden="true">
+      <defs>
+        <linearGradient id="silver" x1="0" x2="1"><stop offset="0" stop-color="#5f5b63"/><stop offset=".28" stop-color="#f6f3ef"/><stop offset=".5" stop-color="#bdb7b2"/><stop offset=".78" stop-color="#8c8790"/><stop offset="1" stop-color="#4c4852"/></linearGradient>
+      </defs>
+      <ellipse cx="30" cy="107" rx="26" ry="4" fill="url(#shade)"/>
+      <path d="M13,105 Q13,97 24,95 L36,95 Q47,97 47,105 Q30,109 13,105Z" fill="url(#silver)"/>
+      <path d="M26.5,95 C27.5,84 28.5,75 27.5,67 L32.5,67 C31.5,75 32.5,84 33.5,95Z" fill="url(#silver)"/>
+      <ellipse cx="30" cy="80" rx="4.6" ry="2.2" fill="#e4e0dc"/>
+      <path d="M7,12 L53,12 C53,40 47,58 33,65 L27,65 C13,58 7,40 7,12Z" fill="url(#silver)"/>
+      <path d="M9,26 L51,26 M10,31 L50,31" stroke="#7c7780" stroke-width=".8"/>
+      <path d="M14,20 C15,36 18,48 25,57" stroke="#fff" stroke-opacity=".6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="30" cy="12" rx="23" ry="4.2" fill="#cfc9c3"/>
+      <ellipse cx="30" cy="12.8" rx="20.5" ry="3.1" fill="#6e0a1c"/>
+      <ellipse cx="25" cy="12.4" rx="7" ry="1" fill="#c8102e" opacity=".7"/>
+    </svg>
+    <svg id="challah" viewBox="0 0 172 86" aria-hidden="true"></svg>
   </div>
   <div id="card" aria-live="polite"></div>
   <div id="sub" aria-live="polite"></div>
@@ -287,6 +323,20 @@ const CREDITS = [
 /* ====================================================== */
 
 const $ = s => document.querySelector(s);
+{
+  let lobes = '', seeds = '';
+  for (let k = 0; k < 6; k++) lobes += `<use href="#lobe" transform="translate(${36 + k * 20} 54) rotate(${k % 2 ? -34 : 34}) scale(${1.12 - Math.abs(k - 2.5) * .1})"/>`;
+  for (let k = 0; k < 5; k++) lobes += `<use href="#lobe" transform="translate(${46 + k * 20} 37) rotate(${k % 2 ? 30 : -30}) scale(${.95 - Math.abs(k - 2) * .1})"/>`;
+  for (let k = 0; k < 3; k++) lobes += `<use href="#lobe" transform="translate(${66 + k * 20} 24) rotate(${k % 2 ? -26 : 26}) scale(${.72 - Math.abs(k - 1) * .08})"/>`;
+  for (let k = 0; k < 44; k++) { const x = (30 + (k * 37) % 112).toFixed(1), y = (22 + (k * 13) % 40).toFixed(1); if ((y < 30 && (x < 58 || x > 114)) || (y < 44 && (x < 34 || x > 138))) continue; seeds += `<ellipse cx="${x}" cy="${y}" rx="1.4" ry=".75" transform="rotate(${k * 47 % 180} ${x} ${y})"/>`; }
+  document.querySelector('#challah').innerHTML = `<defs>
+    <radialGradient id="crust" cx=".42" cy=".3" r=".75"><stop offset="0" stop-color="#ffd896"/><stop offset=".4" stop-color="#d98d3a"/><stop offset="1" stop-color="#7a3c10"/></radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a3c"/><stop offset="1" stop-color="#4a2c16"/></linearGradient>
+    <g id="lobe"><ellipse rx="18" ry="12.5" fill="url(#crust)" stroke="#6b3410" stroke-opacity=".4" stroke-width=".9"/><ellipse cx="-4" cy="-5" rx="8" ry="3" fill="#fff6dc" opacity=".45"/></g></defs>
+    <ellipse cx="86" cy="82" rx="84" ry="4.5" fill="url(#shade)"/>
+    <rect x="4" y="68" width="164" height="12" rx="5" fill="url(#wood)"/><rect x="4" y="68" width="164" height="3" rx="1.5" fill="#b8865a"/>
+    ${lobes}<g fill="#fff3d6" opacity=".85">${seeds}</g>`;
+}
 const stage = $('#stage'), cardEl = $('#card'), subEl = $('#sub'), actEl = $('#act');
 $('#tkName').textContent = NAME;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -322,6 +372,7 @@ function size() {
   const d = Math.min(1.5, devicePixelRatio || 1);
   W = cv.clientWidth; H = cv.clientHeight;
   cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  if (W) buildSky();
 }
 const sizeObs = new ResizeObserver(size); sizeObs.observe(cv);
 
@@ -348,9 +399,9 @@ const mix = (A, B, p) => A.map((v, i) => Math.round(lerp(v, B[i], p)));
 const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
 const SKY = [
-  [[118, 150, 192], [236, 186, 140], [246, 166, 108]],
-  [[50, 34, 86], [180, 82, 116], [238, 146, 90]],
-  [[12, 8, 24], [34, 17, 48], [78, 36, 62]]
+  [[96, 138, 196], [240, 190, 150], [255, 178, 112]],
+  [[46, 34, 104], [196, 86, 120], [255, 150, 84]],
+  [[8, 10, 32], [24, 20, 58], [70, 36, 72]]
 ];
 const STARS = Array.from({length: 140}, () => ({x: rnd(), y: rnd() * rnd(), r: .4 + rnd() * 1.2, o: .3 + rnd() * .7, p: rnd() * 6}));
 const CITY = [];
@@ -358,9 +409,89 @@ for (let x = -.02, i = 0; x < 1.02; i++) {
   const w = .035 + rnd() * .07, h = .07 + rnd() * .2;
   CITY.push({x, w, h, i, boiler: rnd() < .55, bx: rnd()}); x += w + rnd() * .006;
 }
+const FAR = [];
+for (let x = -.02, i = 0; x < 1.02; i++) {
+  const w = .02 + rnd() * .045, h = .1 + rnd() * .2;
+  FAR.push({x, w, h, i: i + 50, ant: rnd() < .35, dome: false}); x += w + rnd() * .012;
+}
+FAR[Math.floor(FAR.length * .62)].dome = true;
+const TALL = CITY.slice().sort((a, b) => b.h - a.h).slice(0, 3);
+const PALMS = [{x: .06, h: .2, lean: .12}, {x: .15, h: .15, lean: -.08}, {x: .9, h: .22, lean: -.1}];
+const BIRDS = Array.from({length: 6}, (_, i) => ({dx: i * .035 + rnd() * .02, dy: (i % 2) * .012 + rnd() * .02, ph: rnd() * 6, s: .8 + rnd() * .5}));
+const BRIGHT = STARS.filter((_, i) => i % 11 === 0);
+let birdX = 0, cloudX = 0;
 const BOKEH = Array.from({length: 26}, () => ({x: rnd(), y: rnd(), r: 14 + rnd() * 46, v: .006 + rnd() * .014, c: rnd() < .7 ? [255, 196, 120] : [255, 140, 150]}));
 let leaderNum = 3, leaderT = 0, last = performance.now();
 
+/* pre-rendered: the milky way and three tints of clouds */
+let MW = null, CLOUDS = null;
+function layer(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return c; }
+function buildSky() {
+  let r = 7;
+  const R = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  MW = layer(W, H * .85); const m = MW.getContext('2d');
+  m.translate(W * .5, H * .4); m.rotate(-.95);
+  for (let i = 0; i < 9; i++) {
+    const x = (R() - .5) * H * 1.1, y = (R() - .5) * W * .12, rr = W * (.12 + R() * .16);
+    const g = m.createRadialGradient(x, y, 0, x, y, rr);
+    const col = i % 3 ? '190,170,255' : '255,190,210';
+    g.addColorStop(0, `rgba(${col},.075)`); g.addColorStop(1, `rgba(${col},0)`);
+    m.fillStyle = g; m.beginPath(); m.arc(x, y, rr, 0, 7); m.fill();
+  }
+  for (let i = 0; i < 900; i++) {
+    const g = (R() + R() + R() - 1.5) / 1.5;
+    m.fillStyle = `rgba(255,${235 + R() * 20 | 0},${220 + R() * 35 | 0},${.15 + R() * .55})`;
+    m.fillRect((R() - .5) * H * 1.2, g * W * .16, R() < .9 ? .8 : 1.4, R() < .9 ? .8 : 1.4);
+  }
+  CLOUDS = [[255, 226, 214], [255, 140, 100], [64, 48, 84]].map(col => {
+    const c = layer(W + 500, H * .5), k = c.getContext('2d');
+    r = 21;
+    for (let s = 0; s < 8; s++) {
+      const y0 = H * (.03 + R() * .4), x0 = R() * (W + 300), L = W * (.3 + R() * .55), t = 5 + R() * 12;
+      for (let j = 0; j < 34; j++) {
+        const x = x0 + L * j / 34 + (R() - .5) * 20, y = y0 + Math.sin(j / 5 + s) * 3 + (R() - .5) * t * .6;
+        const rx = t * (2 + R() * 2.5), g = k.createRadialGradient(x, y, 0, x, y, rx);
+        g.addColorStop(0, `rgba(${col},${.1 + R() * .08})`); g.addColorStop(1, `rgba(${col},0)`);
+        k.fillStyle = g; k.beginPath(); k.ellipse(x, y, rx, rx * .38, 0, 0, 7); k.fill();
+      }
+    }
+    return c;
+  });
+}
+function sparkle(x, y, L, a, rot = 0) {
+  if (a < .01) return;
+  cx.save(); cx.translate(x, y); cx.rotate(rot); cx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 2; k++) {
+    const g = cx.createLinearGradient(-L, 0, L, 0);
+    g.addColorStop(0, 'rgba(255,236,210,0)'); g.addColorStop(.5, `rgba(255,250,240,${a})`); g.addColorStop(1, 'rgba(255,236,210,0)');
+    cx.fillStyle = g; cx.fillRect(-L, -.6, L * 2, 1.2); cx.rotate(Math.PI / 2);
+  }
+  cx.restore();
+}
+function heartPath(x, y, s) {
+  cx.beginPath();
+  for (let q = 0; q <= 48; q++) { const [hx, hy] = heartPt(q / 48 * Math.PI * 2); q ? cx.lineTo(x + hx * s, y + hy * s) : cx.moveTo(x + hx * s, y + hy * s); }
+  cx.closePath();
+}
+function palm(x, base, h, lean, col) {
+  const top = [x + lean * h, base - h];
+  cx.strokeStyle = col; cx.fillStyle = col; cx.lineCap = 'round';
+  cx.lineWidth = Math.max(3, h * .045); cx.beginPath(); cx.moveTo(x, base); cx.quadraticCurveTo(x + lean * h * .2, base - h * .55, top[0], top[1]); cx.stroke();
+  for (let k = 0; k < 9; k++) {
+    const a = -Math.PI * (1.08 - k * .145), L = h * (.46 + .07 * Math.cos(k * 1.7));
+    const T = [top[0] + Math.cos(a) * L, top[1] + Math.sin(a) * L * .5 + L * .5];
+    const C = [top[0] + Math.cos(a) * L * .55, top[1] + Math.sin(a) * L * .7 - L * .08];
+    const q = u => [(1 - u) ** 2 * top[0] + 2 * (1 - u) * u * C[0] + u * u * T[0], (1 - u) ** 2 * top[1] + 2 * (1 - u) * u * C[1] + u * u * T[1]];
+    cx.lineWidth = Math.max(1.2, h * .012); cx.beginPath(); cx.moveTo(top[0], top[1]); cx.quadraticCurveTo(C[0], C[1], T[0], T[1]); cx.stroke();
+    cx.lineWidth = Math.max(1, h * .008); cx.beginPath();
+    for (let u = .12; u < .98; u += .07) {
+      const [px, py] = q(u), [nx, ny] = q(u + .01), ang = Math.atan2(ny - py, nx - px), ll = h * .085 * Math.sin(Math.PI * Math.min(1, u * 1.15));
+      for (const d of [1, -1]) { const b = ang + d * 1.05; cx.moveTo(px, py); cx.lineTo(px + Math.cos(b) * ll, py + Math.abs(Math.sin(b)) * ll * .9 + ll * .25); }
+    }
+    cx.stroke();
+  }
+  cx.beginPath(); cx.arc(top[0], top[1] + 2, h * .03, 0, 7); cx.fill();
+}
 function draw(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   tick(now);
@@ -372,9 +503,20 @@ function draw(now) {
   cx.fillStyle = g; cx.fillRect(0, 0, W, H);
   const hor = H * (.74 + st.cam * .32);
 
-  if (st.stars > .01) for (const t of STARS) {
-    cx.fillStyle = `rgba(255,248,236,${st.stars * t.o * (.6 + .4 * Math.sin(now / 900 + t.p))})`;
-    cx.beginPath(); cx.arc(t.x * W, t.y * H * .8 + st.cam * H * .06, t.r, 0, 7); cx.fill();
+  const night = Math.max(0, Math.min(1, (st.sky - .5) * 2));
+  if (st.stars > .01) {
+    if (MW) { cx.globalAlpha = st.stars * .9; cx.drawImage(MW, 0, st.cam * H * .06, W, H * .85); cx.globalAlpha = 1; }
+    for (const t of STARS) {
+      cx.fillStyle = `rgba(255,248,236,${st.stars * t.o * (.6 + .4 * Math.sin(now / 900 + t.p))})`;
+      cx.beginPath(); cx.arc(t.x * W, t.y * H * .8 + st.cam * H * .06, t.r, 0, 7); cx.fill();
+    }
+    for (const t of BRIGHT) sparkle(t.x * W, t.y * H * .8 + st.cam * H * .06, 5 + t.r * 3, st.stars * .7 * (.5 + .5 * Math.sin(now / 700 + t.p)));
+  }
+  if (CLOUDS && night < 1) {
+    cloudX = Math.min(480, cloudX + dt * 4);
+    const y = H * .1 + st.cam * H * .3, set = Math.max(0, 1 - Math.abs(st.sky - .42) / .3);
+    for (const [k, a] of [[0, (1 - night) * (1 - set * .6)], [1, set * .9], [2, night * .8]]) if (a > .01) { cx.globalAlpha = a; cx.drawImage(CLOUDS[k], -cloudX, y, W + 500, H * .5); }
+    cx.globalAlpha = 1;
   }
   if (st.venus > .01) {
     const vx = W * .7, vy = H * .27, R = Math.max(W, H) * .08;
@@ -382,15 +524,52 @@ function draw(now) {
     g.addColorStop(0, `rgba(255,250,240,${st.venus})`); g.addColorStop(.06, `rgba(255,236,210,${.8 * st.venus})`);
     g.addColorStop(.25, `rgba(255,214,176,${.18 * st.venus})`); g.addColorStop(1, 'rgba(255,214,176,0)');
     cx.fillStyle = g; cx.beginPath(); cx.arc(vx, vy, R, 0, 7); cx.fill();
+    const tw = .85 + .15 * Math.sin(now / 520);
+    sparkle(vx, vy, R * .95 * tw, st.venus * .9);
+    sparkle(vx, vy, R * .45 * tw, st.venus * .45, Math.PI / 4);
   }
   if (st.sky < .8) {
-    const sx = W * .3, sy = hor - H * .3 + st.sky * H * .45, R = Math.min(W, H) * .07, a = 1 - st.sky / .8;
-    g = cx.createRadialGradient(sx, sy, R * .5, sx, sy, R * 6);
-    g.addColorStop(0, `rgba(255,214,150,${.55 * a})`); g.addColorStop(1, 'rgba(255,170,110,0)');
+    const sx = W * .3, sy = hor - H * .3 + st.sky * H * .45, R = Math.min(W, H) * .075, a = 1 - st.sky / .8;
+    g = cx.createRadialGradient(sx, sy, R * .5, sx, sy, R * 7);
+    g.addColorStop(0, `rgba(255,214,150,${.6 * a})`); g.addColorStop(.4, `rgba(255,170,110,${.18 * a})`); g.addColorStop(1, 'rgba(255,150,100,0)');
     cx.fillStyle = g; cx.fillRect(0, 0, W, H);
-    cx.fillStyle = `rgba(255,236,200,${a})`; cx.beginPath(); cx.arc(sx, sy, R, 0, 7); cx.fill();
+    const edge = mix([255, 214, 150], [255, 112, 70], Math.min(1, st.sky * 1.6));
+    g = cx.createRadialGradient(sx - R * .25, sy - R * .25, 0, sx, sy, R);
+    g.addColorStop(0, `rgba(255,252,236,${a})`); g.addColorStop(.6, `rgba(255,236,190,${a})`); g.addColorStop(1, rgb(edge, a));
+    cx.fillStyle = g; cx.beginPath(); cx.arc(sx, sy, R, 0, 7); cx.fill();
+  }
+  const hg = Math.sin(Math.min(1, st.sky / .85) * Math.PI) * .75 + (1 - Math.min(1, st.sky / .3)) * .3;
+  if (hg > .01) {
+    cx.save(); cx.translate(W * .32, hor); cx.scale(1, .22);
+    g = cx.createRadialGradient(0, 0, 0, 0, 0, W * 1.1);
+    g.addColorStop(0, `rgba(255,186,110,${hg})`); g.addColorStop(.45, `rgba(255,120,110,${hg * .35})`); g.addColorStop(1, 'rgba(255,120,110,0)');
+    cx.fillStyle = g; cx.fillRect(-W * 1.5, -W * 1.2, W * 3, W * 2.4); cx.restore();
+  }
+  if (st.sky > .03 && st.sky < .75) {
+    birdX += dt / 30;
+    const ba = Math.min(1, (st.sky - .03) * 8, (.75 - st.sky) * 8);
+    cx.strokeStyle = `rgba(40,24,40,${.75 * ba})`; cx.lineWidth = 1.3; cx.lineCap = 'round';
+    for (const b of BIRDS) {
+      const x = W * (1.05 - birdX + b.dx), y = hor - H * (.32 + b.dy) + Math.sin(now / 900 + b.ph) * 3 + st.cam * H * .3, f = Math.sin(now / 140 + b.ph) * 3 * b.s, s = 5 * b.s;
+      cx.beginPath(); cx.moveTo(x - s, y - f); cx.quadraticCurveTo(x - s * .4, y - 2, x, y); cx.quadraticCurveTo(x + s * .4, y - 2, x + s, y - f); cx.stroke();
+    }
   }
   const bc = mix([58, 36, 56], [13, 9, 20], st.sky);
+  const fc = mix(bc, c[1], .34 - night * .16);
+  cx.fillStyle = rgb(fc);
+  for (const b of FAR) {
+    const x = b.x * W, w = b.w * W, h = b.h * H, top = hor - h;
+    cx.fillRect(x, top, w + 1, h + 1);
+    if (b.ant) cx.fillRect(x + w * .5, top - 16, 1.4, 16);
+    if (b.dome) { cx.beginPath(); cx.ellipse(x + w / 2, top, w * .55, w * .55, 0, Math.PI, 0); cx.fill(); cx.fillRect(x + w / 2 - .7, top - w * .55 - 10, 1.4, 10); }
+  }
+  if (st.sky > .45) for (const b of FAR) {
+    const x = b.x * W, w = b.w * W, h = b.h * H, top = hor - h, cols = Math.max(1, Math.floor((w - 4) / 7)), rows = Math.floor((h - 6) / 10);
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+      const r = hash(b.i, i, j);
+      if (r < (st.sky - .45) * .5) { cx.fillStyle = `rgba(255,214,150,${.5 * night})`; cx.fillRect(x + 3 + i * 7, top + 5 + j * 10, 2, 3); }
+    }
+  }
   cx.fillStyle = rgb(bc);
   cx.fillRect(0, hor - 1, W, H);
   const on = st.sky * 1.35 - .3;
@@ -398,6 +577,7 @@ function draw(now) {
     const x = b.x * W, w = b.w * W, h = b.h * H, top = hor - h;
     cx.fillStyle = rgb(bc); cx.fillRect(x, top, w + 1, h + 1);
     if (b.boiler) { const bx = x + b.bx * (w - 22); cx.fillRect(bx, top - 9, 14, 9); cx.beginPath(); cx.moveTo(bx + 16, top); cx.lineTo(bx + 30, top); cx.lineTo(bx + 30, top - 8); cx.fill(); }
+    if (TALL.includes(b)) cx.fillRect(x + w * .3, top - 24, 1.6, 24);
     if (on > 0) {
       const cols = Math.max(2, Math.floor((w - 8) / 11)), rows = Math.floor((h - 10) / 15);
       for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
@@ -409,6 +589,11 @@ function draw(now) {
       }
     }
   }
+  for (const b of TALL) {
+    const bl = night * (Math.sin(now / 600 + b.i) > .3 ? 1 : .15);
+    if (bl > .02) { const x = b.x * W + b.w * W * .3 + .8, y = hor - b.h * H - 24; g = cx.createRadialGradient(x, y, 0, x, y, 6); g.addColorStop(0, `rgba(255,70,60,${bl})`); g.addColorStop(1, 'rgba(255,70,60,0)'); cx.fillStyle = g; cx.fillRect(x - 6, y - 6, 12, 12); }
+  }
+  for (const p of PALMS) palm(p.x * W, hor + H * .08, p.h * H, p.lean, rgb(mix(bc, [0, 0, 0], .35)));
   if (st.warm > .01) {
     g = cx.createRadialGradient(W / 2, H * .85, 0, W / 2, H * .85, Math.max(W, H) * .8);
     g.addColorStop(0, `rgba(255,176,96,${.4 * st.warm})`); g.addColorStop(1, 'rgba(255,150,80,0)');
@@ -419,15 +604,15 @@ function draw(now) {
     k.y -= k.v * dt * (reduce ? 0 : 1); if (k.y < -.1) k.y = 1.1;
     const x = k.x * W, y = k.y * H;
     g = cx.createRadialGradient(x, y, 0, x, y, k.r);
-    g.addColorStop(0, rgb(k.c, .22 * st.bokeh)); g.addColorStop(.7, rgb(k.c, .1 * st.bokeh)); g.addColorStop(1, rgb(k.c, 0));
+    g.addColorStop(0, rgb(k.c, .12 * st.bokeh)); g.addColorStop(.78, rgb(k.c, .16 * st.bokeh)); g.addColorStop(.92, rgb(k.c, .26 * st.bokeh)); g.addColorStop(1, rgb(k.c, 0));
     cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, k.r, 0, 7); cx.fill();
   }
   if (st.cA > .01) constellation(now);
   wantScene(now, dt);
   if (shooting) shoot(now);
   if (oldOn) {
-    cx.globalCompositeOperation = 'saturation'; cx.fillStyle = 'rgba(128,128,128,.5)'; cx.fillRect(0, 0, W, H);
-    cx.globalCompositeOperation = 'multiply'; cx.fillStyle = 'rgb(255,230,190)'; cx.fillRect(0, 0, W, H);
+    cx.globalCompositeOperation = 'saturation'; cx.fillStyle = 'rgba(128,128,128,.2)'; cx.fillRect(0, 0, W, H);
+    cx.globalCompositeOperation = 'multiply'; cx.fillStyle = 'rgb(255,238,212)'; cx.fillRect(0, 0, W, H);
     cx.globalCompositeOperation = 'source-over';
   }
   if (st.leader > .01) leader(now);
@@ -469,6 +654,7 @@ function constellation(now) {
     g.addColorStop(0, `rgba(255,250,236,${a * tw})`); g.addColorStop(.15, `rgba(255,226,168,${.7 * a * tw})`); g.addColorStop(1, 'rgba(255,200,120,0)');
     cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, R + 1, 0, 7); cx.fill();
     cx.fillStyle = `rgba(255,252,244,${a})`; cx.beginPath(); cx.arc(x, y, 2.6 * p, 0, 7); cx.fill();
+    sparkle(x, y, 20 * p * tw, a * .85); sparkle(x, y, 9 * p, a * .4, Math.PI / 4);
   });
 }
 
@@ -518,15 +704,26 @@ function wantScene(now, dt) {
     if (st.close > .97 && !kissT) kissT = now;
     const r = 34 + 6 * Math.sin(now / 600);
     glow(W / 2 - d, y, r, '255,200,140', st.eyes); glow(W / 2 + d, y, r, '255,200,140', st.eyes);
+    if (!kissT) { sparkle(W / 2 - d, y, r * .9, st.eyes * .7, now / 3000); sparkle(W / 2 + d, y, r * .9, st.eyes * .7, -now / 3000); }
     if (kissT) {
       const p = Math.min(1, (now - kissT) / 1400);
       glow(W / 2, y, 60 + 160 * p, '255,150,170', st.eyes * (1 - p) * .9);
+      const q = (now - kissT) / 4200;
+      if (q < 1) for (let i = 0; i < 9; i++) {
+        const qi = q * 1.4 - i * .05; if (qi <= 0 || qi >= 1) continue;
+        const hx = W / 2 + Math.sin(i * 2.4) * W * .22 * qi + Math.sin(now / 400 + i) * 6, hy = y - H * .3 * qi - 20;
+        cx.fillStyle = `rgba(255,${130 + i * 8},${150 + i * 6},${Math.sin(qi * Math.PI) * .85 * st.eyes})`;
+        heartPath(hx, hy, 9 + (i % 3) * 4); cx.fill();
+      }
     }
-    if (st.hug > .01 && st.hug < .99) {
-      cx.strokeStyle = `rgba(255,190,150,${(1 - st.hug) * .5 * st.eyes})`; cx.lineWidth = 26 * (1 - st.hug) + 2;
-      cx.beginPath(); cx.arc(W / 2, y, st.hug * Math.max(W, H) * .55, 0, 7); cx.stroke();
+    if (st.hug > .01) {
+      const hs = 40 + 70 * st.hug, ha = st.eyes * Math.min(1, st.hug * 2);
+      glow(W / 2, y, 70 + 80 * st.hug, '255,170,120', st.eyes * st.hug * .8);
+      cx.save(); cx.shadowColor = 'rgba(255,150,170,.9)'; cx.shadowBlur = 18; cx.lineWidth = 2.4; cx.lineJoin = 'round';
+      cx.strokeStyle = `rgba(255,200,205,${ha * .9})`; heartPath(W / 2, y + hs * .05, hs); cx.stroke();
+      cx.fillStyle = `rgba(255,140,160,${ha * .12})`; cx.fill(); cx.restore();
+      if (st.hug < .98) { cx.strokeStyle = `rgba(255,210,190,${(1 - st.hug) * .35 * st.eyes})`; cx.lineWidth = 1.5; heartPath(W / 2, y, hs * (1 + (1 - st.hug) * 1.6)); cx.stroke(); }
     }
-    if (st.hug > .01) glow(W / 2, y, 70 + 70 * st.hug, '255,170,120', st.eyes * st.hug * .8);
   }
   if (st.bqA > .01) {
     const sz = Math.min(W * .3, H * .18), ox = W / 2, oy = H * .6, B = [ox, oy + sz * .45];
@@ -540,17 +737,31 @@ function wantScene(now, dt) {
       for (let k = 0; k <= 24 * g; k++) { const [x, y] = q(k / 24); k ? cx.lineTo(x, y) : cx.moveTo(x, y); }
       cx.stroke();
       if (g > .45) { const [lx, ly] = q(.5); cx.fillStyle = '#4f8556'; cx.beginPath(); cx.ellipse(lx + 6, ly, 8 * Math.min(1, (g - .45) * 4), 3.2, -.6, 0, 7); cx.fill(); }
+      if (g > .62) {
+        const [x, y] = q(.78 + (f.d * 7 % 1) * .1), bb = Math.min(1, (g - .62) / .3);
+        cx.fillStyle = 'rgba(255,250,240,.9)';
+        for (let k = 0; k < 5; k++) { cx.beginPath(); cx.arc(x + Math.cos(k * 1.9 + f.a) * 10 * bb, y + Math.sin(k * 1.9) * 7 * bb, 1.6 * bb, 0, 7); cx.fill(); }
+      }
       if (g > .7) {
-        const b = (g - .7) / .3, r = sz * .15 * b, [x, y] = q(1);
-        cx.fillStyle = f.c;
-        for (let k = 0; k < f.n; k++) { const an = k / f.n * Math.PI * 2 + f.a; cx.beginPath(); cx.ellipse(x + Math.cos(an) * r * .6, y + Math.sin(an) * r * .6, r * .62, r * .36, an, 0, 7); cx.fill(); }
-        cx.fillStyle = '#f6c76b'; cx.beginPath(); cx.arc(x, y, r * .3, 0, 7); cx.fill();
+        const b = (g - .7) / .3, r = sz * .16 * b, [x, y] = q(1);
+        for (const [rr, lay] of [[1, 0], [.62, .5]]) for (let k = 0; k < f.n; k++) {
+          const an = k / f.n * Math.PI * 2 + f.a + lay, px = x + Math.cos(an) * r * .6 * rr, py = y + Math.sin(an) * r * .6 * rr;
+          const pg = cx.createRadialGradient(x, y, 0, px, py, r * .7 * rr);
+          pg.addColorStop(0, lay ? '#ffffff' : f.c); pg.addColorStop(.5, f.c); pg.addColorStop(1, lay ? f.c : 'rgba(255,255,255,.85)');
+          cx.fillStyle = pg; cx.beginPath(); cx.ellipse(px, py, r * .62 * rr, r * .38 * rr, an, 0, 7); cx.fill();
+        }
+        cx.fillStyle = '#8a4a17'; cx.beginPath(); cx.arc(x, y, r * .3, 0, 7); cx.fill();
+        cx.fillStyle = '#f6c76b'; cx.beginPath(); cx.arc(x - r * .05, y - r * .05, r * .2, 0, 7); cx.fill();
       }
     }
     const wa = Math.min(1, st.bq * 3), top = oy + sz * .12;
+    cx.fillStyle = `rgba(170,120,70,${wa})`; cx.beginPath(); cx.moveTo(ox - sz * .52, top - sz * .14);
+    for (let k = 0; k <= 8; k++) cx.lineTo(ox - sz * .52 + sz * 1.04 * k / 8, top - sz * (k % 2 ? .02 : .14));
+    cx.lineTo(ox + sz * .07, oy + sz * 1.0); cx.lineTo(ox - sz * .07, oy + sz * 1.0); cx.closePath(); cx.fill();
     const g = cx.createLinearGradient(ox - sz * .4, 0, ox + sz * .4, 0);
     g.addColorStop(0, `rgba(214,190,160,${wa})`); g.addColorStop(.5, `rgba(248,236,218,${wa})`); g.addColorStop(1, `rgba(200,176,146,${wa})`);
     cx.fillStyle = g; cx.beginPath(); cx.moveTo(ox - sz * .42, top); cx.lineTo(ox + sz * .42, top); cx.lineTo(ox + sz * .06, oy + sz * 1.05); cx.lineTo(ox - sz * .06, oy + sz * 1.05); cx.closePath(); cx.fill();
+    cx.fillStyle = `rgba(255,255,255,${wa * .35})`; cx.beginPath(); cx.moveTo(ox - sz * .42, top); cx.lineTo(ox - sz * .05, top); cx.lineTo(ox - sz * .03, oy + sz * 1.05); cx.lineTo(ox - sz * .06, oy + sz * 1.05); cx.closePath(); cx.fill();
     cx.strokeStyle = `rgba(200,16,46,${wa})`; cx.lineWidth = 2.2; const by = oy + sz * .62;
     cx.beginPath(); cx.ellipse(ox - 11, by - 3, 11, 6, -.4, 0, 7); cx.stroke();
     cx.beginPath(); cx.ellipse(ox + 11, by - 3, 11, 6, .4, 0, 7); cx.stroke();
@@ -570,6 +781,7 @@ function wantScene(now, dt) {
     const a = Math.min(W * .4, H * .32), ox = W / 2, oy = H * .44, N = 240, upto = Math.floor(N * st.inf);
     cx.save(); cx.globalAlpha = st.infA; cx.lineCap = 'round'; cx.lineJoin = 'round';
     for (const [w, col, dy] of [[6, 'rgba(90,6,20,.45)', 3], [4, '#c8102e', 0], [1.4, 'rgba(255,150,160,.8)', -1]]) {
+      cx.shadowColor = 'rgba(230,30,60,.8)'; cx.shadowBlur = w === 4 ? 14 : 0;
       cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath();
       for (let k = 0; k <= upto; k++) { const [x, y] = lemn(Math.PI / 2 + k / N * Math.PI * 2, a); k ? cx.lineTo(ox + x, oy + y + dy) : cx.moveTo(ox + x, oy + y + dy); }
       cx.stroke();
@@ -633,7 +845,7 @@ function oldFrame() {
   ox2.fillStyle = v; ox2.fillRect(0, 0, w, h);
   ox2.fillStyle = `rgba(0,0,0,${Math.random() * .08})`; ox2.fillRect(0, 0, w, h);
   if (Math.random() < .12) { ox2.fillStyle = `rgba(255,240,210,${Math.random() * .05})`; ox2.fillRect(0, 0, w, h); }
-  if (!scratch && Math.random() < .06) scratch = {x: Math.random() * w, left: 3 + Math.random() * 14 | 0, light: Math.random() < .6};
+  if (!scratch && Math.random() < .025) scratch = {x: Math.random() * w, left: 3 + Math.random() * 14 | 0, light: Math.random() < .6};
   if (scratch) {
     scratch.x += (Math.random() - .5) * 2;
     ox2.strokeStyle = scratch.light ? 'rgba(255,248,230,.32)' : 'rgba(0,0,0,.4)'; ox2.lineWidth = .8;
@@ -799,7 +1011,7 @@ async function film() {
   await say(WANT.kiss, 3400);
   to({hug: 1}, 3200);
   await say(WANT.hug, 3800);
-  to({eyes: 0}, 2200); st.bq = 0; to({bqA: 1}, 600); to({bq: 1}, 5200);
+  to({eyes: 0}, 2000); await sleep(1700); st.bq = 0; to({bqA: 1}, 600); to({bq: 1}, 5200);
   await sleep(900);
   await say(WANT.flowers, 5200);
   await say(WANT.wowLine, 4600);
@@ -817,6 +1029,7 @@ async function film() {
   st.crownP = 0; st.crownY = .26; st.crownS = .75; to({crown: 1}, 600); to({crownP: 1}, 3600);
   await card(WANT.end, 6200, 'end low');
   to({infA: 0, orb: 0, crown: 0}, 2500);
+  await sleep(2600);
 
   await card('<small>פרק ד׳</small>שבת', 3400, 'chap');
   to({dark: .45, bokeh: 0, cam: .7, venus: 1}, 3500);
@@ -838,7 +1051,7 @@ async function film() {
   await card(`שבת שלום<small>${NAME}, אהובה שלי</small>`, 7000, 'end');
 
   stage.classList.remove('tbl');
-  to({dark: 1}, 3000); mood(2);
+  to({dark: .8, cam: 1.25, warm: 0, venus: .6, bokeh: .12}, 3500); mood(2);
   await sleep(3000);
   setTimeout(() => $('#pc').classList.add('on'), 2500);
   await roll();
