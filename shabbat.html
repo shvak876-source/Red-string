@@ -34,7 +34,7 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 #card.on{opacity:1;transform:none}
 #card small{display:block;margin-bottom:10px;font:400 clamp(16px,1.9vw,20px)/1.4 'Assistant',sans-serif;color:var(--gold)}
 #card .t{display:block;font:700 clamp(84px,17vw,170px)/1 'Frank Ruhl Libre',serif;color:var(--cream)}
-#card.title small{margin:14px 0 0}
+#card.title small{margin:14px 0 0;font:600 clamp(26px,4vw,40px)/1.2 'Frank Ruhl Libre',Georgia,serif}
 #card.chap{font-size:clamp(36px,6vw,60px)}
 #card.love{font-weight:500;font-size:clamp(28px,4.8vw,50px)}
 #card.big{font-weight:500;font-size:clamp(30px,5vw,52px)}
@@ -44,16 +44,19 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 #card.hi{padding-top:clamp(24px,9vh,110px)}
 .tbl #sub{bottom:auto;top:calc(var(--bar) + clamp(20px,7vh,90px))}
 .tbl #act{top:calc(var(--bar) + clamp(20px,7vh,90px) + 64px)}
-#sub{position:absolute;left:0;right:0;bottom:calc(var(--bar) + clamp(14px,4vh,40px));z-index:4;margin:auto;width:min(34em,calc(100vw - 40px));text-align:center;
-  font:500 clamp(19px,2.3vw,26px)/1.5 'Assistant',sans-serif;color:#fffdf8;text-shadow:0 1px 3px #000,0 2px 14px rgba(0,0,0,.8);opacity:0;transition:opacity .6s;pointer-events:none;text-wrap:balance}
+#sub{position:absolute;left:0;right:0;bottom:calc(var(--bar) + clamp(14px,4vh,40px));z-index:4;margin:auto;width:min(32em,calc(100vw - 32px));text-align:center;
+  font:500 clamp(22px,2.7vw,30px)/1.5 'Assistant',sans-serif;color:#fffdf8;text-shadow:0 1px 3px #000,0 2px 14px rgba(0,0,0,.8);opacity:0;transition:opacity .6s;pointer-events:none;text-wrap:balance}
 #sub.on{opacity:1}
-#sub small{display:block;margin-bottom:6px;font:600 clamp(22px,2.8vw,30px)/1.3 'Frank Ruhl Libre',Georgia,serif;color:var(--gold)}
+#sub small{display:block;margin-bottom:6px;font:600 clamp(25px,3.2vw,35px)/1.3 'Frank Ruhl Libre',Georgia,serif;color:var(--gold)}
 #act{position:absolute;left:0;right:0;top:calc(var(--bar) + clamp(70px,16vh,170px));z-index:4;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity .8s}
 #act.on{opacity:1;pointer-events:auto}
 .btn{min-height:56px;padding:0 32px;border:0;border-radius:999px;background:var(--gold);color:#2a1424;font-weight:600;font-size:20px;box-shadow:0 6px 26px rgba(246,199,107,.35);transition:transform .15s}
 .btn:active{transform:scale(.97)}
 .btn:focus-visible,#mute:focus-visible{outline:2px solid #fff;outline-offset:4px}
-#hint{position:absolute;top:0;left:0;right:0;height:var(--bar);z-index:7;display:flex;align-items:center;justify-content:center;font-size:14px;color:#a99;opacity:0;transition:opacity 1s;pointer-events:none}
+#hint{position:absolute;left:0;right:0;top:var(--bar);bottom:var(--bar);z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:0 24px;
+  text-align:center;font:600 clamp(34px,7vw,64px)/1.2 'Frank Ruhl Libre',Georgia,serif;color:#fffdf8;text-wrap:balance;opacity:0;transition:opacity .8s;pointer-events:none}
+#hint::before{content:'';width:64px;height:64px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 24px rgba(246,199,107,.5);animation:tap 1.4s ease-out infinite}
+@keyframes tap{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
 #hint.on{opacity:1}
 #mute{position:absolute;top:calc(var(--bar) / 2 - 22px);left:12px;z-index:7;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#a99;display:none;place-items:center}
 .cinema #mute{display:grid}
@@ -178,7 +181,7 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
       <div class="tmain">
         <p class="tk-k">הזמנה להקרנה פרטית</p>
         <p class="tk-name" id="tkName">נגה</p>
-        <p class="tk-sub">סרט באורך שבת אחת</p>
+        <p class="tk-sub">הסרט</p>
         <dl class="tk-grid">
           <div><dt>אולם</dt><dd>הלב שלי</dd></div>
           <div><dt>שורה</dt><dd>ראשונה</dd></div>
@@ -553,8 +556,9 @@ async function film() {
   st.leader = 1; st.dark = 1;
   for (const n of [3, 2, 1]) { leaderNum = n; leaderT = performance.now(); await sleep(1000); }
   st.leader = 0;
-  $('#hint').classList.add('on'); setTimeout(() => $('#hint').classList.remove('on'), 5000);
-  await sleep(900);
+  await sleep(500);
+  $('#hint').classList.add('on'); await wait(4200);
+  $('#hint').classList.remove('on'); await sleep(1000);
 
   await card('<small>יום שישי</small>שעה לפני השקיעה', 3600);
   to({dark: 0}, 4000); to({sky: .55}, 30000);
@@ -563,7 +567,7 @@ async function film() {
   await say('החנויות נסגרות, הכבישים מתרוקנים,<br>ומכל חלון יוצא ריח של חלה.');
   await card(`<small>בכיכובה של</small>${NAME}`, 3800, 'hi');
   await card('<small>ובתפקיד האיש שמאוהב בה</small>שלמה', 3600, 'hi');
-  await card(`<b class="t">${NAME}</b><small>סרט באורך שבת אחת</small>`, 5200, 'title hi');
+  await card(`<b class="t">${NAME}</b><small>הסרט</small>`, 5200, 'title hi');
 
   to({sky: 1}, 18000);
   await say('השמש יורדת, ובחלונות נדלקים אורות, אחד אחרי השני.');
@@ -635,7 +639,7 @@ async function film() {
 
 async function roll() {
   const r = $('#roll'), box = $('#credits');
-  r.innerHTML = `<p class="h">${NAME}</p><p class="s">סרט באורך שבת אחת</p>` +
+  r.innerHTML = `<p class="h">${NAME}</p><p class="s">הסרט</p>` +
     CREDITS.map(c => Array.isArray(c) ? `<dl><dt>${c[0]}</dt><dd>${c[1]}</dd></dl>` : `<p>${c}</p>`).join('') +
     '<p class="h" style="font-size:clamp(34px,5vw,48px)">שבת שלום</p>';
   const h = box.clientHeight, rh = r.offsetHeight, ms = (h + rh) / 46 * 1000;
