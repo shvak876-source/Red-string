@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שבת שלום, נגה</title>
-<meta name="claude:search" content="A short Hebrew film made as a web page, a Shabbat Shalom gift. It opens on a cinema ticket in front of a red velvet curtain; tearing the ticket parts the curtain into a letterboxed film with grain, a countdown leader and its own synthesized score. A Friday-evening city sets behind rooftops, windows light up, the evening star appears, instant photos of memories develop, the viewer lights two Shabbat candles, and the film ends with rolling end credits and a post-credits scene.">
+<meta name="claude:search" content="A short Hebrew film made as a web page, a Shabbat Shalom gift. It opens on a cinema ticket in front of a red velvet curtain; tearing the ticket parts the curtain into a letterboxed film with grain, a countdown leader and its own synthesized score. A Friday-evening city sets behind rooftops, windows light up, the evening star appears, drawn instant photos of memories develop, a last one stays blank, the viewer lights two Shabbat candles, and the film ends with rolling end credits and a post-credits scene.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
@@ -68,6 +68,7 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 .pol.out{opacity:0}
 .ph{aspect-ratio:1;overflow:hidden;background:#222;filter:brightness(2.4) saturate(0) blur(3px);transition:filter 4.5s ease}
 .dev .ph{filter:none}
+.ph .blank{width:100%;height:100%;background:#e6e1d8}
 .ph svg,.ph img{display:block;width:100%;height:100%;object-fit:cover}
 .pol figcaption{padding:6px 4px 10px;text-align:center;color:#3a2a2a;font:700 clamp(24px,3.4vh,32px)/1.1 'Amatic SC',cursive}
 
@@ -215,7 +216,8 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
      text = הכתובית שמופיעה מתחת
      img  = תמונה אמיתית שלכם (למשל 'photos/1.jpg', בתיקייה ליד הקובץ). בלי img מופיע ציור.
      art  = איזה ציור: crowd, window, stars, string
-   כדאי מאוד להחליף את הזיכרונות ברגעים אמיתיים שלכם ולהוסיף תמונות. */
+     blank:true = תמונה שנשארת ריקה ולא מתפתחת (התמונה הראשונה שלכם, שעוד לא צילמתם)
+   PHOTO_INTRO = מה שנאמר לפני התמונות. כדאי להחליף את הזיכרונות ברגעים אמיתיים שלכם. */
 const NAME = 'נגה';
 
 const MEMORIES = [
@@ -226,8 +228,11 @@ const MEMORIES = [
   {cap:'הצחוק שלך', art:'stars', img:'',
    text:'הרגעים הקטנים, כשאת צוחקת, ואני מבין כמה מזל יש לי.'},
   {cap:'את ואני', art:'string', img:'',
-   text:'והרגע שבו הבנתי שאת לא עוד מישהי.<br>את האחת.'}
+   text:'והרגע שבו הבנתי שאת לא עוד מישהי.<br>את האחת.'},
+  {cap:'התמונה הראשונה שלנו', blank:true,
+   text:'וזאת התמונה הראשונה שלנו ביחד.<br>היא עוד ריקה, כי עוד לא צילמנו אותה.'}
 ];
+const PHOTO_INTRO = 'אין לנו אפילו תמונה אחת ביחד.<br>אז ציירתי לך את הרגעים שלנו, כמו שהם שמורים אצלי.';
 
 const LOVE = [
   'את הצחוק שלך, שמתחיל בעיניים.',
@@ -526,11 +531,11 @@ function polaroid(m, i) {
   el.className = 'pol';
   el.style.setProperty('--r', (i % 2 ? 4 : -3) + 'deg');
   el.style.setProperty('--x', SPOTS[i % 4][0]); el.style.setProperty('--y', SPOTS[i % 4][1]);
-  const pic = m.img ? `<img src="${m.img}" alt="">` : `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${PDEFS}${(ART[m.art] || ART.stars)()}</svg>`;
+  const pic = m.blank ? '<div class="blank"></div>' : m.img ? `<img src="${m.img}" alt="">` : `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${PDEFS}${(ART[m.art] || ART.stars)()}</svg>`;
   el.innerHTML = `<div class="ph">${pic}</div><figcaption>${m.cap}</figcaption>`;
   memEl.append(el);
   void el.offsetWidth; el.classList.add('in');
-  setTimeout(() => el.classList.add('dev'), 700);
+  if (!m.blank) setTimeout(() => el.classList.add('dev'), 700);
   return el;
 }
 
@@ -577,12 +582,14 @@ async function film() {
 
   to({dark: .78, bokeh: 1}, 3000);
   await card('<small>פרק א׳</small>הרגעים שלנו', 3400, 'chap');
+  await sleep(800);
+  await say(PHOTO_INTRO, dur(PHOTO_INTRO) + 600);
   const pols = [];
   for (let i = 0; i < MEMORIES.length; i++) {
     pols.forEach(p => p.classList.add('old'));
     pols.push(polaroid(MEMORIES[i], i));
     await sleep(1800);
-    await say(MEMORIES[i].text, dur(MEMORIES[i].text) + 1200);
+    await say(MEMORIES[i].text, dur(MEMORIES[i].text) + (MEMORIES[i].blank ? 2600 : 1200));
   }
   await sleep(600);
   pols.forEach(p => p.classList.add('out'));
@@ -621,6 +628,7 @@ async function film() {
   await card('יופי.<br>כי יש סצנה אחרי הקרדיטים.', 3800, 'big');
   await sleep(600);
   await card('<small>השבת הבאה</small>את, אני,<br>ונרות אמיתיים.', 5200, 'big');
+  await card('<small>ועוד משהו</small>נצלם סוף סוף<br>את התמונה הראשונה שלנו.', 5200, 'big');
   cardEl.className = 'end'; cardEl.innerHTML = '<small>ההמשך?</small>לתמיד.';
   void cardEl.offsetWidth; cardEl.classList.add('on');
   await sleep(3500);
