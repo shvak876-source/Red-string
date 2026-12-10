@@ -8,7 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="הוצאות">
 <title>ההוצאות שלי</title>
-<meta name="claude:search" content="A Hebrew monthly expense tracker styled like an iPhone app. Tap the red minus button, enter what you paid and how much in a sheet that slides up, and it is logged; the balance starts over on the 10th of every month (the day can be changed) while earlier periods stay in the history. A ring like a fitness activity ring shows how much of the monthly budget is left, above an inset list of payments. Also called a spending log, budget app or expense diary.">
+<meta name="claude:search" content="A Hebrew monthly expense tracker styled like an iPhone app. Tap the red minus button, enter what you paid and how much in a sheet that slides up, and it is logged; the balance starts over on the 10th of every month (the day can be changed) while earlier periods stay in the history. Its icon is a white ring with a minus sign on a red-to-orange tile. A ring like a fitness activity ring shows how much of the monthly budget is left, above an inset list of payments. Also called a spending log, budget app or expense diary.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,7 +46,8 @@ body.on #app{transform:scale(.93) translateY(max(10px,env(safe-area-inset-top)))
 .tbtn{background:none;border:0;color:var(--blue);font-size:17px;min-height:44px;padding:0 4px;transition:opacity .1s}
 .tbtn:active{opacity:.4}
 main{max-width:640px;margin:0 auto;padding:0 16px calc(120px + env(safe-area-inset-bottom))}
-h1{font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0}
+h1{display:flex;align-items:center;gap:10px;font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0}
+h1 img{width:36px;height:36px;flex:none;filter:drop-shadow(0 2px 4px #ff375f40)}
 #period{color:var(--soft);font-size:15px;margin:2px 0 18px}
 
 .card{background:var(--card);border-radius:16px;overflow:hidden}
@@ -140,7 +145,7 @@ input[type=number]{-moz-appearance:textfield}input::-webkit-outer-spin-button,in
 <div id="app">
   <div class="nav" id="nav"><b>הוצאות</b><button class="tbtn" id="budBtn" type="button">תקציב</button></div>
   <main>
-    <h1 id="big">הוצאות</h1>
+    <h1 id="big"><img src="icon.svg" alt="" width="36" height="36">הוצאות</h1>
     <p id="period"></p>
 
     <section class="card hero" aria-live="polite">
