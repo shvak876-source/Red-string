@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>נגה / הסרט · בקרוב</title>
+<meta name="description" content="הקרנת בכורה פרטית לאדם אחד. יום שישי, 12:00 בצהריים.">
+<meta property="og:title" content="נגה / הסרט · בקרוב">
+<meta property="og:description" content="הקרנת בכורה פרטית לאדם אחד. יום שישי, 12:00 בצהריים.">
+<meta property="og:image" content="https://noga-the-movie.vercel.app/countdown/poster.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14040a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE   a film poster and a premiere countdown, for the same short film
+   COLOUR  velvet red #5c0614, night #07081c to dusk, candle gold #f6c76b, cream #f5ecda, red string #c8102e
+   TYPE    Frank Ruhl Libre for the title and numbers, Assistant for the small print */
+:root{color-scheme:dark;--gold:#f6c76b;--cream:#f5ecda;--red:#c8102e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:#0b0205}
+body{min-height:100svh;color:var(--cream);font:16px/1.5 'Assistant',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.6vh,26px);padding:max(14px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom));overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 30%,rgba(255,206,150,.16),transparent 70%),
+    linear-gradient(90deg,rgba(0,0,0,.65),transparent 18%,transparent 82%,rgba(0,0,0,.65)),
+    repeating-linear-gradient(90deg,#3a030c 0,#5c0614 2.4%,#7a0b1c 4%,#8e0d22 4.6%,#5c0614 6.6%,#3a030c 8.5%)}
+
+/* ---------- the poster ---------- */
+.poster{position:relative;width:min(90vw,calc((100svh - 270px) * .6667),440px);aspect-ratio:2/3;container-type:inline-size;
+  border-radius:4px;overflow:hidden;background:#07081c;color:var(--cream);text-align:center;
+  box-shadow:0 0 0 1px rgba(246,199,107,.35),0 0 0 6px #120308,0 0 0 7px rgba(246,199,107,.25),0 30px 70px rgba(0,0,0,.7);
+  animation:rise 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.poster svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster .tw{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 12cqw rgba(0,0,0,.75)}
+.shine{position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,240,210,.14) 50%,transparent 58%);transform:translateX(-80%);animation:shine 7s 2.5s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-80%)}30%,100%{transform:translateX(80%)}}
+.t{position:absolute;left:0;right:0;margin:0;padding:0 6cqw}
+.presents{top:4.2%;font:600 3.1cqw/1 'Assistant',sans-serif;letter-spacing:.42em;color:var(--gold);text-indent:-.42em}
+.tag{top:40.5%;font:500 4.4cqw/1.35 'Frank Ruhl Libre',Georgia,serif;color:#f1e2d0;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.title{top:45.5%;font:900 31cqw/1 'Frank Ruhl Libre',Georgia,serif;
+  background:linear-gradient(180deg,#fffaf0 0%,#f8e2b0 35%,#e2a94e 62%,#fff0cc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .6cqw 3cqw rgba(0,0,0,.75)) drop-shadow(0 0 5cqw rgba(246,199,107,.25))}
+.sub{top:65.6%;font:700 6.6cqw/1 'Frank Ruhl Libre',Georgia,serif;letter-spacing:.32em;text-indent:-.32em;color:var(--cream);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.sub::before,.sub::after{content:'';display:inline-block;vertical-align:middle;width:9cqw;height:1px;margin:0 3cqw;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.foot{position:absolute;left:0;right:0;bottom:0;height:24%;pointer-events:none;background:linear-gradient(transparent,rgba(10,4,12,.82) 38%,rgba(10,4,12,.94))}
+.billing{bottom:9.4%;font:600 2.35cqw/1.45 'Assistant',sans-serif;letter-spacing:.06em;color:rgba(245,236,218,.78);text-transform:none}
+.billing b{color:var(--cream);font-weight:700}
+.date{bottom:3.6%;font:700 3.8cqw/1 'Frank Ruhl Libre',Georgia,serif;letter-spacing:.12em;color:var(--gold)}
+.laurel{position:absolute;top:8%;left:4%;width:31%;color:#e9c77d}
+.laurel svg{display:block;width:100%;height:auto}
+.laurel p{position:absolute;inset:0 0 6% 0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 1.9cqw/1.25 'Assistant',sans-serif;letter-spacing:.04em;text-align:center;white-space:nowrap}
+.laurel p span{font:700 2.6cqw/1.15 'Frank Ruhl Libre',serif}
+
+/* ---------- the countdown, on a marquee ---------- */
+.marquee{position:relative;width:min(90vw,440px);padding:16px 14px 14px;border-radius:14px;text-align:center;
+  background:linear-gradient(#1a0509,#0d0204);box-shadow:0 0 0 1px rgba(246,199,107,.3),0 18px 40px rgba(0,0,0,.55);animation:rise 1.6s .3s cubic-bezier(.2,.8,.2,1) both}
+.marquee::before,.marquee::after{content:'';position:absolute;inset:0;border-radius:14px;padding:5px;pointer-events:none;
+  background:radial-gradient(circle,#ffe6a8 2.2px,rgba(255,214,140,.45) 3px,transparent 3.8px) 0 0/16px 16px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  filter:drop-shadow(0 0 4px rgba(255,200,110,.8))}
+.marquee::after{background-position:8px 8px;animation:chase 1.2s steps(1) infinite}
+.marquee::before{animation:chase 1.2s steps(1) infinite reverse}
+@keyframes chase{50%{opacity:.25}}
+.mq-k{margin:0 0 10px;font:700 13px/1 'Assistant',sans-serif;letter-spacing:.32em;text-indent:-.32em;color:var(--gold)}
+.clock{display:flex;justify-content:center;gap:8px;direction:rtl}
+.cell{flex:1;max-width:92px;padding:8px 0 6px;border-radius:8px;background:linear-gradient(#2a0a10,#170407);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -14px 18px rgba(0,0,0,.35)}
+.num{display:block;font:700 clamp(34px,10vw,46px)/1 'Frank Ruhl Libre',Georgia,serif;font-variant-numeric:tabular-nums;color:var(--cream);text-shadow:0 0 14px rgba(246,199,107,.35)}
+.num.tick{animation:tick .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tick{from{transform:translateY(-35%);opacity:0}to{transform:none;opacity:1}}
+.lab{display:block;margin-top:4px;font-size:13px;color:#cdb9a6}
+.live .mq-k{display:none}
+.mq-s{text-wrap:balance;margin:12px 0 0;font-size:14px;color:#d8c6b4}
+.go{display:none;margin:14px auto 2px;min-height:54px;padding:0 30px;border:0;border-radius:999px;align-items:center;justify-content:center;
+  background:var(--gold);color:#2a1424;font:700 19px/1 'Assistant',sans-serif;text-decoration:none;box-shadow:0 6px 26px rgba(246,199,107,.45);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 6px 40px rgba(246,199,107,.8)}}
+.live .clock{display:none}.live .go{display:inline-flex}
+.live-k{display:none;margin:4px 0 0;font:700 clamp(26px,7.5vw,34px)/1.2 'Frank Ruhl Libre',Georgia,serif;color:var(--cream)}
+.live .live-k{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ?poster: only the poster, for the link preview image */
+.only-poster{justify-content:center;padding:0;background:#07081c}
+.only-poster .marquee{display:none}
+.only-poster .poster{width:600px;box-shadow:none;border-radius:0;animation:none}
+.only-poster .shine{display:none}
+</style>
+</head>
+<body>
+<main class="poster" aria-label="פוסטר הסרט נגה">
+  <svg class="art" id="art" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="laurel" aria-hidden="true">
+    <svg viewBox="0 0 160 120" id="laurel"></svg>
+    <p>נבחר רשמית<span>פסטיבל<br>הלב שלי</span>2026</p>
+  </div>
+  <p class="t presents">שלמה מציג</p>
+  <p class="t tag" id="tag">יש כוכב אחד שנדלק לפני כולם.</p>
+  <h1 class="t title" id="ttl">נגה</h1>
+  <p class="t sub">הסרט</p>
+  <div class="foot"></div>
+  <p class="t billing" id="bill"></p>
+  <p class="t date" id="pdate">בקרוב · יום שישי · 12:00</p>
+  <div class="grain"></div><div class="vig"></div><div class="shine"></div>
+</main>
+
+<section class="marquee" id="mq" aria-live="polite">
+  <p class="mq-k">הבכורה בעוד</p>
+  <div class="clock" role="timer">
+    <div class="cell"><b class="num" id="d">00</b><span class="lab">ימים</span></div>
+    <div class="cell"><b class="num" id="h">00</b><span class="lab">שעות</span></div>
+    <div class="cell"><b class="num" id="m">00</b><span class="lab">דקות</span></div>
+    <div class="cell"><b class="num" id="s">00</b><span class="lab">שניות</span></div>
+  </div>
+  <p class="live-k">ההקרנה מתחילה עכשיו</p>
+  <a class="go" id="go" href="/">להיכנס לאולם</a>
+  <p class="mq-s" id="where">הקרנה פרטית לאדם אחד · אולם: הלב שלי</p>
+</section>
+
+<script>
+{
+/* ===================== כאן עורכים =====================
+   PREMIERE: מתי הבכורה. הפורמט: שנה-חודש-יום, שעה, ואזור הזמן של ישראל (+02:00 בחורף, +03:00 בקיץ).
+   FILM: לאן הכפתור מוביל כשהספירה נגמרת. */
+const PREMIERE = '2026-12-11T12:00:00+02:00';
+const FILM = '/';
+const NAME = 'נגה', HIM = 'שלמה';
+const BILLING = `<b>${NAME}</b> &nbsp;בסרט של&nbsp; <b>${HIM}</b><br>בכיכובה של ${NAME} · ובתפקיד האיש שמאוהב בה ${HIM} · תסריט ובימוי ${HIM}<br>צילום שקיעה של יום שישי · תאורה שני נרות שבת וכוכב אחד · מוזיקה מקורית הדופק שלי`;
+/* ====================================================== */
+
+const $ = s => document.getElementById(s);
+$('ttl').textContent = NAME;
+$('bill').innerHTML = BILLING;
+$('go').href = FILM;
+if (new URLSearchParams(location.search).has('poster')) document.body.classList.add('only-poster');
+
+/* ---------- the poster art, drawn once ---------- */
+let seed = 9;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const f1 = n => n.toFixed(1);
+let a = `<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#05061a"/><stop offset=".38" stop-color="#191440"/><stop offset=".62" stop-color="#4e1f52"/>
+    <stop offset=".76" stop-color="#a8405f"/><stop offset=".84" stop-color="#ee8a5a"/><stop offset=".9" stop-color="#f6ad68"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#fffaf0"/><stop offset=".08" stop-color="#ffe9c8" stop-opacity=".9"/><stop offset=".3" stop-color="#ffd2a0" stop-opacity=".22"/><stop offset="1" stop-color="#ffd2a0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sglow"><stop offset="0" stop-color="#fffaf0"/><stop offset=".25" stop-color="#ffe0a8" stop-opacity=".65"/><stop offset="1" stop-color="#ffe0a8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="hz" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#ffc27a" stop-opacity=".8"/><stop offset="1" stop-color="#ff8a6a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="mw"><stop offset="0" stop-color="#c8b4ff" stop-opacity=".16"/><stop offset="1" stop-color="#c8b4ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="spk" x1="0" x2="1"><stop offset="0" stop-color="#fff4e0" stop-opacity="0"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#fff4e0" stop-opacity="0"/></linearGradient>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="redglow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="600" height="900" fill="url(#sky)"/>
+<g transform="rotate(-38 300 330)">
+  <ellipse cx="300" cy="330" rx="520" ry="70" fill="url(#mw)"/><ellipse cx="260" cy="320" rx="260" ry="38" fill="url(#mw)"/>`;
+for (let i = 0; i < 420; i++) { const g = (rnd() + rnd() + rnd() - 1.5) * 60; a += `<circle cx="${f1(-200 + rnd() * 1000)}" cy="${f1(330 + g)}" r="${f1(.4 + rnd() * .7)}" fill="#fff6ea" opacity="${f1(.2 + rnd() * .5)}"/>`; }
+a += `</g>`;
+for (let i = 0; i < 150; i++) {
+  const x = rnd() * 600, y = rnd() * rnd() * 640, r = .5 + rnd() * 1.3;
+  a += `<circle class="${i % 4 ? '' : 'tw'}" style="animation-delay:-${f1(rnd() * 3)}s" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#fff8ee" opacity="${f1(.35 + rnd() * .6)}"/>`;
+}
+const sparkle = (x, y, L, o = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot})" opacity="${o}"><rect x="${-L}" y="-.9" width="${2 * L}" height="1.8" fill="url(#spk)"/><rect x="${-L}" y="-.9" width="${2 * L}" height="1.8" fill="url(#spk)" transform="rotate(90)"/></g>`;
+// the evening star, Noga
+a += `<circle cx="455" cy="150" r="95" fill="url(#glow)"/>${sparkle(455, 150, 120)}${sparkle(455, 150, 46, .6, 45)}<circle cx="455" cy="150" r="4.2" fill="#fff"/>`;
+// a heart of stars, one still waiting
+const H = t => [16 * Math.sin(t) ** 3 / 17, (-(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) - 2.75) / 15];
+const hc = [300, 262], hs = 78, P = k => { const [x, y] = H(Math.PI * 2 * k / 6); return [hc[0] + x * hs, hc[1] + y * hs]; };
+let path = '', dash = '';
+for (let q = 0; q <= 100; q++) { const [x, y] = H(Math.PI * 2 * q / 120); path += `${q ? 'L' : 'M'}${f1(hc[0] + x * hs)},${f1(hc[1] + y * hs)}`; }
+for (let q = 100; q <= 120; q++) { const [x, y] = H(Math.PI * 2 * q / 120); dash += `${q > 100 ? 'L' : 'M'}${f1(hc[0] + x * hs)},${f1(hc[1] + y * hs)}`; }
+a += `<path d="${path}" fill="none" stroke="#f6c76b" stroke-opacity=".55" stroke-width="1.4"/><path d="${dash}" fill="none" stroke="#f6c76b" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="3 6"/>`;
+for (let k = 0; k < 6; k++) {
+  const [x, y] = P(k);
+  a += k === 5 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="none" stroke="#fff0d6" stroke-opacity=".6" stroke-dasharray="2 3.5" class="tw"/>`
+    : `<circle cx="${f1(x)}" cy="${f1(y)}" r="16" fill="url(#sglow)"/>${sparkle(f1(x), f1(y), 15, .8)}<circle cx="${f1(x)}" cy="${f1(y)}" r="2.3" fill="#fff"/>`;
+}
+// horizon, far city, near city, palms
+a += `<ellipse cx="220" cy="760" rx="520" ry="110" fill="url(#hz)"/>`;
+for (let x = -10; x < 610;) { const w = 14 + rnd() * 26, h = 50 + rnd() * 110; a += `<rect x="${f1(x)}" y="${f1(780 - h)}" width="${f1(w + 1)}" height="${f1(h + 130)}" fill="#6b2a4c" opacity=".85"/>`; if (rnd() < .3) a += `<rect x="${f1(x + w / 2)}" y="${f1(780 - h - 14)}" width="1.4" height="14" fill="#6b2a4c"/>`; x += w + rnd() * 4; }
+let win = '';
+for (let x = -10; x < 610;) {
+  const w = 26 + rnd() * 44, h = 40 + rnd() * 100, top = 800 - h;
+  a += `<rect x="${f1(x)}" y="${f1(top)}" width="${f1(w + 1)}" height="${f1(h + 110)}" fill="#1a0c1c"/>`;
+  if (rnd() < .55) { const bx = x + rnd() * (w - 22); a += `<rect x="${f1(bx)}" y="${f1(top - 7)}" width="11" height="7" fill="#1a0c1c"/><path d="M${f1(bx + 13)},${f1(top)}h12v-6z" fill="#1a0c1c"/>`; }
+  for (let i = 0; i + 9 < w; i += 9) for (let j = 8; j < h + 60; j += 13) if (rnd() < .32) win += `<rect x="${f1(x + 4 + i)}" y="${f1(top + j)}" width="3.4" height="5" fill="#ffd690" opacity="${f1(.55 + rnd() * .45)}"/>`;
+  x += w + rnd() * 3;
+}
+a += `<g>${win}</g>`;
+function palm(x, base, h, lean) {
+  const tx = x + lean * h, ty = base - h;
+  let s = `<path d="M${x},${base} Q${f1(x + lean * h * .2)},${f1(base - h * .55)} ${f1(tx)},${f1(ty)}" stroke="#0e0610" stroke-width="${f1(h * .045)}" fill="none" stroke-linecap="round"/>`, leaf = '';
+  for (let k = 0; k < 9; k++) {
+    const an = -Math.PI * (1.08 - k * .145), L = h * (.46 + .07 * Math.cos(k * 1.7));
+    const T = [tx + Math.cos(an) * L, ty + Math.sin(an) * L * .5 + L * .5], C = [tx + Math.cos(an) * L * .55, ty + Math.sin(an) * L * .7 - L * .08];
+    s += `<path d="M${f1(tx)},${f1(ty)} Q${f1(C[0])},${f1(C[1])} ${f1(T[0])},${f1(T[1])}" stroke="#0e0610" stroke-width="${f1(h * .014)}" fill="none" stroke-linecap="round"/>`;
+    const q = u => [(1 - u) ** 2 * tx + 2 * (1 - u) * u * C[0] + u * u * T[0], (1 - u) ** 2 * ty + 2 * (1 - u) * u * C[1] + u * u * T[1]];
+    for (let u = .12; u < .98; u += .07) {
+      const [px, py] = q(u), [nx, ny] = q(u + .01), ang = Math.atan2(ny - py, nx - px), ll = h * .085 * Math.sin(Math.PI * Math.min(1, u * 1.15));
+      for (const d of [1, -1]) { const b = ang + d * 1.05; leaf += `M${f1(px)},${f1(py)}L${f1(px + Math.cos(b) * ll)},${f1(py + Math.abs(Math.sin(b)) * ll * .9 + ll * .25)}`; }
+    }
+  }
+  return s + `<path d="${leaf}" stroke="#0e0610" stroke-width="${f1(h * .009)}" fill="none" stroke-linecap="round"/>`;
+}
+a += palm(40, 900, 210, .1) + palm(565, 900, 180, -.12);
+a += `<rect y="800" width="600" height="100" fill="#120812" opacity=".55"/>`;
+// the red string, with a knot under the title
+a += `<g transform="translate(0 46)"><path d="M-10,676 C110,640 190,628 252,648 C318,670 352,600 304,594 C256,588 276,668 346,660 C440,650 520,618 610,630" fill="none" stroke="#c8102e" stroke-width="2.6" stroke-linecap="round" filter="url(#redglow)"/></g>`;
+$('art').innerHTML = a;
+
+// laurel wreath
+let lv = '';
+for (const side of [-1, 1]) for (let i = 0; i < 9; i++) {
+  const t = .25 + i * .3, r = 54, x = 80 + side * Math.sin(t) * r, y = 62 + Math.cos(t) * r * .92, rot = side * (t * 57.3) + (side < 0 ? 180 : 0);
+  lv += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="9" ry="3.6" transform="rotate(${f1(rot + side * 35)} ${f1(x)} ${f1(y)})" fill="currentColor"/>`;
+}
+$('laurel').innerHTML = lv + '<path d="M80,116 q-6,-4 -14,-2 M80,116 q6,-4 14,-2" stroke="currentColor" stroke-width="2" fill="none"/>';
+
+/* ---------- the countdown ---------- */
+const target = new Date(PREMIERE).getTime();
+const two = n => String(n).padStart(2, '0');
+const prev = {};
+function set(id, v) {
+  if (prev[id] === v) return;
+  const el = $(id); el.textContent = v; prev[id] = v;
+  el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+}
+function tick() {
+  const left = target - Date.now();
+  if (left <= 0) {
+    $('mq').classList.add('live');
+    $('pdate').textContent = 'עכשיו באולם הלב שלי';
+    document.title = 'נגה / הסרט · עכשיו';
+    return false;
+  }
+  const s = Math.floor(left / 1000);
+  set('d', two(Math.floor(s / 86400))); set('h', two(Math.floor(s / 3600) % 24)); set('m', two(Math.floor(s / 60) % 60)); set('s', two(s % 60));
+  return true;
+}
+if (tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv); }, 250); }
+}
+</script>
+</body>
+</html>
