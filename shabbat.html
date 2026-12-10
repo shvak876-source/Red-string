@@ -871,13 +871,35 @@ function oldFrame() {
 }
 
 /* ---------- the score: soft pads and bells, synthesized live ---------- */
-const M = {ac: null, master: null, bus: null, mood: 0, bar: 0, next: 0, timer: 0, vol: .6, muted: false};
-const CH = {
-  Am: [110, 164.81, 220, 261.63, 329.63], F: [87.31, 130.81, 174.61, 220, 261.63],
-  C: [65.41, 130.81, 196, 261.63, 329.63], G: [98, 146.83, 196, 246.94, 293.66], Em: [82.41, 164.81, 196, 246.94, 329.63]
+const M = {ac: null, master: null, bus: null, cue: 'open', bar: 0, next: 0, timer: 0, vol: .6, muted: false, S: null};
+/* chords as MIDI notes: [bass, then four voices low to high] */
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+const CH = Object.fromEntries(Object.entries({
+  C: [36, 48, 55, 60, 64], G: [43, 50, 55, 59, 62], Am: [45, 52, 57, 60, 64], F: [41, 48, 53, 57, 60], Em: [40, 52, 55, 59, 64],
+  Dm: [38, 50, 57, 62, 65], Fmaj7: [41, 48, 57, 60, 64], Cmaj7: [36, 48, 55, 59, 64]
+}).map(([k, v]) => [k, v.map(hz)]));
+/* the melodies: per bar, [chord voice, where in the bar] */
+const SING = [[[4, .1], [3, .5]], [[2, .1], [4, .375], [3, .75]], [[4, .1]], [[3, .1], [2, .5]]];
+const VOW = [[[4, .1], [3, .5]], [[4, .1], [2, .5]], [[3, .1], [4, .5]], [[4, .1]]];
+/* one cue per scene. arp steps: 1-4 = chord voice, 6-9 = the same an octave up, null = rest */
+const CUES = {
+  open:     {prog: ['Fmaj7', 'C'], bar: 6, pad: .6, cut: 600, att: 3, spark: .25},
+  city:     {prog: ['C', 'G', 'Am', 'F'], bar: 4, pad: .5, cut: 900, bass: .5, arp: 'pluck', pat: [1, 2, 3, 4, 3, 2, 1, null], av: .05},
+  dusk:     {prog: ['F', 'C', 'G', 'Am'], bar: 4, pad: .7, cut: 1000, bass: .55, arp: 'pluck', pat: [1, 2, 3, 4, 6, 4, 3, 2], av: .042, mel: SING, mv: .04},
+  star:     {prog: ['Fmaj7', 'Cmaj7'], bar: 6, pad: .7, cut: 650, att: 3, bass: .35, arp: 'bell', oct: 4, pat: [4, null, 3, null, 2, null], av: .02, spark: .5},
+  memories: {prog: ['Am', 'F', 'C', 'G'], bar: 4, pad: .45, cut: 750, bass: .45, arp: 'piano', pat: [1, 3, 4, 3, 1, 3, 4, 3], av: .05},
+  love:     {prog: ['F', 'G', 'Em', 'Am', 'F', 'G', 'C', 'C'], bar: 4, pad: .7, cut: 1200, bass: .6, strings: .8, arp: 'piano', pat: [1, 3, 4, 6, 4, 3, 4, 6], av: .04, mel: SING, mv: .045},
+  want:     {prog: ['Am', 'F', 'C', 'G'], bar: 4.8, pad: .5, cut: 600, bass: .35, arp: 'piano', pat: [1, null, 3, null, 4, null, null, null], av: .045, spark: .3},
+  close:    {prog: ['F', 'Am', 'Dm', 'G'], bar: 4, pad: .75, cut: 1000, att: 2.5, strings: .9, bass: .5, heart: .5},
+  flowers:  {prog: ['C', 'F', 'G', 'C'], bar: 3, pad: .4, cut: 1500, bass: .5, arp: 'pluck', pat: [1, 3, 4, 6, 4, 3, 1, 3, 4, 6, 7, 6], av: .042, spark: .3},
+  forever:  {prog: ['F', 'G', 'Am', 'C', 'F', 'G', 'C', 'C'], bar: 4, pad: .8, cut: 1400, strings: 1, bass: .75, arp: 'piano', pat: [1, 3, 4, 6, 4, 3, 4, 6], av: .038, mel: VOW, mv: .05},
+  hush:     {prog: ['Am', 'F'], bar: 6, pad: .35, cut: 450, att: 3, spark: .15},
+  candles:  {prog: ['F', 'C', 'G', 'C'], bar: 4, pad: .85, cut: 1400, strings: .7, bass: .6, arp: 'bell', oct: 2, pat: [null, 4, null, 3, null, 4, null, 2], av: .03, spark: .3},
+  climax:   {prog: ['F', 'G', 'Em', 'Am', 'F', 'G', 'C', 'C'], bar: 4, pad: .95, cut: 1800, strings: 1.2, bass: .85, arp: 'piano', pat: [1, 3, 4, 6, 7, 6, 4, 3], av: .042, mel: SING, mv: .055},
+  credits:  {prog: ['F', 'C', 'G', 'C'], bar: 4, pad: .45, cut: 800, bass: .35, arp: 'bell', oct: 4, pat: [1, 3, 4, 3, 2, 3, 4, null], av: .018},
+  post:     {prog: ['C', 'Am', 'F', 'G'], bar: 3, pad: .3, cut: 900, bass: .35, arp: 'pluck', pat: [1, null, 3, 4, null, 3], av: .04},
+  end:      {prog: ['C'], bar: 9, pad: .9, cut: 1200, att: 2.5, strings: .9, bass: .6, arp: 'bell', oct: 4, pat: [4, null, null, null, null, null], av: .025}
 };
-const PROG = [['Am', 'F', 'C', 'G'], ['F', 'G', 'Em', 'Am', 'F', 'G', 'C', 'C'], ['F', 'C', 'G', 'C']];
-const MEL = [[4, 3], [2, 4, 3], [4], [3, 2]];
 /* iPhone on silent mutes sound made in the page, but not media playback:
    ask for the playback session, and keep a silent clip looping in an <audio> element as well */
 function silentLoop() {
@@ -914,37 +936,112 @@ function audioStart() {
     M.timer = setInterval(schedule, 400); schedule();
   } catch (e) { M.ac = null; }
 }
-function pad(fs, t, len, cut) {
-  const ac = M.ac, f = ac.createBiquadFilter(), g = ac.createGain();
+/* each cue plays through its own section, so a scene change can fade the whole section out */
+function section() {
+  const wet = M.ac.createGain(), dry = M.ac.createGain();
+  wet.connect(M.bus); dry.connect(M.master);
+  return {wet, dry};
+}
+function pad(fs, t, len, cut, lvl = 1, att = 1.8) {
+  const ac = M.ac, f = ac.createBiquadFilter(), g = ac.createGain(), hold = Math.max(t + att, t + len - 1.2);
   f.type = 'lowpass'; f.frequency.value = cut; f.Q.value = .4;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 1.8); g.gain.setValueAtTime(1, t + len - 2); g.gain.linearRampToValueAtTime(0, t + len + .8);
-  f.connect(g); g.connect(M.bus);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + att); g.gain.setValueAtTime(lvl, hold); g.gain.linearRampToValueAtTime(0, t + len + 1);
+  f.connect(g); g.connect(M.S.wet);
   for (const fr of fs) for (const [type, det, v] of [['sawtooth', -7, .016], ['triangle', 6, .03]]) {
     const o = ac.createOscillator(), og = ac.createGain();
     o.type = type; o.frequency.value = fr; o.detune.value = det; og.gain.value = v;
-    o.connect(og); og.connect(f); o.start(t); o.stop(t + len + 1);
+    o.connect(og); og.connect(f); o.start(t); o.stop(t + len + 1.2);
   }
 }
-function bell(fr, t, v) {
+function strings(ch, t, len, lvl) {
+  const ac = M.ac, f = ac.createBiquadFilter(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain(), end = t + len + 1.6;
+  f.type = 'lowpass'; f.frequency.value = 2200; f.Q.value = .5;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl * .009, t + 2.2); g.gain.setValueAtTime(lvl * .009, Math.max(t + 2.2, t + len - .6)); g.gain.linearRampToValueAtTime(0, end);
+  lfo.frequency.value = 5.2; lg.gain.value = 7; lfo.connect(lg); lfo.start(t); lfo.stop(end);
+  f.connect(g); g.connect(M.S.wet);
+  for (const fr of [ch[2], ch[3], ch[4], ch[4] * 2]) for (const det of [-9, 9]) {
+    const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = fr; o.detune.value = det; lg.connect(o.detune);
+    o.connect(f); o.start(t); o.stop(end);
+  }
+}
+function bass(fr, t, len, lvl) {
+  const ac = M.ac, o = ac.createOscillator(), g = ac.createGain(), end = t + len + .4;
+  o.type = 'sine'; o.frequency.value = fr;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl * .11, t + .25); g.gain.setValueAtTime(lvl * .11, t + len - .5); g.gain.linearRampToValueAtTime(0, end);
+  o.connect(g); g.connect(M.S.dry); o.start(t); o.stop(end);
+}
+function bell(fr, t, v, keep) {
   const ac = M.ac;
   for (const [m, vv] of [[1, v], [2.01, v * .25], [3.98, v * .08]]) {
     const o = ac.createOscillator(), g = ac.createGain();
     o.type = 'sine'; o.frequency.value = fr * m;
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vv, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 3.2);
-    o.connect(g); g.connect(M.bus); o.start(t); o.stop(t + 3.3);
+    o.connect(g); g.connect(keep ? M.bus : M.S.wet); o.start(t); o.stop(t + 3.3);
   }
 }
+function piano(fr, t, v) {
+  const ac = M.ac, d = Math.max(1.2, 3.2 - fr / 400);
+  for (const [m, vv] of [[1, v], [2, v * .32], [3, v * .1]]) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = m === 1 ? 'triangle' : 'sine'; o.frequency.value = fr * m;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vv, t + .006); g.gain.exponentialRampToValueAtTime(vv * .3, t + .35); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(M.S.wet); o.start(t); o.stop(t + d + .1);
+  }
+}
+function pluck(fr, t, v) {
+  const ac = M.ac, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+  o.type = 'triangle'; o.frequency.value = fr;
+  f.type = 'lowpass'; f.frequency.setValueAtTime(fr * 7, t); f.frequency.exponentialRampToValueAtTime(fr * 1.3, t + .45);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + 1.5);
+  o.connect(f); f.connect(g); g.connect(M.S.wet); o.start(t); o.stop(t + 1.6);
+}
+function heart(t, v) {
+  const ac = M.ac;
+  for (const [d, k] of [[0, 1], [.27, .7]]) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(82, t + d); o.frequency.exponentialRampToValueAtTime(42, t + d + .18);
+    g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(v * k * .35, t + d + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d + .34);
+    o.connect(g); g.connect(M.S.dry); o.start(t + d); o.stop(t + d + .4);
+  }
+}
+const INST = {bell: (f, t, v) => bell(f, t, v), piano, pluck};
 function schedule() {
   const ac = M.ac; if (!ac) return;
+  if (!M.S) M.S = section();
   while (M.next < ac.currentTime + 1.2) {
-    const prog = PROG[M.mood], ch = CH[prog[M.bar % prog.length]], t = M.next, len = 4;
-    pad(ch, t, len, 520 + M.mood * 520);
-    MEL[M.bar % MEL.length].forEach((n, i) => bell(ch[n] * 2, t + .5 + i * (M.mood ? 1 : 1.4), M.mood ? .05 : .035));
-    if (M.mood === 1 && M.bar % 2) bell(ch[4] * 4, t + 3.2, .018);
+    const C = CUES[M.cue], ch = CH[C.prog[M.bar % C.prog.length]], t = M.next, len = C.bar;
+    if (C.pad) pad(ch, t, len, C.cut, C.pad, C.att);
+    if (C.strings) strings(ch, t, len, C.strings);
+    if (C.bass) bass(ch[0], t, len, C.bass);
+    if (C.arp) C.pat.forEach((k, i) => { if (k != null) INST[C.arp]((k > 4 ? ch[k - 5] * 2 : ch[k]) * (C.oct || 2), t + i * len / C.pat.length, C.av); });
+    if (C.mel) for (const [k, at] of C.mel[M.bar % C.mel.length]) bell(ch[k] * 2, t + at * len, C.mv);
+    if (C.spark) for (let i = 0; i < 3; i++) if (Math.random() < C.spark) bell(ch[1 + (Math.random() * 4 | 0)] * 4, t + Math.random() * len, .012);
+    if (C.heart) { heart(t, C.heart); heart(t + len / 2, C.heart); }
     M.next += len; M.bar++;
   }
 }
-function mood(m) { if (M.mood !== m) { M.mood = m; M.bar = 0; } }
+/* change the music to a scene's cue: what is playing fades out while the new cue fades in */
+function cue(name) {
+  if (M.cue === name) return;
+  M.cue = name; M.bar = 0;
+  const ac = M.ac; if (!ac) return;
+  const t = ac.currentTime, old = M.S;
+  if (old) {
+    for (const g of [old.wet, old.dry]) { g.gain.setValueAtTime(1, t); g.gain.linearRampToValueAtTime(0, t + 1.8); }
+    setTimeout(() => { old.wet.disconnect(); old.dry.disconnect(); }, 14000);
+  }
+  M.S = section(); M.next = t + .15; schedule();
+}
+/* small sounds for moments on screen */
+function fx(kind) {
+  const ac = M.ac; if (!ac) return;
+  const t = ac.currentTime + .02, ch = CH[CUES[M.cue].prog[Math.max(0, M.bar - 1) % CUES[M.cue].prog.length]];
+  if (kind === 'blip') { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 1000; g.gain.setValueAtTime(.05, t); g.gain.setValueAtTime(0, t + .07); o.connect(g); g.connect(M.master); o.start(t); o.stop(t + .08); }
+  if (kind === 'star') [2, 3, 4].forEach((k, i) => bell(ch[k] * 4, t + i * .11, .035, true));
+  if (kind === 'kiss') { bell(hz(88), t, .03, true); bell(hz(91), t + .16, .03, true); }
+  if (kind === 'wow') [72, 74, 76, 79, 81, 84, 86, 88, 91, 93].forEach((m, i) => bell(hz(m), t + i * .055, .028, true));
+  if (kind === 'light') [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => bell(hz(m), t + i * .14, .03, true));
+}
 function gainTo(v, sec) {
   if (!M.ac) return;
   const g = M.master.gain, t = M.ac.currentTime;
@@ -962,6 +1059,7 @@ function lightCandles() {
   if (!lightResolve) return;
   const r = lightResolve; lightResolve = null;
   actEl.classList.remove('on');
+  fx('light'); cue('candles');
   stage.classList.add('l1');
   setTimeout(() => stage.classList.add('l2'), 900);
   setTimeout(() => stage.classList.add('lit'), 1600);
@@ -975,12 +1073,13 @@ async function film() {
   if (!reduce) setInterval(oldFrame, 42);
   await sleep(1700);
   st.leader = 1; st.dark = 1;
-  for (const n of [3, 2, 1]) { leaderNum = n; leaderT = performance.now(); await sleep(1000); }
+  for (const n of [3, 2, 1]) { leaderNum = n; leaderT = performance.now(); fx('blip'); await sleep(1000); }
   st.leader = 0;
   await sleep(500);
   $('#hint').classList.add('on'); await wait(4200);
   $('#hint').classList.remove('on'); await sleep(1000);
 
+  cue('city');
   await card('<small>יום שישי</small>שעה לפני השקיעה', 3600);
   to({dark: 0}, 4000); to({sky: .55}, 30000);
   await sleep(2200);
@@ -990,22 +1089,23 @@ async function film() {
   await card(`<small>ובתפקיד האיש שמאוהב בה</small>${HIM}`, 3600, 'hi');
   await card(`<b class="t">${NAME}</b><small>הסרט</small>`, 5200, 'title hi');
 
-  to({sky: 1}, 18000);
+  to({sky: 1}, 18000); cue('dusk');
   await say('השמש יורדת, ובחלונות נדלקים אורות, אחד אחרי השני.');
   await say(`ובכל העיר הזאת,<br>${HIM} אוהב רק את ${NAME}.`, 5000);
-  to({cam: 1}, 7000); to({stars: 1}, 8000);
+  to({cam: 1}, 7000); to({stars: 1}, 8000); cue('star');
   await sleep(2400); to({venus: 1}, 4500); await sleep(1600);
   await say('הנה הוא. הכוכב הראשון של הערב.');
   await say('קוראים לו נגה. הוא נדלק לפני כל האחרים,<br>והוא הכי בהיר בשמיים.');
   await say(`והכוכב הזה מאיר אצל ${HIM}<br>מאז ש${NAME} נכנסה לחיים שלו.`, 6000);
 
   to({dark: .5, bokeh: .45, venus: 0}, 3000);
+  cue('memories');
   await card('<small>פרק א׳</small>הרגעים שלנו', 3400, 'chap');
   st.cA = 1; st.cY = .36; st.cS = 1;
   await sleep(500);
   await say(MEM_INTRO, dur(MEM_INTRO) + 600);
   for (let i = 0; i < MEMORIES.length; i++) {
-    LIT[i] = performance.now();
+    LIT[i] = performance.now(); if (!MEMORIES[i].empty) fx('star');
     await sleep(1300);
     const m = MEMORIES[i];
     await say(`<small>${m.cap}</small>${m.text}`, dur(m.text) + (m.empty ? 3400 : 1400));
@@ -1014,11 +1114,13 @@ async function film() {
 
   to({cY: .5, cS: 1.4, cA: .3, dark: .62}, 4000);
   shooting = true; nextShot = performance.now() + 1500;
+  cue('love');
   await card('<small>פרק ב׳</small>מה שאני אוהב בך', 3400, 'chap');
   for (const [i, l] of LOVE.entries()) await card(l, dur(l) + (i === LOVE.length - 1 ? 2000 : 300), 'love');
   shooting = false; to({cA: 0}, 2500);
 
   to({dark: .58, bokeh: .2}, 2500);
+  cue('want');
   await card(`<small>פרק ג׳</small>${WANT.title}`, 3400, 'chap');
   st.crownP = 0; st.crownY = .34; st.crownS = 1; to({crown: 1}, 600); to({crownP: 1}, 4200);
   await sleep(1400);
@@ -1026,21 +1128,23 @@ async function film() {
   to({crown: 0}, 2000); to({names: 1}, 3500);
   await sleep(600);
   await say(WANT.tired, 6600);
-  to({names: 0}, 2500); st.close = 0; st.hug = 0; kissT = 0; to({eyes: 1}, 2500);
+  to({names: 0}, 2500); st.close = 0; st.hug = 0; kissT = 0; to({eyes: 1}, 2500); cue('close');
   await sleep(1400);
   await say(WANT.eyes, 4400);
   to({close: 1}, 3000); await sleep(2400);
+  fx('kiss');
   await say(WANT.kiss, 3400);
   to({hug: 1}, 3200);
   await say(WANT.hug, 3800);
-  to({eyes: 0}, 2000); await sleep(1700); st.bq = 0; to({bqA: 1}, 600); to({bq: 1}, 5200);
+  to({eyes: 0}, 2000); await sleep(1700); cue('flowers'); st.bq = 0; to({bqA: 1}, 600); to({bq: 1}, 5200);
   await sleep(900);
   await say(WANT.flowers, 5200);
   await say(WANT.wowLine, 4600);
-  wowT = performance.now();
+  wowT = performance.now(); fx('wow');
   await card(WANT.wow, 2800, 'wow');
   await say(WANT.aside, 4000);
   to({bqA: 0}, 2500);
+  cue('forever');
   await say(WANT.know, 3800);
   st.inf = 0; to({infA: 1}, 400); to({inf: 1}, 5200);
   await card(WANT.stay, 5600, 'big low');
@@ -1053,6 +1157,7 @@ async function film() {
   to({infA: 0, orb: 0, crown: 0}, 2500);
   await sleep(2600);
 
+  cue('hush');
   await card('<small>פרק ד׳</small>שבת', 3400, 'chap');
   to({dark: .45, bokeh: 0, cam: .7, venus: 1}, 3500);
   stage.classList.add('tbl');
@@ -1064,21 +1169,22 @@ async function film() {
   actEl.classList.add('on');
   await new Promise(r => { lightResolve = r; });
   subEl.classList.remove('on');
-  mood(1); to({warm: 1, dark: .2}, 3500);
-  if (!M.muted) gainTo(M.vol * 1.25, 4);
+  to({warm: 1, dark: .2}, 3500);
+  if (!M.muted) gainTo(M.vol * 1.15, 4);
   await sleep(3200);
   await say('שבת. את ואני, והאור הזה.', 4600);
 
+  cue('climax');
   for (const l of CLIMAX) await card(l, dur(l) + 400, 'big');
   await card(`שבת שלום<small>${NAME}, אהובה שלי</small>`, 7000, 'end');
 
   stage.classList.remove('tbl');
-  to({dark: .8, cam: 1.25, warm: 0, venus: .6, bokeh: .12}, 3500); mood(2);
+  to({dark: .8, cam: 1.25, warm: 0, venus: .6, bokeh: .12}, 3500); cue('credits');
   await sleep(3000);
   setTimeout(() => $('#pc').classList.add('on'), 2500);
   await roll();
   $('#pc').classList.remove('on');
-  gainTo(0, 8); setTimeout(() => clearInterval(M.timer), 9000);
+  cue('post'); if (!M.muted) gainTo(M.vol * .8, 3);
   await sleep(2500);
 
   await card('רגע.<br>עוד לא קמת מהכיסא?', 3800, 'big');
@@ -1086,6 +1192,8 @@ async function film() {
   await sleep(600);
   await card('<small>השבת הבאה</small>את, אני,<br>ונרות אמיתיים.', 5200, 'big');
   await card('<small>ועוד משהו</small>נצלם סוף סוף<br>את התמונה הראשונה שלנו.', 5200, 'big');
+  cue('end');
+  setTimeout(() => { gainTo(0, 10); setTimeout(() => clearInterval(M.timer), 11000); }, 9000);
   cardEl.className = 'end'; cardEl.innerHTML = '<small>ההמשך?</small>לתמיד.';
   void cardEl.offsetWidth; cardEl.classList.add('on');
   await sleep(3500);
