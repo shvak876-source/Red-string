@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שבת שלום, נגה</title>
-<meta name="claude:search" content="A short Hebrew film made as a web page, a Shabbat Shalom gift. It opens on a cinema ticket in front of a red velvet curtain; tearing the ticket parts the curtain into a letterboxed film with grain, a countdown leader and its own synthesized score. A Friday-evening city sets behind rooftops, windows light up, the evening star appears, drawn instant photos of memories develop, a last one stays blank, the viewer lights two Shabbat candles, and the film ends with rolling end credits and a post-credits scene.">
+<meta name="claude:search" content="A short Hebrew film made as a web page, a Shabbat Shalom gift. It opens on a cinema ticket in front of a red velvet curtain; tearing the ticket parts the curtain into a letterboxed film with grain, a countdown leader and its own synthesized score. A Friday-evening city sets behind rooftops, windows light up, the evening star appears, each memory lights a star until the stars draw a heart-shaped constellation with one star still waiting, shooting stars cross behind the words, the viewer lights two Shabbat candles, and the film ends with rolling end credits and a post-credits scene.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE   a love film for one viewer: slow, warm, cinematic, then a wink in the credits
    IDEA    a private screening: ticket, velvet curtain, letterbox, grain, leader, score, chapters, end credits
-   PICTURE a Friday city at sunset whose windows light up, the evening star (Noga), developing instant photos, two candles she lights
+   PICTURE a Friday city at sunset whose windows light up, the evening star (Noga), a constellation of memories in the shape of a heart, two candles she lights
    COLOUR  black frame, velvet red #8e0d22, dusk plum to night, candle gold #f6c76b, cream paper #f5ecda
-   TYPE    Frank Ruhl Libre for titles, Assistant for subtitles, Amatic SC for handwriting. LAYOUT one full-screen stage */
+   TYPE    Frank Ruhl Libre for titles, Assistant for subtitles. LAYOUT one full-screen stage */
 :root{color-scheme:dark;--gold:#f6c76b;--cream:#f5ecda;--red:#c8102e;--bar:clamp(34px,11vh,120px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden}
@@ -47,6 +47,7 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 #sub{position:absolute;left:0;right:0;bottom:calc(var(--bar) + clamp(14px,4vh,40px));z-index:4;margin:auto;width:min(34em,calc(100vw - 40px));text-align:center;
   font:500 clamp(19px,2.3vw,26px)/1.5 'Assistant',sans-serif;color:#fffdf8;text-shadow:0 1px 3px #000,0 2px 14px rgba(0,0,0,.8);opacity:0;transition:opacity .6s;pointer-events:none;text-wrap:balance}
 #sub.on{opacity:1}
+#sub small{display:block;margin-bottom:6px;font:600 clamp(22px,2.8vw,30px)/1.3 'Frank Ruhl Libre',Georgia,serif;color:var(--gold)}
 #act{position:absolute;left:0;right:0;top:calc(var(--bar) + clamp(70px,16vh,170px));z-index:4;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity .8s}
 #act.on{opacity:1;pointer-events:auto}
 .btn{min-height:56px;padding:0 32px;border:0;border-radius:999px;background:var(--gold);color:#2a1424;font-weight:600;font-size:20px;box-shadow:0 6px 26px rgba(246,199,107,.35);transition:transform .15s}
@@ -58,19 +59,6 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 .cinema #mute{display:grid}
 #mute svg{width:22px;height:22px}
 #mute .x{display:none}#mute.off .x{display:inline}#mute.off .w{display:none}
-
-/* memories: instant photos */
-#mem{position:absolute;inset:0;z-index:2;pointer-events:none}
-.pol{position:absolute;left:50%;top:45%;width:min(250px,56vw,36vh);margin:0;padding:10px 10px 0;background:#fbf8f1;border-radius:3px;
-  box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,40vh) rotate(-14deg);transition:transform 1.6s cubic-bezier(.2,.8,.2,1),opacity 1s}
-.pol.in{opacity:1;transform:translate(-50%,-50%) rotate(var(--r))}
-.pol.old{opacity:.8;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(.55)}
-.pol.out{opacity:0}
-.ph{aspect-ratio:1;overflow:hidden;background:#222;filter:brightness(2.4) saturate(0) blur(3px);transition:filter 4.5s ease}
-.dev .ph{filter:none}
-.ph .blank{width:100%;height:100%;background:#e6e1d8}
-.ph svg,.ph img{display:block;width:100%;height:100%;object-fit:cover}
-.pol figcaption{padding:6px 4px 10px;text-align:center;color:#3a2a2a;font:700 clamp(24px,3.4vh,32px)/1.1 'Amatic SC',cursive}
 
 /* candles */
 #table{position:absolute;left:0;right:0;bottom:var(--bar);z-index:2;display:flex;justify-content:center;opacity:0;transition:opacity 2.4s;pointer-events:none}
@@ -126,7 +114,6 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 @keyframes fade{to{opacity:1}}
 
 @media(max-width:600px){
-  .pol{top:42%}
   #card.love{font-size:clamp(26px,7vw,34px)}
 }
 @media(prefers-reduced-motion:reduce){
@@ -138,7 +125,6 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 <body>
 <div id="stage">
   <canvas id="cv" aria-hidden="true"></canvas>
-  <div id="mem" aria-hidden="true"></div>
   <div id="table">
     <svg id="candles" viewBox="0 0 360 316" role="img" aria-label="שני נרות שבת בפמוטים, וחוט אדום קשור ביניהם">
       <defs>
@@ -211,30 +197,27 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 {
 /* ===================== כאן עורכים =====================
    כל הטקסטים של הסרט. <br> = שורה חדשה.
-   MEMORIES: כל זיכרון הוא תמונת פולרואיד שמתפתחת על המסך.
-     cap  = מה שכתוב בכתב יד על התמונה
-     text = הכתובית שמופיעה מתחת
-     img  = תמונה אמיתית שלכם (למשל 'photos/1.jpg', בתיקייה ליד הקובץ). בלי img מופיע ציור.
-     art  = איזה ציור: crowd, window, stars, road, string
-     blank:true = תמונה שנשארת ריקה ולא מתפתחת (התמונה הראשונה שלכם, שעוד לא צילמתם)
-   PHOTO_INTRO = מה שנאמר לפני התמונות. כדאי להחליף את הזיכרונות ברגעים אמיתיים שלכם. */
+   MEMORIES: כל זיכרון מדליק כוכב בשמיים, והכוכבים מציירים יחד לב.
+     cap  = הכותרת בזהב · text = הכתובית שמתחתיה
+     empty:true = כוכב שעוד לא נדלק (התמונה הראשונה שלכם, שעוד לא צילמתם)
+   MEM_INTRO = מה שנאמר לפני הזיכרונות. */
 const NAME = 'נגה';
 
 const MEMORIES = [
-  {cap:'הפעם הראשונה שראיתי אותך', art:'crowd', img:'',
+  {cap:'הפעם הראשונה שראיתי אותך',
    text:'להסתכל לך בעיניים גרם לי להבין<br>שאת האדם שאני רוצה שילך איתי<br>ויעבור איתי את החיים האלו.'},
-  {cap:'השיחות שלנו', art:'window', img:'',
-   text:'השיחות שלנו שנמשכות עד מאוחר, כשאף אחד מאיתנו לא רוצה להגיד לילה טוב.'},
-  {cap:'הצחוק שלך', art:'stars', img:'',
+  {cap:'השיחות שלנו',
+   text:'השיחות שנמשכות עד מאוחר,<br>כשאף אחד מאיתנו לא רוצה להגיד לילה טוב.'},
+  {cap:'הצחוק שלך',
    text:'כל פעם שאת צוחקת,<br>אני מבין מחדש כמה מזל יש לי.'},
-  {cap:'הדרך שלנו', art:'road', img:'',
+  {cap:'הדרך שלנו',
    text:'ומאז, כל צעד שאני עושה,<br>אני רוצה לעשות אותו לידך.'},
-  {cap:'את ואני', art:'string', img:'',
+  {cap:'את ואני',
    text:'והרגע שבו הבנתי שאת לא עוד מישהי.<br>את האחת.'},
-  {cap:'התמונה הראשונה שלנו', blank:true,
-   text:'וזאת התמונה הראשונה שלנו ביחד.<br>היא עוד ריקה, כי עוד לא צילמנו אותה.'}
+  {cap:'הכוכב שעוד מחכה', empty:true,
+   text:'ויש עוד כוכב אחד שעוד לא נדלק:<br>התמונה הראשונה שלנו ביחד, שעוד לא צילמנו.'}
 ];
-const PHOTO_INTRO = 'אין לנו אפילו תמונה אחת ביחד.<br>אז ציירתי לך את הרגעים שלנו, כמו שהם שמורים אצלי.';
+const MEM_INTRO = 'אין לנו עדיין תמונות ביחד.<br>אבל יש לנו רגעים, וכל אחד מהם שמור אצלי כמו כוכב.';
 
 const LOVE = [
   'את בחורה של אמת.',
@@ -268,7 +251,7 @@ const CREDITS = [
 /* ====================================================== */
 
 const $ = s => document.querySelector(s);
-const stage = $('#stage'), cardEl = $('#card'), subEl = $('#sub'), actEl = $('#act'), memEl = $('#mem');
+const stage = $('#stage'), cardEl = $('#card'), subEl = $('#sub'), actEl = $('#act');
 $('#tkName').textContent = NAME;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -306,7 +289,7 @@ function size() {
 }
 const sizeObs = new ResizeObserver(size); sizeObs.observe(cv);
 
-const st = {dark: 1, sky: 0, cam: 0, stars: 0, venus: 0, bokeh: 0, warm: 0, leader: 0};
+const st = {dark: 1, sky: 0, cam: 0, stars: 0, venus: 0, bokeh: 0, warm: 0, leader: 0, cA: 0, cY: .36, cS: 1};
 const tw = {};
 function to(o, ms = 2000) {
   const t0 = performance.now();
@@ -402,7 +385,66 @@ function draw(now) {
     g.addColorStop(0, rgb(k.c, .22 * st.bokeh)); g.addColorStop(.7, rgb(k.c, .1 * st.bokeh)); g.addColorStop(1, rgb(k.c, 0));
     cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, k.r, 0, 7); cx.fill();
   }
+  if (st.cA > .01) constellation(now);
+  if (shooting) shoot(now);
   if (st.leader > .01) leader(now);
+}
+
+/* memories: each one lights a star; together they draw a heart */
+const LIT = [];
+const heartPt = t => [16 * Math.sin(t) ** 3 / 17, (-(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) - 2.75) / 15];
+const HT = MEMORIES.map((_, k) => Math.PI * 2 * k / MEMORIES.length);
+const HEART = HT.map(heartPt);
+function constellation(now) {
+  const n = HEART.length, a = st.cA, sz = Math.min(W * .42, Math.min(W * .36, H * .2) * st.cS);
+  const at = ([x, y]) => [W / 2 + x * sz, H * st.cY + y * sz];
+  const P = HEART.map(at);
+  const seg = (i, j, t0) => {
+    const p = Math.min(1, Math.max(0, (now - t0) / 1600)); if (!p) return;
+    const dash = MEMORIES[i].empty || MEMORIES[j].empty, a0 = HT[i], a1 = j ? HT[j] : Math.PI * 2;
+    cx.setLineDash(dash ? [3, 7] : []);
+    cx.strokeStyle = `rgba(246,199,107,${(dash ? .4 : .7) * a})`;
+    cx.beginPath();
+    for (let q = 0; q <= 40 * p; q++) { const [x, y] = at(heartPt(a0 + (a1 - a0) * q / 40)); q ? cx.lineTo(x, y) : cx.moveTo(x, y); }
+    cx.stroke();
+  };
+  cx.save(); cx.lineWidth = 1.6; cx.lineCap = 'round'; cx.shadowColor = 'rgba(246,199,107,.8)'; cx.shadowBlur = 10;
+  for (let k = 1; k < n; k++) if (LIT[k]) seg(k - 1, k, LIT[k]);
+  if (LIT[n - 1]) seg(n - 1, 0, LIT[n - 1] + 1600);
+  cx.restore();
+  P.forEach(([x, y], k) => {
+    if (!LIT[k]) return;
+    const p = Math.min(1, Math.max(0, (now - LIT[k]) / 900));
+    if (MEMORIES[k].empty) {
+      cx.save(); cx.setLineDash([2, 4]); cx.lineWidth = 1.4;
+      cx.strokeStyle = `rgba(255,240,215,${(.35 + .3 * Math.sin(now / 500)) * a * p})`;
+      cx.beginPath(); cx.arc(x, y, 7, 0, 7); cx.stroke(); cx.restore();
+      return;
+    }
+    const tw = .85 + .15 * Math.sin(now / 700 + k), R = 26 * p;
+    const g = cx.createRadialGradient(x, y, 0, x, y, R + 1);
+    g.addColorStop(0, `rgba(255,250,236,${a * tw})`); g.addColorStop(.15, `rgba(255,226,168,${.7 * a * tw})`); g.addColorStop(1, 'rgba(255,200,120,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, R + 1, 0, 7); cx.fill();
+    cx.fillStyle = `rgba(255,252,244,${a})`; cx.beginPath(); cx.arc(x, y, 2.6 * p, 0, 7); cx.fill();
+  });
+}
+
+/* shooting stars behind the words of chapter two */
+let shooting = false, nextShot = 0;
+const SHOTS = [];
+function shoot(now) {
+  if (now > nextShot && !reduce) {
+    SHOTS.push({x: .2 + Math.random() * .8, y: Math.random() * .45, t: now, l: 90 + Math.random() * 120});
+    nextShot = now + 1600 + Math.random() * 2200;
+  }
+  for (let i = SHOTS.length - 1; i >= 0; i--) {
+    const s = SHOTS[i], p = (now - s.t) / 1100;
+    if (p >= 1) { SHOTS.splice(i, 1); continue; }
+    const x = s.x * W - p * s.l * 2.2, y = s.y * H + p * s.l * 1.1, al = Math.sin(p * Math.PI);
+    const g = cx.createLinearGradient(x, y, x + s.l, y - s.l / 2);
+    g.addColorStop(0, `rgba(255,246,228,${.9 * al})`); g.addColorStop(1, 'rgba(255,246,228,0)');
+    cx.strokeStyle = g; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + s.l, y - s.l / 2); cx.stroke();
+  }
 }
 function leader(now) {
   const a = st.leader, x = W / 2, y = H / 2, r = Math.min(W, H) * .3;
@@ -417,7 +459,7 @@ function leader(now) {
   cx.fillStyle = `rgba(245,236,218,${a})`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
   cx.font = `700 ${r * 1.05}px 'Frank Ruhl Libre', Georgia, serif`; cx.fillText(leaderNum, x, y + r * .06);
 }
-function loop(now) { draw(now); requestAnimationFrame(loop); }
+function loop(now) { requestAnimationFrame(loop); try { draw(now); } catch (e) {} }
 requestAnimationFrame(loop);
 
 /* film grain */
@@ -491,62 +533,6 @@ $('#mute').addEventListener('click', e => {
   gainTo(M.muted ? 0 : M.vol, .4);
 });
 
-/* ---------- drawings for the instant photos ---------- */
-const ART = {
-  crowd() {
-    let s = '<rect width="100" height="100" fill="url(#pa)"/>';
-    seed = 5;
-    for (let i = 0; i < 46; i++) s += `<circle cx="${rnd() * 100}" cy="${30 + rnd() * 75}" r="${3 + rnd() * 2.5}" fill="#6d5d68" opacity="${.35 + rnd() * .4}"/>`;
-    return s + '<circle cx="54" cy="58" r="16" fill="url(#pg)"/><circle cx="54" cy="58" r="4.5" fill="#fff3d6"/>';
-  },
-  window() {
-    return '<rect width="100" height="100" fill="#2a2040"/><rect x="14" y="10" width="72" height="62" fill="url(#pn)"/>' +
-      '<circle cx="66" cy="28" r="8" fill="#f8ecd0"/><circle cx="69" cy="26" r="7" fill="#1d1836"/>' +
-      '<path d="M14 41H86M50 10V72" stroke="#3b2f52" stroke-width="3"/><rect x="8" y="72" width="84" height="6" fill="#4a3a5c"/>' +
-      '<rect x="32" y="60" width="12" height="12" rx="2" fill="#f1dfc4"/><rect x="56" y="60" width="12" height="12" rx="2" fill="#e7b9a8"/>' +
-      '<path d="M36 56q3-4 0-8M40 56q3-4 0-8M60 56q3-4 0-8M64 56q3-4 0-8" stroke="#fff" stroke-width="1" fill="none" opacity=".6"/>' +
-      '<rect y="78" width="100" height="22" fill="#3a2c48"/>';
-  },
-  stars() {
-    let s = '<rect width="100" height="100" fill="url(#pn)"/>';
-    seed = 9;
-    for (let i = 0; i < 40; i++) s += `<circle cx="${rnd() * 100}" cy="${rnd() * 60}" r="${.4 + rnd() * .8}" fill="#fff" opacity="${.4 + rnd() * .6}"/>`;
-    return s + '<path d="M0 82Q50 64 100 80V100H0Z" fill="#140e22"/>' +
-      '<circle cx="44" cy="61" r="4" fill="#140e22"/><path d="M38 76q0-10 6-11q6 1 6 11Z" fill="#140e22"/>' +
-      '<circle cx="56" cy="62" r="3.6" fill="#140e22"/><path d="M50 76q0-9 6-10q6 1 6 10Z" fill="#140e22"/>';
-  },
-  road() {
-    return '<rect width="100" height="100" fill="url(#pa)"/><circle cx="50" cy="50" r="13" fill="#ffe2a8" opacity=".85"/>' +
-      '<path d="M0 57H100V100H0Z" fill="#5a3240"/><path d="M47 57H53L78 100H22Z" fill="#8a5a5e"/>' +
-      '<circle cx="46.5" cy="71" r="2.6" fill="#2e1a26"/><path d="M43.5 82q0-8 3-8.5q3 .5 3 8.5Z" fill="#2e1a26"/>' +
-      '<circle cx="53.5" cy="71.4" r="2.4" fill="#2e1a26"/><path d="M50.7 82q0-7.6 2.8-8q2.8.4 2.8 8Z" fill="#2e1a26"/>' +
-      '<path d="M48.8 77q2.4 2 3.4 0" stroke="#c8102e" stroke-width=".8" fill="none"/>';
-  },
-  string() {
-    return '<rect width="100" height="100" fill="url(#pa)"/><circle cx="50" cy="40" r="26" fill="#ffd9a0" opacity=".5"/>' +
-      '<circle cx="34" cy="44" r="6" fill="#3a2230"/><path d="M26 86q0-30 8-32q8 2 8 32Z" fill="#3a2230"/>' +
-      '<circle cx="66" cy="45" r="5.6" fill="#3a2230"/><path d="M58 86q0-28 8-30q8 2 8 30Z" fill="#3a2230"/>' +
-      '<path d="M40 66C46 76 54 76 60 66" stroke="#c8102e" stroke-width="1.6" fill="none"/><rect y="86" width="100" height="14" fill="#5a3240"/>';
-  }
-};
-const PDEFS = '<defs><linearGradient id="pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a77c"/><stop offset="1" stop-color="#8e4a63"/></linearGradient>' +
-  '<linearGradient id="pn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151030"/><stop offset="1" stop-color="#5a2f58"/></linearGradient>' +
-  '<radialGradient id="pg"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".5" stop-color="#ffc06a" stop-opacity=".6"/><stop offset="1" stop-color="#ffc06a" stop-opacity="0"/></radialGradient></defs>';
-const SPOTS = [['-30vw', '-13vh'], ['29vw', '-11vh'], ['-27vw', '17vh'], ['28vw', '18vh'], ['0vw', '-20vh']];
-
-function polaroid(m, i) {
-  const el = document.createElement('figure');
-  el.className = 'pol';
-  el.style.setProperty('--r', (i % 2 ? 4 : -3) + 'deg');
-  el.style.setProperty('--x', SPOTS[i % SPOTS.length][0]); el.style.setProperty('--y', SPOTS[i % SPOTS.length][1]);
-  const pic = m.blank ? '<div class="blank"></div>' : m.img ? `<img src="${m.img}" alt="">` : `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${PDEFS}${(ART[m.art] || ART.stars)()}</svg>`;
-  el.innerHTML = `<div class="ph">${pic}</div><figcaption>${m.cap}</figcaption>`;
-  memEl.append(el);
-  void el.offsetWidth; el.classList.add('in');
-  if (!m.blank) setTimeout(() => el.classList.add('dev'), 700);
-  return el;
-}
-
 /* ---------- the film ---------- */
 let lightResolve = null;
 function lightCandles() {
@@ -588,26 +574,27 @@ async function film() {
   await say('קוראים לו נגה. הוא נדלק לפני כל האחרים,<br>והוא הכי בהיר בשמיים.');
   await say('גם אצלי.<br>מאז שהגעת, את האור הראשון שנדלק.', 5600);
 
-  to({dark: .78, bokeh: 1}, 3000);
+  to({dark: .5, bokeh: .45, venus: 0}, 3000);
   await card('<small>פרק א׳</small>הרגעים שלנו', 3400, 'chap');
-  await sleep(800);
-  await say(PHOTO_INTRO, dur(PHOTO_INTRO) + 600);
-  const pols = [];
+  st.cA = 1; st.cY = .36; st.cS = 1;
+  await sleep(500);
+  await say(MEM_INTRO, dur(MEM_INTRO) + 600);
   for (let i = 0; i < MEMORIES.length; i++) {
-    pols.forEach(p => p.classList.add('old'));
-    pols.push(polaroid(MEMORIES[i], i));
-    await sleep(1800);
-    await say(MEMORIES[i].text, dur(MEMORIES[i].text) + (MEMORIES[i].blank ? 2600 : 1200));
+    LIT[i] = performance.now();
+    await sleep(1300);
+    const m = MEMORIES[i];
+    await say(`<small>${m.cap}</small>${m.text}`, dur(m.text) + (m.empty ? 3400 : 1400));
   }
-  await sleep(600);
-  pols.forEach(p => p.classList.add('out'));
-  await sleep(1200); memEl.innerHTML = '';
+  await sleep(1400);
 
+  to({cY: .5, cS: 1.4, cA: .3, dark: .62}, 4000);
+  shooting = true; nextShot = performance.now() + 1500;
   await card('<small>פרק ב׳</small>מה שאני אוהב בך', 3400, 'chap');
-  for (const [i, l] of LOVE.entries()) await card(l, dur(l) + (i === LOVE.length - 1 ? 1800 : -300), 'love');
+  for (const [i, l] of LOVE.entries()) await card(l, dur(l) + (i === LOVE.length - 1 ? 2000 : 300), 'love');
+  shooting = false; to({cA: 0}, 2500);
 
   await card('<small>פרק ג׳</small>שבת', 3400, 'chap');
-  to({dark: .45, bokeh: 0, cam: .7}, 3500);
+  to({dark: .45, bokeh: 0, cam: .7, venus: 1}, 3500);
   stage.classList.add('tbl');
   await sleep(2600);
   await say('וכל זה מוביל לרגע אחד.');
