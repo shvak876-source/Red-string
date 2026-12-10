@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שבת שלום, נגה</title>
+<meta name="claude:search" content="A small Hebrew Shabbat Shalom greeting page, like a Friday-evening card. Under a plum dusk sky with one bright evening star, two Shabbat candles in brass holders stand on a white tablecloth, a thin red string tied between them. Tapping the button lights the candles one after the other, warm light fills the screen, the stars come out, and the greeting and the candle blessing appear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   quiet and warm, a short note on a Friday evening
+   IDEA    the moment the Shabbat candles are lit at dusk, just as Noga (Venus, the evening star) comes out
+   PICTURE two candles in brass holders on a white cloth, a red string tied between them; one bright star above
+   COLOUR  dusk plum #1e1027 to rose at the horizon, candle gold #f6c76b, cloth #f4efe6, thread red #c8102e
+   TYPE    Frank Ruhl Libre for the greeting, Assistant for text. LAYOUT one screen: star, words, candles on the cloth */
+:root{color-scheme:dark;--top:#1e1027;--mid:#43203f;--low:#94505e;--gold:#f6c76b;--ink:#fbf3ea;--soft:#efdcd3;--red:#c8102e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--top);color:var(--ink);font:18px/1.6 'Assistant',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+
+#scene{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;overflow:hidden;
+  background:linear-gradient(to bottom,var(--top) 0%,#2d1535 30%,var(--mid) 55%,var(--low) 82%,#c47a68 100%)}
+#warm{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.6s ease;
+  background:radial-gradient(ellipse 75% 60% at 50% 82%,rgba(255,196,120,.5),rgba(255,160,96,.16) 48%,transparent 78%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sky circle{fill:#fff6ec;opacity:.18;transition:opacity 2s ease}
+.lit #warm{opacity:1}
+.lit #sky circle{opacity:var(--o);animation:tw 4s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes tw{to{opacity:calc(var(--o) * .35)}}
+
+#venus{position:absolute;top:9%;left:20%;width:9px;height:9px;border-radius:50%;background:#fffaf2;
+  box-shadow:0 0 10px 3px rgba(255,244,226,.85),0 0 38px 12px rgba(255,214,176,.28);transition:box-shadow 2s ease}
+.lit #venus{box-shadow:0 0 12px 4px rgba(255,244,226,.95),0 0 60px 20px rgba(255,214,176,.38)}
+#venus span{position:absolute;top:18px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 17px 'Frank Ruhl Libre',Georgia,serif;
+  color:var(--gold);opacity:0;transition:opacity 1.6s ease 2.6s}
+.lit #venus span{opacity:.95}
+
+#msg{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  width:min(640px,calc(100vw - 40px));padding:clamp(80px,13vh,150px) 0 12px}
+#msg>*{text-shadow:0 1px 14px rgba(30,16,39,.55)}
+.pre{margin:0 0 26px;font:500 clamp(30px,5.4vw,44px)/1.2 'Frank Ruhl Libre',Georgia,serif;color:var(--soft)}
+#light{min-height:58px;padding:0 34px;border:0;border-radius:999px;background:var(--gold);color:#2a1424;
+  font:600 21px 'Assistant',sans-serif;cursor:pointer;box-shadow:0 4px 22px rgba(246,199,107,.35);transition:transform .15s,opacity .5s}
+#light:active{transform:scale(.97)}
+#light:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#before{transition:opacity .6s ease}
+.l1 #before{opacity:0;pointer-events:none}
+#after{display:none}
+.lit #after{display:block}
+#after>*{opacity:0;animation:in 1.2s ease forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{margin:0 0 18px;font:700 clamp(46px,10vw,86px)/1.08 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
+h1 b{color:var(--gold);font-weight:700}
+.line{margin:0 0 .5em;color:var(--soft);font-size:clamp(20px,2.6vw,24px);line-height:1.6;text-wrap:pretty}
+.bless{margin:22px auto 0;max-width:30em;font:500 clamp(16px,2vw,19px)/1.8 'Frank Ruhl Libre',Georgia,serif;color:var(--gold);opacity:.9}
+
+#table{position:relative;z-index:1;width:100%;display:flex;justify-content:center;margin-top:8px}
+#candles{position:relative;z-index:1;display:block;overflow:visible;height:clamp(150px,calc(100vh - 500px),330px);width:auto;max-width:84vw;margin-bottom:22px;cursor:pointer}
+.cloth{position:absolute;left:0;right:0;bottom:0;height:52px;
+  background:linear-gradient(to bottom,#fbf7f0 0,#f1e9dc 40%,#e2d5c3 100%);box-shadow:0 -1px 0 rgba(255,255,255,.6),0 -10px 30px rgba(30,16,39,.25)}
+.lit .cloth{background:linear-gradient(to bottom,#fffaf1 0,#f7ecd9 40%,#e9d8bf 100%)}
+
+.flame{opacity:0;transform:scale(.15);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .5s ease,transform .9s cubic-bezier(.2,.9,.3,1.2)}
+.l1 .f1,.l2 .f2{opacity:1;transform:scale(1)}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.2s ease-in-out infinite}
+.f2 .fl{animation-duration:2.7s;animation-delay:-.8s}
+@keyframes fl{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.96,1.05) skewX(2deg)}50%{transform:scale(1.03,.95) skewX(-1.5deg)}75%{transform:scale(.98,1.03) skewX(1deg)}}
+.glow{opacity:0;transition:opacity 1.4s ease}
+.l1 .g1,.l2 .g2{opacity:1}
+.smoke{opacity:0}
+
+@media(min-width:601px){#candles{height:clamp(180px,calc(100vh - 550px),360px)}}
+@media(max-width:600px){
+  body{font-size:17px}
+  #venus{left:16%;top:7%}
+  .cloth{height:40px}
+  #candles{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fl,.lit #sky circle{animation:none}
+  #after>*{animation:none;opacity:1}
+  .flame,.glow,#warm,#sky circle{transition:none}
+}
+</style>
+</head>
+<body>
+<main id="scene">
+  <div id="warm" aria-hidden="true"></div>
+  <svg id="sky" aria-hidden="true"></svg>
+  <div id="venus" aria-hidden="true"><span id="star-name"></span></div>
+
+  <section id="msg" aria-live="polite">
+    <div id="before">
+      <p class="pre" id="pre"></p>
+      <button id="light" type="button">הדליקי את הנרות</button>
+    </div>
+    <div id="after"></div>
+  </section>
+
+  <div id="table">
+    <svg id="candles" viewBox="0 0 360 316" role="img" aria-label="שני נרות שבת בפמוטים, וחוט אדום קשור ביניהם">
+      <defs>
+        <linearGradient id="wax" x1="0" x2="1">
+          <stop offset="0" stop-color="#e9e0d2"/><stop offset=".35" stop-color="#fffdf8"/><stop offset=".7" stop-color="#f6efe3"/><stop offset="1" stop-color="#cfc3b2"/>
+        </linearGradient>
+        <linearGradient id="brass" x1="0" x2="1">
+          <stop offset="0" stop-color="#7a5a24"/><stop offset=".3" stop-color="#e8c77a"/><stop offset=".55" stop-color="#b98d3c"/><stop offset="1" stop-color="#6b4c1c"/>
+        </linearGradient>
+        <radialGradient id="flame" cx=".5" cy=".75" r=".75">
+          <stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffe08a"/><stop offset=".75" stop-color="#f7a23b"/><stop offset="1" stop-color="#e2641d" stop-opacity=".2"/>
+        </radialGradient>
+        <radialGradient id="halo">
+          <stop offset="0" stop-color="#ffd98f" stop-opacity=".75"/><stop offset=".4" stop-color="#ffbf6a" stop-opacity=".25"/><stop offset="1" stop-color="#ffbf6a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="shade"><stop offset="0" stop-color="#3a2228" stop-opacity=".35"/><stop offset="1" stop-color="#3a2228" stop-opacity="0"/></radialGradient>
+        <g id="holder">
+          <ellipse cx="0" cy="306" rx="46" ry="8" fill="url(#shade)"/>
+          <path d="M-34,300 Q-34,290 -20,287 L20,287 Q34,290 34,300 Q0,308 -34,300Z" fill="url(#brass)"/>
+          <path d="M-7,287 C-7,270 -4,262 -5,250 C-6,240 -12,236 -12,230 L12,230 C12,236 6,240 5,250 C4,262 7,270 7,287Z" fill="url(#brass)"/>
+          <ellipse cx="0" cy="250" rx="9" ry="3.5" fill="#d9b464"/>
+          <path d="M-22,222 L22,222 L18,232 Q0,236 -18,232Z" fill="url(#brass)"/>
+          <ellipse cx="0" cy="222" rx="22" ry="4.5" fill="#e9cd88"/>
+        </g>
+        <g id="candle">
+          <rect x="-13" y="98" width="26" height="126" rx="2" fill="url(#wax)"/>
+          <ellipse cx="0" cy="98" rx="13" ry="3.6" fill="#fffaf0"/>
+          <path d="M5,98 Q8,99 7.5,108 Q7,113 9,115 Q6,116 5.5,110Z" fill="#f8f2e6"/>
+          <path d="M0,98 Q1,92 -.5,87" stroke="#2b1d1a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </g>
+        <path id="fpath" d="M0,-40 C9,-26 13,-12 7,-3 C4,1 -4,1 -7,-3 C-13,-12 -9,-26 0,-40Z"/>
+      </defs>
+
+      <circle class="glow g1" cx="120" cy="66" r="78" fill="url(#halo)"/>
+      <circle class="glow g2" cx="240" cy="66" r="78" fill="url(#halo)"/>
+
+      <use href="#holder" x="120"/>
+      <use href="#holder" x="240"/>
+      <use href="#candle" x="120"/>
+      <use href="#candle" x="240"/>
+
+      <!-- the red string, wound once around each stem and hanging loose between them -->
+      <path d="M126,262 C150,296 210,296 234,262" fill="none" stroke="#7d0a1d" stroke-width="2.4" stroke-linecap="round" opacity=".35" transform="translate(0 2)"/>
+      <path d="M126,262 C150,296 210,296 234,262" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M114,259 Q120,265 126,262 M114,259 Q118,256 126,258" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M246,259 Q240,265 234,262 M246,259 Q242,256 234,258" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"/>
+
+      <g transform="translate(120 88)"><g class="flame f1"><g class="fl">
+        <use href="#fpath" fill="url(#flame)"/>
+        <ellipse cx="0" cy="-6" rx="2.6" ry="5" fill="#7fa6ff" opacity=".55"/>
+      </g></g></g>
+      <g transform="translate(240 88)"><g class="flame f2"><g class="fl">
+        <use href="#fpath" fill="url(#flame)"/>
+        <ellipse cx="0" cy="-6" rx="2.6" ry="5" fill="#7fa6ff" opacity=".55"/>
+      </g></g></g>
+    </svg>
+    <div class="cloth" aria-hidden="true"></div>
+  </div>
+</main>
+
+<script>
+{
+/* ===== כאן עורכים =====
+   NAME = השם שלה · BEFORE = מה שכתוב לפני שמדליקים
+   LINES = השורות שמופיעות אחרי שהנרות נדלקים (<br> = שורה חדשה)
+   BLESS = ברכת הנרות, שורה קטנה בזהב בסוף (אפשר למחוק: BLESS = '') */
+const NAME = 'נגה';
+const BEFORE = 'ערב שבת';
+const LINES = [
+  'שתהיה לך שבת שקטה, רכה ומלאה אור.',
+  'בשמי הערב יש כוכב אחד שנדלק ראשון,<br>עוד לפני כל האחרים. קוראים לו נוגה.'
+];
+const BLESS = 'בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר שֶׁל שַׁבָּת.';
+
+const scene = document.getElementById('scene');
+const sky = document.getElementById('sky');
+const btn = document.getElementById('light');
+
+document.getElementById('pre').textContent = BEFORE;
+document.getElementById('star-name').textContent = NAME;
+document.getElementById('after').innerHTML =
+  `<h1>שבת שלום, <b>${NAME}</b></h1>` +
+  LINES.map((l, i) => `<p class="line" style="animation-delay:${.8 + i * .9}s">${l}</p>`).join('') +
+  (BLESS ? `<p class="bless" style="animation-delay:${.8 + LINES.length * .9 + .4}s">${BLESS}</p>` : '');
+
+/* stars: fixed positions so the sky looks the same on every visit */
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let stars = '';
+for (let i = 0; i < 80; i++) {
+  const x = (rnd() * 100).toFixed(2), y = (rnd() * rnd() * 62).toFixed(2);
+  const r = (.5 + rnd() * 1.1).toFixed(2), o = (.35 + rnd() * .6).toFixed(2), d = (-rnd() * 4).toFixed(2);
+  stars += `<circle cx="${x}%" cy="${y}%" r="${r}" style="--o:${o};--d:${d}s"/>`;
+}
+sky.innerHTML = stars;
+
+let lit = false;
+function light() {
+  if (lit) return;
+  lit = true;
+  scene.classList.add('l1');
+  setTimeout(() => scene.classList.add('l2'), 900);
+  setTimeout(() => scene.classList.add('lit'), 1700);
+}
+btn.addEventListener('click', light);
+document.getElementById('candles').addEventListener('click', light);
+}
+</script>
+</body>
+</html>
