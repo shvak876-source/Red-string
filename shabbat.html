@@ -64,7 +64,7 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 .pol{position:absolute;left:50%;top:45%;width:min(250px,56vw,36vh);margin:0;padding:10px 10px 0;background:#fbf8f1;border-radius:3px;
   box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,40vh) rotate(-14deg);transition:transform 1.6s cubic-bezier(.2,.8,.2,1),opacity 1s}
 .pol.in{opacity:1;transform:translate(-50%,-50%) rotate(var(--r))}
-.pol.old{opacity:.8;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(.6)}
+.pol.old{opacity:.8;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(.55)}
 .pol.out{opacity:0}
 .ph{aspect-ratio:1;overflow:hidden;background:#222;filter:brightness(2.4) saturate(0) blur(3px);transition:filter 4.5s ease}
 .dev .ph{filter:none}
@@ -215,18 +215,20 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
      cap  = מה שכתוב בכתב יד על התמונה
      text = הכתובית שמופיעה מתחת
      img  = תמונה אמיתית שלכם (למשל 'photos/1.jpg', בתיקייה ליד הקובץ). בלי img מופיע ציור.
-     art  = איזה ציור: crowd, window, stars, string
+     art  = איזה ציור: crowd, window, stars, road, string
      blank:true = תמונה שנשארת ריקה ולא מתפתחת (התמונה הראשונה שלכם, שעוד לא צילמתם)
    PHOTO_INTRO = מה שנאמר לפני התמונות. כדאי להחליף את הזיכרונות ברגעים אמיתיים שלכם. */
 const NAME = 'נגה';
 
 const MEMORIES = [
-  {cap:'הפעם הראשונה', art:'crowd', img:'',
-   text:'הפעם הראשונה שראיתי אותך. אני לא זוכר מה היה מסביב. אני זוכר רק אותך.'},
+  {cap:'הפעם הראשונה שראיתי אותך', art:'crowd', img:'',
+   text:'להסתכל לך בעיניים גרם לי להבין<br>שאת האדם שאני רוצה שילך איתי<br>ויעבור איתי את החיים האלו.'},
   {cap:'השיחות שלנו', art:'window', img:'',
    text:'השיחות שלנו שנמשכות עד מאוחר, כשאף אחד מאיתנו לא רוצה להגיד לילה טוב.'},
   {cap:'הצחוק שלך', art:'stars', img:'',
-   text:'הרגעים הקטנים, כשאת צוחקת, ואני מבין כמה מזל יש לי.'},
+   text:'כל פעם שאת צוחקת,<br>אני מבין מחדש כמה מזל יש לי.'},
+  {cap:'הדרך שלנו', art:'road', img:'',
+   text:'ומאז, כל צעד שאני עושה,<br>אני רוצה לעשות אותו לידך.'},
   {cap:'את ואני', art:'string', img:'',
    text:'והרגע שבו הבנתי שאת לא עוד מישהי.<br>את האחת.'},
   {cap:'התמונה הראשונה שלנו', blank:true,
@@ -235,12 +237,11 @@ const MEMORIES = [
 const PHOTO_INTRO = 'אין לנו אפילו תמונה אחת ביחד.<br>אז ציירתי לך את הרגעים שלנו, כמו שהם שמורים אצלי.';
 
 const LOVE = [
-  'את הצחוק שלך, שמתחיל בעיניים.',
-  'את הדרך שבה את מסתכלת עליי,<br>כשאת חושבת שאני לא רואה.',
-  'את הלב שלך, שיש בו מקום לכולם.',
-  'את השקט שאני מרגיש כשאת לידי.',
-  'את זה שגם יום רגיל לגמרי,<br>איתך הוא נהיה מיוחד.',
-  'את זה שאת פשוט את.'
+  'את בחורה של אמת.',
+  'בחורה עם לב טוב,<br>עם נתינה ועם אהבה.',
+  'את אהובה על ידי המשפחה שלך,<br>על ידי החברות שלך,',
+  'ועל ידי.',
+  'ואני מבטיח לך, שאת הבחורה<br>הכי מיוחדת שראיתי בחיי.'
 ];
 
 const CLIMAX = [
@@ -248,19 +249,19 @@ const CLIMAX = [
   'אם הייתי צריך לבחור סרט אחד<br>לחיות בו כל החיים,',
   'הייתי בוחר בסרט שאת בו.',
   'כי האהבה שלי אלייך גדולה מכל מסך,',
-  'ואין לה כתוביות סיום.'
+  'ואין לסרט הזה כתוביות סיום.'
 ];
 
 const CREDITS = [
   ['בכיכובה של', NAME],
-  ['בתפקיד האיש שמאוהב בה', 'אני'],
+  ['בתפקיד האיש שמאוהב בה', 'שלמה'],
   ['תסריט', 'אני, בעזרת הלב'],
   ['בימוי', 'אני'],
   ['צילום', 'שקיעה של יום שישי'],
   ['תאורה', 'שני נרות שבת וכוכב אחד'],
   ['מוזיקה מקורית', 'הדופק שלי, בכל פעם שאת נכנסת לחדר'],
   ['השראה', 'את. כל הזמן.'],
-  ['תודה מיוחדת', 'ליום שישי, לשקיעה ולכוכב נוגה,<br>שעזרו לי להגיד את מה שקשה להכניס למילים'],
+  ['תודה מיוחדת', 'ליום שישי, לשקיעה ולכוכב נגה,<br>שעזרו לי להגיד את מה שקשה להכניס למילים'],
   'לא נפגע אף לב במהלך הצילומים.<br>חוץ משלי, שנפל בשבילך לגמרי.',
   'כל הדמויות והאירועים בסרט הזה אמיתיים לחלוטין.<br>כל דמיון למציאות מכוון.'
 ];
@@ -514,6 +515,13 @@ const ART = {
       '<circle cx="44" cy="61" r="4" fill="#140e22"/><path d="M38 76q0-10 6-11q6 1 6 11Z" fill="#140e22"/>' +
       '<circle cx="56" cy="62" r="3.6" fill="#140e22"/><path d="M50 76q0-9 6-10q6 1 6 10Z" fill="#140e22"/>';
   },
+  road() {
+    return '<rect width="100" height="100" fill="url(#pa)"/><circle cx="50" cy="50" r="13" fill="#ffe2a8" opacity=".85"/>' +
+      '<path d="M0 57H100V100H0Z" fill="#5a3240"/><path d="M47 57H53L78 100H22Z" fill="#8a5a5e"/>' +
+      '<circle cx="46.5" cy="71" r="2.6" fill="#2e1a26"/><path d="M43.5 82q0-8 3-8.5q3 .5 3 8.5Z" fill="#2e1a26"/>' +
+      '<circle cx="53.5" cy="71.4" r="2.4" fill="#2e1a26"/><path d="M50.7 82q0-7.6 2.8-8q2.8.4 2.8 8Z" fill="#2e1a26"/>' +
+      '<path d="M48.8 77q2.4 2 3.4 0" stroke="#c8102e" stroke-width=".8" fill="none"/>';
+  },
   string() {
     return '<rect width="100" height="100" fill="url(#pa)"/><circle cx="50" cy="40" r="26" fill="#ffd9a0" opacity=".5"/>' +
       '<circle cx="34" cy="44" r="6" fill="#3a2230"/><path d="M26 86q0-30 8-32q8 2 8 32Z" fill="#3a2230"/>' +
@@ -524,13 +532,13 @@ const ART = {
 const PDEFS = '<defs><linearGradient id="pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a77c"/><stop offset="1" stop-color="#8e4a63"/></linearGradient>' +
   '<linearGradient id="pn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151030"/><stop offset="1" stop-color="#5a2f58"/></linearGradient>' +
   '<radialGradient id="pg"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".5" stop-color="#ffc06a" stop-opacity=".6"/><stop offset="1" stop-color="#ffc06a" stop-opacity="0"/></radialGradient></defs>';
-const SPOTS = [['-30vw', '-13vh'], ['29vw', '-11vh'], ['-27vw', '17vh'], ['28vw', '18vh']];
+const SPOTS = [['-30vw', '-13vh'], ['29vw', '-11vh'], ['-27vw', '17vh'], ['28vw', '18vh'], ['0vw', '-20vh']];
 
 function polaroid(m, i) {
   const el = document.createElement('figure');
   el.className = 'pol';
   el.style.setProperty('--r', (i % 2 ? 4 : -3) + 'deg');
-  el.style.setProperty('--x', SPOTS[i % 4][0]); el.style.setProperty('--y', SPOTS[i % 4][1]);
+  el.style.setProperty('--x', SPOTS[i % SPOTS.length][0]); el.style.setProperty('--y', SPOTS[i % SPOTS.length][1]);
   const pic = m.blank ? '<div class="blank"></div>' : m.img ? `<img src="${m.img}" alt="">` : `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${PDEFS}${(ART[m.art] || ART.stars)()}</svg>`;
   el.innerHTML = `<div class="ph">${pic}</div><figcaption>${m.cap}</figcaption>`;
   memEl.append(el);
@@ -568,7 +576,7 @@ async function film() {
   await say('יש עיר אחת, שביום שישי בצהריים מתחילה להאט.');
   await say('החנויות נסגרות, הכבישים מתרוקנים,<br>ומכל חלון יוצא ריח של חלה.');
   await card(`<small>בכיכובה של</small>${NAME}`, 3800, 'hi');
-  await card('<small>ובתפקיד האיש שמאוהב בה</small>אני', 3600, 'hi');
+  await card('<small>ובתפקיד האיש שמאוהב בה</small>שלמה', 3600, 'hi');
   await card(`<b class="t">${NAME}</b><small>סרט באורך שבת אחת</small>`, 5200, 'title hi');
 
   to({sky: 1}, 18000);
@@ -577,7 +585,7 @@ async function film() {
   to({cam: 1}, 7000); to({stars: 1}, 8000);
   await sleep(2400); to({venus: 1}, 4500); await sleep(1600);
   await say('הנה הוא. הכוכב הראשון של הערב.');
-  await say('קוראים לו נוגה. הוא נדלק לפני כל האחרים,<br>והוא הכי בהיר בשמיים.');
+  await say('קוראים לו נגה. הוא נדלק לפני כל האחרים,<br>והוא הכי בהיר בשמיים.');
   await say('גם אצלי.<br>מאז שהגעת, את האור הראשון שנדלק.', 5600);
 
   to({dark: .78, bokeh: 1}, 3000);
@@ -596,7 +604,7 @@ async function film() {
   await sleep(1200); memEl.innerHTML = '';
 
   await card('<small>פרק ב׳</small>מה שאני אוהב בך', 3400, 'chap');
-  for (const l of LOVE) await card(l, dur(l) - 300, 'love');
+  for (const [i, l] of LOVE.entries()) await card(l, dur(l) + (i === LOVE.length - 1 ? 1800 : -300), 'love');
 
   await card('<small>פרק ג׳</small>שבת', 3400, 'chap');
   to({dark: .45, bokeh: 0, cam: .7}, 3500);
