@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שבת שלום, נגה</title>
-<meta name="claude:search" content="A short Hebrew film made as a web page, a Shabbat Shalom gift. It opens on a cinema ticket in front of a red velvet curtain; tearing the ticket parts the curtain into a letterboxed film with grain, a countdown leader and its own synthesized score. A Friday-evening city sets behind rooftops, windows light up, the evening star appears, each memory lights a star until the stars draw a heart-shaped constellation with one star still waiting, shooting stars cross behind the words, the viewer lights two Shabbat candles, and the film ends with rolling end credits, a note not to leave yet, and a post-credits scene.">
+<meta name="claude:search" content="A short Hebrew film made as a web page, a Shabbat Shalom gift. It opens on a cinema ticket in front of a red velvet curtain; tearing the ticket parts the curtain into a letterboxed film with grain, a countdown leader and its own synthesized score. A Friday-evening city sets behind rooftops, windows light up, the evening star appears, each memory lights a star until the stars draw a heart-shaped constellation with one star still waiting, shooting stars cross behind the words, a scene draws a crown of stars, floating names, two lights that kiss and embrace, a growing bouquet and a red-string infinity sign, the viewer lights two Shabbat candles, and the film ends with rolling end credits, a note not to leave yet, and a post-credits scene.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
@@ -40,6 +40,8 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 #card.big{font-weight:500;font-size:clamp(30px,5vw,52px)}
 #card.end{font-weight:700;font-size:clamp(46px,9vw,96px);color:var(--cream)}
 #card.end small{font-size:clamp(18px,2.2vw,24px);margin:16px 0 0}
+#card.wow{justify-content:flex-start;padding-top:clamp(10px,4vh,50px);font:700 clamp(64px,14vw,130px)/1 'Frank Ruhl Libre',Georgia,serif;color:var(--gold);text-shadow:0 0 30px rgba(246,199,107,.5),0 3px 18px rgba(0,0,0,.7)}
+#card.low{justify-content:flex-end;padding-bottom:clamp(24px,7vh,80px)}
 .tbl #card,#card.hi{justify-content:flex-start;padding-top:clamp(20px,7vh,90px)}
 #card.hi{padding-top:clamp(24px,9vh,110px)}
 .tbl #sub{bottom:auto;top:calc(var(--bar) + clamp(20px,7vh,90px))}
@@ -244,6 +246,26 @@ const CLIMAX = [
   'ואין לסרט הזה כתוביות סיום.'
 ];
 
+/* פרק ג׳: כל שורה מקבלת תמונה משלה בסרט (כתר, מחשבות, עיניים, נשיקה, חיבוק, פרחים, וואו, חוט אדום של לתמיד) */
+const WANT = {
+  title: 'מה שאני רוצה שתדעי',
+  princess: `${NAME}, את אישה מיוחדת<br>ונסיכה.`,
+  tired: 'אני כבר עייף מלחשוב עלייך,<br>כי אני כל כך רוצה לפגוש אותך.',
+  eyes: 'להסתכל לך בעיניים האלה,',
+  kiss: 'לנשק אותך,',
+  hug: 'ולחבק אותך,',
+  flowers: 'ולהביא לך פרחים,',
+  wowLine: 'ולומר בלב ״וואו״ כשאני רואה אותך.',
+  wow: 'וואו.',
+  aside: '(מסתבר שאמרתי את זה במציאות)',
+  know: 'אני רוצה שתדעי את זה,',
+  stay: 'שאני כאן בשביל להישאר.',
+  girl: 'ואת הילדה היפה שלי.',
+  mine: 'את תישארי שלי לתמיד,',
+  yours: 'ואני אשאר שלך לתמיד.',
+  end: 'נסיכה שלי.'
+};
+
 const CREDITS = [
   ['בכיכובה של', NAME],
   ['בתפקיד האיש שמאוהב בה', 'שלמה'],
@@ -298,7 +320,8 @@ function size() {
 }
 const sizeObs = new ResizeObserver(size); sizeObs.observe(cv);
 
-const st = {dark: 1, sky: 0, cam: 0, stars: 0, venus: 0, bokeh: 0, warm: 0, leader: 0, cA: 0, cY: .36, cS: 1};
+const st = {dark: 1, sky: 0, cam: 0, stars: 0, venus: 0, bokeh: 0, warm: 0, leader: 0, cA: 0, cY: .36, cS: 1,
+  crown: 0, crownP: 0, crownY: .34, crownS: 1, names: 0, eyes: 0, close: 0, hug: 0, bq: 0, bqA: 0, inf: 0, infA: 0, orb: 0};
 const tw = {};
 function to(o, ms = 2000) {
   const t0 = performance.now();
@@ -395,6 +418,7 @@ function draw(now) {
     cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, k.r, 0, 7); cx.fill();
   }
   if (st.cA > .01) constellation(now);
+  wantScene(now, dt);
   if (shooting) shoot(now);
   if (st.leader > .01) leader(now);
 }
@@ -436,6 +460,116 @@ function constellation(now) {
     cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, R + 1, 0, 7); cx.fill();
     cx.fillStyle = `rgba(255,252,244,${a})`; cx.beginPath(); cx.arc(x, y, 2.6 * p, 0, 7); cx.fill();
   });
+}
+
+/* chapter three: a picture for every line */
+const NAMES = Array.from({length: 38}, () => ({x: .05 + rnd() * .9, y: .14 + rnd() * .5, f: 14 + rnd() * 26, o: .12 + rnd() * .38, v: .006 + rnd() * .012}));
+const CROWN = [[-1, .35], [-1, -.3], [-.5, .05], [0, -.65], [.5, .05], [1, -.3], [1, .35], [-1, .35]];
+const GEMS = [1, 3, 5];
+const FLOWERS = [-.62, -.4, -.2, 0, .2, .4, .62].map((a, i) => ({a, L: .95 + rnd() * .25, d: rnd() * .3,
+  c: ['#c8102e', '#f4a6b8', '#fff1e0', '#e8577a', '#f6c76b', '#d93a5c', '#fbd3dc'][i], n: 5 + (i % 3)}));
+let kissT = 0, wowT = 0, BURST = [];
+const glow = (x, y, r, col, a) => {
+  const g = cx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(255,252,242,${a})`); g.addColorStop(.18, `rgba(${col},${.75 * a})`); g.addColorStop(1, `rgba(${col},0)`);
+  cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill();
+};
+const lemn = (t, a) => { const d = 1 + Math.sin(t) ** 2; return [a * Math.cos(t) / d, a * Math.sin(t) * Math.cos(t) / d]; };
+function wantScene(now, dt) {
+  const m = Math.min(W, H);
+  if (st.names > .01) {
+    cx.save(); cx.textAlign = 'center';
+    for (const n of NAMES) {
+      n.y -= n.v * dt * (reduce ? 0 : 1); if (n.y < .1) n.y = .66;
+      cx.font = `500 ${n.f}px 'Frank Ruhl Libre', Georgia, serif`;
+      cx.fillStyle = `rgba(255,236,214,${n.o * st.names})`; cx.fillText(NAME, n.x * W, n.y * H);
+    }
+    cx.restore();
+  }
+  if (st.crown > .01) {
+    const sz = Math.min(W * .3, H * .16) * st.crownS, ox = W / 2, oy = H * st.crownY;
+    const P = CROWN.map(([x, y]) => [ox + x * sz, oy + y * sz]);
+    const lens = P.slice(1).map((q, i) => Math.hypot(q[0] - P[i][0], q[1] - P[i][1])), tot = lens.reduce((a, b) => a + b);
+    let run = 0;
+    for (let i = 0; i < lens.length; i++) {
+      const steps = Math.max(2, Math.round(lens[i] / 12));
+      for (let k = 0; k < steps; k++) {
+        const f = (run + lens[i] * k / steps) / tot; if (f > st.crownP) break;
+        const x = lerp(P[i][0], P[i + 1][0], k / steps), y = lerp(P[i][1], P[i + 1][1], k / steps);
+        const tw = .6 + .4 * Math.sin(now / 400 + i * 3 + k);
+        glow(x, y, 9, '255,214,150', st.crown * tw);
+      }
+      run += lens[i];
+    }
+    GEMS.forEach(g => { let f = 0; for (let i = 0; i < g; i++) f += lens[i]; if (f / tot <= st.crownP) glow(P[g][0], P[g][1], 30, '255,200,140', st.crown); });
+  }
+  if (st.eyes > .01) {
+    const y = H * .4, d = lerp(W * .13, 0, st.close);
+    if (st.close > .97 && !kissT) kissT = now;
+    const r = 34 + 6 * Math.sin(now / 600);
+    glow(W / 2 - d, y, r, '255,200,140', st.eyes); glow(W / 2 + d, y, r, '255,200,140', st.eyes);
+    if (kissT) {
+      const p = Math.min(1, (now - kissT) / 1400);
+      glow(W / 2, y, 60 + 160 * p, '255,150,170', st.eyes * (1 - p) * .9);
+    }
+    if (st.hug > .01 && st.hug < .99) {
+      cx.strokeStyle = `rgba(255,190,150,${(1 - st.hug) * .5 * st.eyes})`; cx.lineWidth = 26 * (1 - st.hug) + 2;
+      cx.beginPath(); cx.arc(W / 2, y, st.hug * Math.max(W, H) * .55, 0, 7); cx.stroke();
+    }
+    if (st.hug > .01) glow(W / 2, y, 70 + 70 * st.hug, '255,170,120', st.eyes * st.hug * .8);
+  }
+  if (st.bqA > .01) {
+    const sz = Math.min(W * .3, H * .18), ox = W / 2, oy = H * .6, B = [ox, oy + sz * .45];
+    cx.save(); cx.globalAlpha = st.bqA; cx.lineCap = 'round';
+    for (const f of FLOWERS) {
+      const g = Math.min(1, Math.max(0, (st.bq - f.d) / .6)); if (!g) continue;
+      const T = [B[0] + Math.sin(f.a) * f.L * sz * 1.5, B[1] - Math.cos(f.a) * f.L * sz * 1.55];
+      const C = [lerp(B[0], T[0], .3), lerp(B[1], T[1], .55)];
+      const q = u => [(1 - u) ** 2 * B[0] + 2 * (1 - u) * u * C[0] + u * u * T[0], (1 - u) ** 2 * B[1] + 2 * (1 - u) * u * C[1] + u * u * T[1]];
+      cx.strokeStyle = '#3f6b45'; cx.lineWidth = 2.4; cx.beginPath();
+      for (let k = 0; k <= 24 * g; k++) { const [x, y] = q(k / 24); k ? cx.lineTo(x, y) : cx.moveTo(x, y); }
+      cx.stroke();
+      if (g > .45) { const [lx, ly] = q(.5); cx.fillStyle = '#4f8556'; cx.beginPath(); cx.ellipse(lx + 6, ly, 8 * Math.min(1, (g - .45) * 4), 3.2, -.6, 0, 7); cx.fill(); }
+      if (g > .7) {
+        const b = (g - .7) / .3, r = sz * .15 * b, [x, y] = q(1);
+        cx.fillStyle = f.c;
+        for (let k = 0; k < f.n; k++) { const an = k / f.n * Math.PI * 2 + f.a; cx.beginPath(); cx.ellipse(x + Math.cos(an) * r * .6, y + Math.sin(an) * r * .6, r * .62, r * .36, an, 0, 7); cx.fill(); }
+        cx.fillStyle = '#f6c76b'; cx.beginPath(); cx.arc(x, y, r * .3, 0, 7); cx.fill();
+      }
+    }
+    const wa = Math.min(1, st.bq * 3), top = oy + sz * .12;
+    const g = cx.createLinearGradient(ox - sz * .4, 0, ox + sz * .4, 0);
+    g.addColorStop(0, `rgba(214,190,160,${wa})`); g.addColorStop(.5, `rgba(248,236,218,${wa})`); g.addColorStop(1, `rgba(200,176,146,${wa})`);
+    cx.fillStyle = g; cx.beginPath(); cx.moveTo(ox - sz * .42, top); cx.lineTo(ox + sz * .42, top); cx.lineTo(ox + sz * .06, oy + sz * 1.05); cx.lineTo(ox - sz * .06, oy + sz * 1.05); cx.closePath(); cx.fill();
+    cx.strokeStyle = `rgba(200,16,46,${wa})`; cx.lineWidth = 2.2; const by = oy + sz * .62;
+    cx.beginPath(); cx.ellipse(ox - 11, by - 3, 11, 6, -.4, 0, 7); cx.stroke();
+    cx.beginPath(); cx.ellipse(ox + 11, by - 3, 11, 6, .4, 0, 7); cx.stroke();
+    cx.beginPath(); cx.moveTo(ox, by); cx.quadraticCurveTo(ox - 6, by + 14, ox - 14, by + 24); cx.moveTo(ox, by); cx.quadraticCurveTo(ox + 6, by + 14, ox + 12, by + 26); cx.stroke();
+    cx.restore();
+  }
+  if (wowT) {
+    if (!BURST.length) BURST = Array.from({length: 80}, () => ({a: Math.random() * 7, v: 120 + Math.random() * 300, c: Math.random() < .5 ? '255,214,150' : '255,160,180', r: 1.5 + Math.random() * 2.5}));
+    const t = (now - wowT) / 1000;
+    if (t > 2.2) { wowT = 0; BURST = []; }
+    else for (const b of BURST) {
+      const x = W / 2 + Math.cos(b.a) * b.v * t, y = H * .4 + Math.sin(b.a) * b.v * t + 90 * t * t;
+      cx.fillStyle = `rgba(${b.c},${1 - t / 2.2})`; cx.beginPath(); cx.arc(x, y, b.r, 0, 7); cx.fill();
+    }
+  }
+  if (st.infA > .01) {
+    const a = Math.min(W * .4, H * .32), ox = W / 2, oy = H * .44, N = 240, upto = Math.floor(N * st.inf);
+    cx.save(); cx.globalAlpha = st.infA; cx.lineCap = 'round'; cx.lineJoin = 'round';
+    for (const [w, col, dy] of [[6, 'rgba(90,6,20,.45)', 3], [4, '#c8102e', 0], [1.4, 'rgba(255,150,160,.8)', -1]]) {
+      cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath();
+      for (let k = 0; k <= upto; k++) { const [x, y] = lemn(Math.PI / 2 + k / N * Math.PI * 2, a); k ? cx.lineTo(ox + x, oy + y + dy) : cx.moveTo(ox + x, oy + y + dy); }
+      cx.stroke();
+    }
+    cx.restore();
+    if (st.orb > .01) {
+      const t = now / 1500;
+      for (const o of [0, Math.PI]) { const [x, y] = lemn(t + o, a); glow(ox + x, oy + y, 26, '255,210,150', st.orb * st.infA); }
+    }
+  }
 }
 
 /* shooting stars behind the words of chapter two */
@@ -603,7 +737,41 @@ async function film() {
   for (const [i, l] of LOVE.entries()) await card(l, dur(l) + (i === LOVE.length - 1 ? 2000 : 300), 'love');
   shooting = false; to({cA: 0}, 2500);
 
-  await card('<small>פרק ג׳</small>שבת', 3400, 'chap');
+  to({dark: .58, bokeh: .2}, 2500);
+  await card(`<small>פרק ג׳</small>${WANT.title}`, 3400, 'chap');
+  st.crownP = 0; st.crownY = .34; st.crownS = 1; to({crown: 1}, 600); to({crownP: 1}, 4200);
+  await sleep(1400);
+  await say(WANT.princess, 5600);
+  to({crown: 0}, 2000); to({names: 1}, 3500);
+  await sleep(600);
+  await say(WANT.tired, 6600);
+  to({names: 0}, 2500); st.close = 0; st.hug = 0; kissT = 0; to({eyes: 1}, 2500);
+  await sleep(1400);
+  await say(WANT.eyes, 4400);
+  to({close: 1}, 3000); await sleep(2400);
+  await say(WANT.kiss, 3400);
+  to({hug: 1}, 3200);
+  await say(WANT.hug, 3800);
+  to({eyes: 0}, 2200); st.bq = 0; to({bqA: 1}, 600); to({bq: 1}, 5200);
+  await sleep(900);
+  await say(WANT.flowers, 5200);
+  await say(WANT.wowLine, 4600);
+  wowT = performance.now();
+  await card(WANT.wow, 2800, 'wow');
+  await say(WANT.aside, 4000);
+  to({bqA: 0}, 2500);
+  await say(WANT.know, 3800);
+  st.inf = 0; to({infA: 1}, 400); to({inf: 1}, 5200);
+  await card(WANT.stay, 5600, 'big low');
+  to({orb: 1}, 2000);
+  await say(WANT.girl, 4400);
+  await say(WANT.mine, 4200);
+  await say(WANT.yours, 4600);
+  st.crownP = 0; st.crownY = .26; st.crownS = .75; to({crown: 1}, 600); to({crownP: 1}, 3600);
+  await card(WANT.end, 6200, 'end low');
+  to({infA: 0, orb: 0, crown: 0}, 2500);
+
+  await card('<small>פרק ד׳</small>שבת', 3400, 'chap');
   to({dark: .45, bokeh: 0, cam: .7, venus: 1}, 3500);
   stage.classList.add('tbl');
   await sleep(2600);
