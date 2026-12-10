@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שבת שלום, נגה</title>
-<meta name="claude:search" content="A short Hebrew film made as a web page, a Shabbat Shalom gift. It opens on a cinema ticket in front of a red velvet curtain; tearing the ticket parts the curtain into a letterboxed film with grain, a countdown leader and its own synthesized score. A Friday-evening city sets behind rooftops, windows light up, the evening star appears, each memory lights a star until the stars draw a heart-shaped constellation with one star still waiting, shooting stars cross behind the words, the viewer lights two Shabbat candles, and the film ends with rolling end credits and a post-credits scene.">
+<meta name="claude:search" content="A short Hebrew film made as a web page, a Shabbat Shalom gift. It opens on a cinema ticket in front of a red velvet curtain; tearing the ticket parts the curtain into a letterboxed film with grain, a countdown leader and its own synthesized score. A Friday-evening city sets behind rooftops, windows light up, the evening star appears, each memory lights a star until the stars draw a heart-shaped constellation with one star still waiting, shooting stars cross behind the words, the viewer lights two Shabbat candles, and the film ends with rolling end credits, a note not to leave yet, and a post-credits scene.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
@@ -78,15 +78,20 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
 .l1 .g1,.l2 .g2{opacity:1}
 
 /* end credits */
-#credits{position:absolute;left:0;right:0;top:var(--bar);bottom:var(--bar);z-index:3;overflow:hidden;pointer-events:none}
+#credits{position:absolute;left:0;right:0;top:var(--bar);bottom:calc(var(--bar) + clamp(76px,12vh,110px));z-index:3;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 8%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 86%,transparent)}
 #roll{position:absolute;left:0;right:0;top:0;text-align:center;transform:translateY(120vh)}
-#roll .h{margin:0 0 6px;font:700 clamp(54px,9vw,90px)/1 'Frank Ruhl Libre',serif;color:var(--cream)}
-#roll .s{margin:0 0 90px;color:var(--gold);font-size:19px}
+#roll .h{margin:0 auto 6px;font:700 clamp(54px,9vw,90px)/1 'Frank Ruhl Libre',serif;color:var(--cream)}
+#roll .s{margin:0 auto 90px;color:var(--gold);font-size:19px}
 #roll dl{margin:0 auto 54px;width:min(30em,calc(100vw - 40px))}
 #roll dt{color:var(--gold);font-size:16px}
 #roll dd{margin:0 0 22px;font:500 clamp(21px,2.6vw,26px)/1.4 'Frank Ruhl Libre',serif;color:#f4efe8}
 #roll p{margin:0 auto 54px;width:min(26em,calc(100vw - 40px));color:#cfc6c0;font-size:18px;line-height:1.7}
 
+#pc{position:absolute;left:0;right:0;bottom:var(--bar);z-index:4;height:clamp(76px,12vh,110px);padding:0 20px;display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance;font:600 clamp(21px,2.8vw,30px)/1.35 'Frank Ruhl Libre',Georgia,serif;color:var(--gold);
+  opacity:0;transition:opacity 1.2s;pointer-events:none}
+#pc.on{opacity:1;animation:pcp 2.6s ease-in-out infinite}
+@keyframes pcp{50%{opacity:.6}}
 /* opening: curtain and ticket */
 .cur{position:absolute;top:0;bottom:0;width:51%;z-index:8;transition:transform 3s cubic-bezier(.65,0,.25,1);
   background:linear-gradient(to bottom,rgba(0,0,0,.25),transparent 30%,transparent 70%,rgba(0,0,0,.55)),
@@ -168,6 +173,7 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}
   <div id="sub" aria-live="polite"></div>
   <div id="act"></div>
   <div id="credits"><div id="roll"></div></div>
+  <div id="pc">אל תצאי עדיין, יש קטע גם אחרי הקרדיטים</div>
   <canvas id="grain" width="480" height="300" aria-hidden="true"></canvas>
   <div class="bar top"></div><div class="bar bot"></div>
   <div id="hint">נגיעה במסך מקדמת את הסרט</div>
@@ -619,7 +625,9 @@ async function film() {
   stage.classList.remove('tbl');
   to({dark: 1}, 3000); mood(2);
   await sleep(3000);
+  setTimeout(() => $('#pc').classList.add('on'), 2500);
   await roll();
+  $('#pc').classList.remove('on');
   gainTo(0, 8); setTimeout(() => clearInterval(M.timer), 9000);
   await sleep(2500);
 
