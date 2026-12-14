@@ -9,8 +9,8 @@ body{margin:0;font-family:'Assistant',sans-serif;color:#000}
 .page:last-child{page-break-after:auto}
 .net{position:absolute;inset:0;width:210mm;height:297mm}
 .abs{position:absolute;text-align:center}
-.front-name{left:25mm;width:160mm;top:119mm;font:700 19mm/1 'Frank Ruhl Libre',serif}
-.steps{right:14mm;left:14mm;top:281mm;font-size:3.3mm;line-height:1.5;text-align:right;color:#222}
+.front-name{left:30mm;width:150mm;top:117mm;font:700 19mm/1 'Frank Ruhl Libre',serif}
+.steps{right:14mm;left:14mm;top:269mm;font-size:3.3mm;line-height:1.5;text-align:right;color:#222}
 .steps b{font-weight:600}
 .card{position:absolute;width:140mm;height:95mm}
 .card .lines{position:absolute;inset:0;width:140mm;height:95mm}
@@ -22,22 +22,23 @@ body{margin:0;font-family:'Assistant',sans-serif;color:#000}
 .crop{position:absolute}
 .note{position:absolute;left:14mm;right:14mm;top:262mm;font-size:3.3mm;line-height:1.5;text-align:right;color:#222}
 
-.letter{position:absolute;left:30mm;top:20mm;width:150mm;height:115mm}
-.lines{position:absolute;inset:0;width:150mm;height:115mm}
-.name{position:absolute;right:14mm;top:11mm;font:700 10mm/1.2 'Frank Ruhl Libre',serif}
-.body{position:absolute;right:14mm;width:110mm;top:31mm;font:500 5.4mm/1.42 'Frank Ruhl Libre',serif;text-align:right}
-.body p{margin:0 0 2mm}
-.qr{position:absolute;left:12mm;top:63mm;width:40mm;height:40mm;display:block}
-.scan{position:absolute;left:2mm;width:60mm;top:104.5mm;font-size:3.4mm;text-align:center}
-.note{position:absolute;left:14mm;right:14mm;top:145mm;font-size:3.4mm;line-height:1.6;text-align:right;color:#222}
+.letter{position:absolute;left:35mm;top:26mm;width:140mm;height:190mm}
+.lines{position:absolute;inset:0;width:140mm;height:190mm}
+.name{position:absolute;right:14mm;top:16mm;font:700 11mm/1.2 'Frank Ruhl Libre',serif}
+.body{position:absolute;right:14mm;width:106mm;top:47.4mm;font:500 5.6mm/1.45 'Frank Ruhl Libre',serif;text-align:right}
+.body p{margin:0 0 3mm}
+.body p.before-fold{margin-bottom:8mm}
+.qr{position:absolute;left:50mm;top:139.5mm;width:40mm;height:40mm;display:block}
+.scan{position:absolute;left:30mm;width:80mm;top:181.3mm;font-size:3.6mm;text-align:center}
+.note{position:absolute;left:14mm;right:14mm;top:232mm;font-size:3.4mm;line-height:1.6;text-align:right;color:#222}
 .marks{position:absolute;left:0;top:0;width:210mm;height:297mm}
-.guide{position:absolute;left:14mm;right:14mm;top:148mm}
-.gtitle{font:600 4.6mm/1.3 'Assistant',sans-serif;margin-bottom:2mm}
+.guide{position:absolute;left:14mm;right:14mm;top:222mm}
+.gtitle{font:600 4.2mm/1.3 'Assistant',sans-serif;margin-bottom:2mm}
 .grow{display:flex;gap:4mm}
 .gstep{flex:1}
-.sk{display:block;width:38mm;height:43mm;margin:0 auto 1.5mm}
-.gcap{font-size:3.4mm;line-height:1.4;text-align:right}
-.gfoot{margin-top:4mm;font-size:3.4mm;line-height:1.4;color:#222}
+.sk{display:block;width:30mm;height:33mm;margin:0 auto 1.5mm}
+.gcap{font-size:3.1mm;line-height:1.4;text-align:right}
+.gfoot{margin-top:2.5mm;font-size:3.1mm;line-height:1.4;color:#222}
 </style></head><body>
 
 <!-- ============ page 1: the envelope (finished size W x H mm) ============ -->
@@ -46,43 +47,43 @@ body{margin:0;font-family:'Assistant',sans-serif;color:#000}
     <!-- glue areas: on the side flaps, under the bottom flap -->
     <defs><pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line x1="0" y1="0" x2="0" y2="2.2" stroke="#000" stroke-width=".25"/></pattern></defs>
-    <path d="M11,128 L18.77,128 L22.01,188 L11,183 Z" fill="url(#hatch)" opacity=".5"/>
-    <path d="M199,128 L191.23,128 L187.99,188 L199,183 Z" fill="url(#hatch)" opacity=".5"/>
-    <path d="M11,128 L18.77,128 L22.01,188 L11,183 Z M199,128 L191.23,128 L187.99,188 L199,183 Z" fill="none" stroke="#000" stroke-width=".2" stroke-dasharray=".8 .8"/>
-    <text x="16.5" y="158" font-size="3.6" text-anchor="middle" transform="rotate(-90 16.5 158)" font-family="Assistant">דבק</text>
-    <text x="193.5" y="158" font-size="3.6" text-anchor="middle" transform="rotate(90 193.5 158)" font-family="Assistant">דבק</text>
+    <path d="M13,116 L23.77,116 L27.01,176 L13,171 Z" fill="url(#hatch)" opacity=".5"/>
+    <path d="M197,116 L186.23,116 L182.99,176 L197,171 Z" fill="url(#hatch)" opacity=".5"/>
+    <path d="M13,116 L23.77,116 L27.01,176 L13,171 Z M197,116 L186.23,116 L182.99,176 L197,171 Z" fill="none" stroke="#000" stroke-width=".2" stroke-dasharray=".8 .8"/>
+    <text x="20" y="146" font-size="3.6" text-anchor="middle" transform="rotate(-90 20 146)" font-family="Assistant">דבק</text>
+    <text x="190" y="146" font-size="3.6" text-anchor="middle" transform="rotate(90 190 146)" font-family="Assistant">דבק</text>
 
     <!-- cut line -->
-    <path d="M25,72 C25,45.96 69.8,10 105,10 C140.2,10 185,45.96 185,72 L185,75 L200,81 Q202,82 202,84 L202,183 Q202,185 200,186 L185,194 L185,197 L181,271 Q180,277 174,277 L36,277 Q30,277 29,271 L25,197 L25,194 L10,186 Q8,185 8,183 L8,84 Q8,82 10,81 L25,75 Z" fill="none" stroke="#000" stroke-width=".35"/>
+    <path d="M30,80 C30,52.28 72,14 105,14 C138,14 180,52.28 180,80 L180,83 L198,89 Q200,90 200,92 L200,171 Q200,173 198,174 L180,182 L180,185 L176,259 Q175,265 169,265 L41,265 Q35,265 34,259 L30,185 L30,182 L12,174 Q10,173 10,171 L10,92 Q10,90 12,89 L30,83 Z" fill="none" stroke="#000" stroke-width=".35"/>
     <!-- fold lines -->
     <g stroke="#9a9a9a" stroke-width=".25" stroke-dasharray="2 1.6" fill="none">
-      <line x1="25" y1="72" x2="185" y2="72"/><line x1="25" y1="197" x2="185" y2="197"/>
-      <line x1="25" y1="75" x2="25" y2="194"/><line x1="185" y1="75" x2="185" y2="194"/>
+      <line x1="30" y1="80" x2="180" y2="80"/><line x1="30" y1="185" x2="180" y2="185"/>
+      <line x1="30" y1="83" x2="30" y2="182"/><line x1="180" y1="83" x2="180" y2="182"/>
     </g>
 
     <!-- front of the envelope: a string looping around her name -->
-    <path d="M25,152 C51.67,154 59.13,160 74.07,158 C91.13,156 97.53,142 112.47,138 C131.67,133 148.73,142 146.6,153 C144.47,162 125.27,163 118.87,155 C112.47,147 125.27,136 140.2,140 C155.13,144 163.67,152 185,149" fill="none" stroke="#000" stroke-width=".45" stroke-linecap="round"/>
+    <path d="M30,150 C55,152 62,158 76,156 C92,154 98,140 112,136 C130,131 146,140 144,151 C142,160 124,161 118,153 C112,145 124,134 138,138 C152,142 160,150 180,147" fill="none" stroke="#000" stroke-width=".45" stroke-linecap="round"/>
 
     <!-- stamp and postmark -->
     <g>
-      <path d="M155.0,78 L155.65,78.00 A0.75,0.75 0 0 0 157.15,78.00 L158.05,78.00 A0.75,0.75 0 0 0 159.55,78.00 L160.45,78.00 A0.75,0.75 0 0 0 161.95,78.00 L162.85,78.00 A0.75,0.75 0 0 0 164.35,78.00 L165.25,78.00 A0.75,0.75 0 0 0 166.75,78.00 L167.65,78.00 A0.75,0.75 0 0 0 169.15,78.00 L170.05,78.00 A0.75,0.75 0 0 0 171.55,78.00 L172.45,78.00 A0.75,0.75 0 0 0 173.95,78.00 L174.85,78.00 A0.75,0.75 0 0 0 176.35,78.00 L177.0,78 L177.00,79.45 A0.75,0.75 0 0 0 177.00,80.95 L177.00,81.85 A0.75,0.75 0 0 0 177.00,83.35 L177.00,84.25 A0.75,0.75 0 0 0 177.00,85.75 L177.00,86.65 A0.75,0.75 0 0 0 177.00,88.15 L177.00,89.05 A0.75,0.75 0 0 0 177.00,90.55 L177.00,91.45 A0.75,0.75 0 0 0 177.00,92.95 L177.00,93.85 A0.75,0.75 0 0 0 177.00,95.35 L177.00,96.25 A0.75,0.75 0 0 0 177.00,97.75 L177.00,98.65 A0.75,0.75 0 0 0 177.00,100.15 L177.00,101.05 A0.75,0.75 0 0 0 177.00,102.55 L177.0,104 L176.35,104.00 A0.75,0.75 0 0 0 174.85,104.00 L173.95,104.00 A0.75,0.75 0 0 0 172.45,104.00 L171.55,104.00 A0.75,0.75 0 0 0 170.05,104.00 L169.15,104.00 A0.75,0.75 0 0 0 167.65,104.00 L166.75,104.00 A0.75,0.75 0 0 0 165.25,104.00 L164.35,104.00 A0.75,0.75 0 0 0 162.85,104.00 L161.95,104.00 A0.75,0.75 0 0 0 160.45,104.00 L159.55,104.00 A0.75,0.75 0 0 0 158.05,104.00 L157.15,104.00 A0.75,0.75 0 0 0 155.65,104.00 L155.0,104 L155.00,102.55 A0.75,0.75 0 0 0 155.00,101.05 L155.00,100.15 A0.75,0.75 0 0 0 155.00,98.65 L155.00,97.75 A0.75,0.75 0 0 0 155.00,96.25 L155.00,95.35 A0.75,0.75 0 0 0 155.00,93.85 L155.00,92.95 A0.75,0.75 0 0 0 155.00,91.45 L155.00,90.55 A0.75,0.75 0 0 0 155.00,89.05 L155.00,88.15 A0.75,0.75 0 0 0 155.00,86.65 L155.00,85.75 A0.75,0.75 0 0 0 155.00,84.25 L155.00,83.35 A0.75,0.75 0 0 0 155.00,81.85 L155.00,80.95 A0.75,0.75 0 0 0 155.00,79.45 L155.0,78 Z" fill="#fff" stroke="#000" stroke-width=".3"/>
-      <rect x="157.2" y="80.2" width="17.6" height="21.6" fill="none" stroke="#000" stroke-width=".25"/>
-      <g transform="translate(155.0,78)" fill="none" stroke="#000" stroke-width=".45" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M150.0,86 L150.65,86.00 A0.75,0.75 0 0 0 152.15,86.00 L153.05,86.00 A0.75,0.75 0 0 0 154.55,86.00 L155.45,86.00 A0.75,0.75 0 0 0 156.95,86.00 L157.85,86.00 A0.75,0.75 0 0 0 159.35,86.00 L160.25,86.00 A0.75,0.75 0 0 0 161.75,86.00 L162.65,86.00 A0.75,0.75 0 0 0 164.15,86.00 L165.05,86.00 A0.75,0.75 0 0 0 166.55,86.00 L167.45,86.00 A0.75,0.75 0 0 0 168.95,86.00 L169.85,86.00 A0.75,0.75 0 0 0 171.35,86.00 L172.0,86 L172.00,87.45 A0.75,0.75 0 0 0 172.00,88.95 L172.00,89.85 A0.75,0.75 0 0 0 172.00,91.35 L172.00,92.25 A0.75,0.75 0 0 0 172.00,93.75 L172.00,94.65 A0.75,0.75 0 0 0 172.00,96.15 L172.00,97.05 A0.75,0.75 0 0 0 172.00,98.55 L172.00,99.45 A0.75,0.75 0 0 0 172.00,100.95 L172.00,101.85 A0.75,0.75 0 0 0 172.00,103.35 L172.00,104.25 A0.75,0.75 0 0 0 172.00,105.75 L172.00,106.65 A0.75,0.75 0 0 0 172.00,108.15 L172.00,109.05 A0.75,0.75 0 0 0 172.00,110.55 L172.0,112 L171.35,112.00 A0.75,0.75 0 0 0 169.85,112.00 L168.95,112.00 A0.75,0.75 0 0 0 167.45,112.00 L166.55,112.00 A0.75,0.75 0 0 0 165.05,112.00 L164.15,112.00 A0.75,0.75 0 0 0 162.65,112.00 L161.75,112.00 A0.75,0.75 0 0 0 160.25,112.00 L159.35,112.00 A0.75,0.75 0 0 0 157.85,112.00 L156.95,112.00 A0.75,0.75 0 0 0 155.45,112.00 L154.55,112.00 A0.75,0.75 0 0 0 153.05,112.00 L152.15,112.00 A0.75,0.75 0 0 0 150.65,112.00 L150.0,112 L150.00,110.55 A0.75,0.75 0 0 0 150.00,109.05 L150.00,108.15 A0.75,0.75 0 0 0 150.00,106.65 L150.00,105.75 A0.75,0.75 0 0 0 150.00,104.25 L150.00,103.35 A0.75,0.75 0 0 0 150.00,101.85 L150.00,100.95 A0.75,0.75 0 0 0 150.00,99.45 L150.00,98.55 A0.75,0.75 0 0 0 150.00,97.05 L150.00,96.15 A0.75,0.75 0 0 0 150.00,94.65 L150.00,93.75 A0.75,0.75 0 0 0 150.00,92.25 L150.00,91.35 A0.75,0.75 0 0 0 150.00,89.85 L150.00,88.95 A0.75,0.75 0 0 0 150.00,87.45 L150.0,86 Z" fill="#fff" stroke="#000" stroke-width=".3"/>
+      <rect x="152.2" y="88.2" width="17.6" height="21.6" fill="none" stroke="#000" stroke-width=".25"/>
+      <g transform="translate(150.0,86)" fill="none" stroke="#000" stroke-width=".45" stroke-linecap="round" stroke-linejoin="round">
         <path d="M11,15.5 C7,12.8 5,10.8 5.5,8.4 C6,6.1 9.2,5.9 11,8.5 C12.8,5.9 16,6.1 16.5,8.4 C17,10.8 15,12.8 11,15.5 Z"/>
         <path d="M11,15.5 C9.4,17.4 7,17.6 4.6,19.2 M11,15.5 C12.6,17.4 15,17.6 17.4,19.2"/>
       </g>
-      <text x="166.0" y="100.6" font-size="2.7" text-anchor="middle" font-family="Frank Ruhl Libre" font-weight="700">חוט אדום</text>
+      <text x="161.0" y="108.6" font-size="2.7" text-anchor="middle" font-family="Frank Ruhl Libre" font-weight="700">חוט אדום</text>
     </g>
     <g opacity=".9">
-      <circle cx="148.0" cy="92" r="9" fill="none" stroke="#000" stroke-width=".4"/>
-      <circle cx="148.0" cy="92" r="7.8" fill="none" stroke="#000" stroke-width=".2"/>
-      <text x="148.0" y="93" font-size="4" text-anchor="middle" font-family="Assistant" font-weight="600">27.12</text>
-      <text x="148.0" y="96.6" font-size="2.4" text-anchor="middle" font-family="Assistant">2026</text>
-      <path d="M137.5,88.5 c-3,-1.4 -5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0" fill="none" stroke="#000" stroke-width=".3"/><path d="M137.5,92.0 c-3,-1.4 -5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0" fill="none" stroke="#000" stroke-width=".3"/><path d="M137.5,95.5 c-3,-1.4 -5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0" fill="none" stroke="#000" stroke-width=".3"/>
+      <circle cx="143.0" cy="100" r="9" fill="none" stroke="#000" stroke-width=".4"/>
+      <circle cx="143.0" cy="100" r="7.8" fill="none" stroke="#000" stroke-width=".2"/>
+      <text x="143.0" y="101" font-size="4" text-anchor="middle" font-family="Assistant" font-weight="600">27.12</text>
+      <text x="143.0" y="104.6" font-size="2.4" text-anchor="middle" font-family="Assistant">2026</text>
+      <path d="M132.5,96.5 c-3,-1.4 -5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0" fill="none" stroke="#000" stroke-width=".3"/><path d="M132.5,100.0 c-3,-1.4 -5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0" fill="none" stroke="#000" stroke-width=".3"/><path d="M132.5,103.5 c-3,-1.4 -5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0 s-5,1.4 -8,0" fill="none" stroke="#000" stroke-width=".3"/>
     </g>
 
     <!-- back flap seal (printed upside down here, so it is upright on the closed envelope) -->
-    <g transform="rotate(180 105 42) translate(0 -8)">
+    <g transform="rotate(180 105 50) translate(0 0)">
       <circle cx="105" cy="50" r="11" fill="none" stroke="#000" stroke-width=".35"/>
       <circle cx="105" cy="50" r="9.6" fill="none" stroke="#000" stroke-width=".2"/>
       <path d="M105,56 C99,51 96,48 98,44.5 C99.6,41.8 103.4,42.4 105,45.6 C106.6,42.4 110.4,41.8 112,44.5 C114,48 111,51 105,56 Z"
@@ -96,32 +97,35 @@ body{margin:0;font-family:'Assistant',sans-serif;color:#000}
 <!-- ============ page 2: the letter ============ -->
 <div class="page">
   <svg class="marks" viewBox="0 0 210 297">
-    <rect x="30" y="20" width="150" height="115" fill="none" stroke="#000" stroke-width=".2"/>
+    <rect x="35" y="26" width="140" height="190" fill="none" stroke="#000" stroke-width=".2"/>
+    <!-- fold marks, outside the letter, so they are cut away -->
+    <g stroke="#000" stroke-width=".25"><line x1="27" y1="121" x2="33" y2="121"/><line x1="177" y1="121" x2="183" y2="121"/></g>
   </svg>
   <div class="letter">
-    <svg class="lines" viewBox="0 0 150 115">
-      <!-- the string: from the edge, around her name, across the top, down to a knot above the code -->
-      <path d="M150,7 C140,7 118,6 110,10 C104,13 105,25 117,27 C130,29 145,25 144.5,18 C144,10 135,5 124,5
-               C95,5 40,4 26,7 C16,10 11,19 12,31 C13,43 24,47 29,52 C30.5,53.5 31.5,54.5 32,56"
+    <svg class="lines" viewBox="0 0 140 190">
+      <!-- the string: from the edge, around her name, down the margin, to a knot by the code -->
+      <path d="M140,12 C128,12 106,10 97,15 C91,20 93,34 107,37 C121,40 135,34 134.5,24 C134,13 123,6 111,6
+               C80,6 30,5 16,9 C9,13 8,26 9,42 C10,62 5,80 8,98 C11,114 12,132 11,143
+               C10,155 20,161 32,160 C37,159.5 40,159 42.5,159"
             fill="none" stroke="#000" stroke-width=".45" stroke-linecap="round"/>
-      <circle cx="32.2" cy="56.8" r="1.1" fill="#000"/>
+      <circle cx="43.1" cy="158.9" r="1.1" fill="#000"/>
     </svg>
     <div class="name">נגה,</div>
     <div class="body">
 <p>יש דברים שאי אפשר להגיד סתם ככה,<br>באמצע יום רגיל.</p>
-<p>אז הכנתי לך משהו קטן.<br>סיפור קצר, שמתחיל באגדה עתיקה מאוד<br>ונגמר בנו.</p>
+<p class="before-fold">אז הכנתי לך משהו קטן.<br>סיפור קצר, שמתחיל באגדה עתיקה מאוד<br>ונגמר בנו.</p>
 <p>אני רוצה שנקרא אותו ביחד.<br>את תקראי בקול, עמוד אחרי עמוד,<br>ואני אהיה פה לידך.</p>
 <p>תסרקי את הקוד.</p>
 </div>
     <svg class="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"><path d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM10,0h1v1h-1zM14,0h1v1h-1zM18,0h1v1h-1zM19,0h1v1h-1zM22,0h1v1h-1zM23,0h1v1h-1zM24,0h1v1h-1zM25,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM11,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM9,2h1v1h-1zM10,2h1v1h-1zM14,2h1v1h-1zM15,2h1v1h-1zM17,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM12,3h1v1h-1zM13,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM11,5h1v1h-1zM12,5h1v1h-1zM15,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM12,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM0,8h1v1h-1zM3,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM8,8h1v1h-1zM9,8h1v1h-1zM10,8h1v1h-1zM14,8h1v1h-1zM18,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM23,8h1v1h-1zM4,9h1v1h-1zM7,9h1v1h-1zM11,9h1v1h-1zM13,9h1v1h-1zM16,9h1v1h-1zM20,9h1v1h-1zM22,9h1v1h-1zM25,9h1v1h-1zM28,9h1v1h-1zM0,10h1v1h-1zM2,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM3,11h1v1h-1zM4,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM10,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM19,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM26,11h1v1h-1zM27,11h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM14,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM22,12h1v1h-1zM25,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM1,13h1v1h-1zM4,13h1v1h-1zM8,13h1v1h-1zM10,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM20,13h1v1h-1zM23,13h1v1h-1zM0,14h1v1h-1zM1,14h1v1h-1zM3,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM23,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM27,14h1v1h-1zM28,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM8,15h1v1h-1zM15,15h1v1h-1zM17,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM25,15h1v1h-1zM27,15h1v1h-1zM0,16h1v1h-1zM2,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM13,16h1v1h-1zM17,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM27,16h1v1h-1zM1,17h1v1h-1zM3,17h1v1h-1zM7,17h1v1h-1zM8,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM20,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM25,17h1v1h-1zM28,17h1v1h-1zM0,18h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM11,18h1v1h-1zM14,18h1v1h-1zM16,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM7,19h1v1h-1zM8,19h1v1h-1zM10,19h1v1h-1zM14,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM0,20h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM9,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM26,20h1v1h-1zM8,21h1v1h-1zM10,21h1v1h-1zM14,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM24,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM28,21h1v1h-1zM0,22h1v1h-1zM1,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM9,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM27,22h1v1h-1zM0,23h1v1h-1zM6,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM11,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM28,24h1v1h-1zM0,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM8,25h1v1h-1zM10,25h1v1h-1zM17,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM25,25h1v1h-1zM26,25h1v1h-1zM27,25h1v1h-1zM0,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM9,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM9,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM18,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM23,27h1v1h-1zM24,27h1v1h-1zM27,27h1v1h-1zM0,28h1v1h-1zM1,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM9,28h1v1h-1zM13,28h1v1h-1zM14,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM24,28h1v1h-1zM27,28h1v1h-1z" fill="#000"/></svg>
     <div class="scan">לסרוק עם המצלמה של הטלפון</div>
   </div>
-  <div class="guide"><div class="gtitle">איך מרכיבים את המעטפה</div><div class="grow"><div class="gstep"><svg class="sk" viewBox="-8 -68 176 200"><path d="M0,0 C0,-26 45,-62 80,-62 C115,-62 160,-26 160,0" fill="none" stroke="#000" stroke-width="1.2"/>
-<rect x="0" y="0" width="160" height="125" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M0,3 L17,9 L17,114 L0,122 Z M160,3 L143,9 L143,114 L160,122 Z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M3,56 L12,56 L14.5,116 L3,111 Z M157,56 L148,56 L145.5,116 L157,111 Z" fill="#000" opacity=".28"/></svg><div class="gcap"><b>1.</b> מניחים את המעטפה כש״לנגה״ למטה, צמוד לשולחן. מקפלים פנימה את שתי הכנפיים שבצדדים.</div></div><div class="gstep"><svg class="sk" viewBox="-8 -68 176 200"><path d="M0,0 C0,-26 45,-62 80,-62 C115,-62 160,-26 160,0" fill="none" stroke="#000" stroke-width="1.2"/>
-<rect x="0" y="0" width="160" height="125" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M0,3 L17,9 L17,114 L0,122 Z M160,3 L143,9 L143,114 L160,122 Z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M3,56 L12,56 L14.5,116 L3,111 Z M157,56 L148,56 L145.5,116 L157,111 Z" fill="#000" opacity=".28"/><path d="M0,125 L4,51 Q5,45 11,45 L149,45 Q155,45 156,51 L160,125 Z" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/></svg><div class="gcap"><b>2.</b> מורחים דבק על האזורים המסומנים ״דבק״, מקפלים עליהם את הכנף התחתונה ולוחצים כמה שניות.</div></div><div class="gstep"><svg class="sk" viewBox="-8 -68 176 200"><path d="M0,0 C0,-26 45,-62 80,-62 C115,-62 160,-26 160,0" fill="none" stroke="#000" stroke-width="1.2"/>
-<rect x="0" y="0" width="160" height="125" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M0,3 L17,9 L17,114 L0,122 Z M160,3 L143,9 L143,114 L160,122 Z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M0,125 L4,51 Q5,45 11,45 L149,45 Q155,45 156,51 L160,125 Z" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/><rect x="20" y="-56" width="120" height="92" fill="#fff" stroke="#000" stroke-width="1.1" stroke-dasharray="5 3"/>
-<path d="M80,-40 L80,14 M71,4 L80,14 L89,4" fill="none" stroke="#000" stroke-width="2"/></svg><div class="gcap"><b>3.</b> כשהדבק יבש, מכניסים מלמעלה את המכתב, בלי לקפל אותו.</div></div><div class="gstep"><svg class="sk" viewBox="-8 -68 176 200"><path d="M0,3 L17,9 L17,114 L0,122 Z M160,3 L143,9 L143,114 L160,122 Z" fill="none" stroke="#000" stroke-width="1.2"/><rect x="0" y="0" width="160" height="125" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M0,3 L17,9 L17,114 L0,122 Z M160,3 L143,9 L143,114 L160,122 Z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M0,125 L4,51 Q5,45 11,45 L149,45 Q155,45 156,51 L160,125 Z" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/><path d="M0,0 C0,26 45,62 80,62 C115,62 160,26 160,0" fill="#f2f2f2" stroke="#000" stroke-width="1.2"/>
-<circle cx="80" cy="45" r="8" fill="#fff" stroke="#000" stroke-width="1"/></svg><div class="gcap"><b>4.</b> סוגרים את הכנף העליונה עם מדבקה או טיפת דבק בקצה שלה.</div></div></div><div class="gfoot">להדפיס בגודל אמיתי (100%, בלי ״התאמה לדף״). לגזור את המעטפה לאורך הקו הרציף, ואת המכתב לאורך המסגרת הדקה. הכי טוב לעבוד עם סטיק דבק.</div></div>
+  <div class="guide"><div class="gtitle">איך מרכיבים את המעטפה</div><div class="grow"><div class="gstep"><svg class="sk" viewBox="-8 -72 166 182"><path d="M0,0 C0,-28 42,-66 75,-66 C108,-66 150,-28 150,0" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="0" y="0" width="150" height="105" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M0,3 L20,9 L20,94 L0,102 Z M150,3 L130,9 L130,94 L150,102 Z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M3,36 L14,36 L17.5,96 L3,91 Z M147,36 L136,36 L132.5,96 L147,91 Z" fill="#000" opacity=".28"/></svg><div class="gcap"><b>1.</b> מניחים את המעטפה כש״לנגה״ למטה, צמוד לשולחן. מקפלים פנימה את שתי הכנפיים שבצדדים.</div></div><div class="gstep"><svg class="sk" viewBox="-8 -72 166 182"><path d="M0,0 C0,-28 42,-66 75,-66 C108,-66 150,-28 150,0" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="0" y="0" width="150" height="105" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M0,3 L20,9 L20,94 L0,102 Z M150,3 L130,9 L130,94 L150,102 Z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M3,36 L14,36 L17.5,96 L3,91 Z M147,36 L136,36 L132.5,96 L147,91 Z" fill="#000" opacity=".28"/><path d="M0,105 L4,31 Q5,25 11,25 L139,25 Q145,25 146,31 L150,105 Z" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/></svg><div class="gcap"><b>2.</b> מורחים דבק על האזורים המסומנים ״דבק״, מקפלים עליהם את הכנף התחתונה ולוחצים כמה שניות.</div></div><div class="gstep"><svg class="sk" viewBox="-8 -72 166 182"><path d="M0,0 C0,-28 42,-66 75,-66 C108,-66 150,-28 150,0" fill="none" stroke="#000" stroke-width="1.2"/>
+<rect x="0" y="0" width="150" height="105" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M0,3 L20,9 L20,94 L0,102 Z M150,3 L130,9 L130,94 L150,102 Z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M0,105 L4,31 Q5,25 11,25 L139,25 Q145,25 146,31 L150,105 Z" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/><rect x="25" y="-58" width="100" height="70" fill="#fff" stroke="#000" stroke-width="1.1" stroke-dasharray="5 3"/>
+<path d="M75,-40 L75,8 M66,-2 L75,8 L84,-2" fill="none" stroke="#000" stroke-width="2"/></svg><div class="gcap"><b>3.</b> כשהדבק יבש, מכניסים מלמעלה את המכתב מקופל לחצי.</div></div><div class="gstep"><svg class="sk" viewBox="-8 -72 166 182"><path d="M0,3 L20,9 L20,94 L0,102 Z M150,3 L130,9 L130,94 L150,102 Z" fill="none" stroke="#000" stroke-width="1.2"/><rect x="0" y="0" width="150" height="105" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M0,3 L20,9 L20,94 L0,102 Z M150,3 L130,9 L130,94 L150,102 Z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M0,105 L4,31 Q5,25 11,25 L139,25 Q145,25 146,31 L150,105 Z" fill="#e6e6e6" stroke="#000" stroke-width="1.2"/><path d="M0,0 C0,28 42,66 75,66 C108,66 150,28 150,0" fill="#f2f2f2" stroke="#000" stroke-width="1.2"/>
+<circle cx="75" cy="50" r="8" fill="#fff" stroke="#000" stroke-width="1"/></svg><div class="gcap"><b>4.</b> סוגרים את הכנף העליונה עם מדבקה או טיפת דבק בקצה שלה.</div></div></div><div class="gfoot">להדפיס בגודל אמיתי (100%, בלי ״התאמה לדף״). לגזור את המעטפה לאורך הקו הרציף, ואת המכתב לאורך המסגרת הדקה ולקפל אותו לחצי בגובה הסימונים שבצדדים. הכי טוב לעבוד עם סטיק דבק.</div></div>
 </div>
 
 </body></html>
